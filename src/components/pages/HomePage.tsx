@@ -1,0 +1,419 @@
+"use client";
+
+import styled from "styled-components";
+import { routes } from "@/content/site";
+import type { Dictionary } from "@/i18n";
+import { useI18n } from "@/i18n/I18nProvider";
+import { CtaBanner, SectionHeading, Steps } from "../sections";
+import { SiteFooter } from "../SiteFooter";
+import { SiteHeader } from "../SiteHeader";
+import {
+  ButtonLink,
+  ButtonRow,
+  CheckList,
+  Container,
+  Divider,
+  Eyebrow,
+  H1,
+  H2,
+  Lead,
+  Placeholder,
+  SectionDivider,
+  Stack,
+  TextLink,
+} from "../ui";
+
+/* ---------- Hero ---------- */
+
+const Hero = styled.section`
+  background: ${({ theme }) => theme.colors.parchment};
+`;
+
+const HeroInner = styled(Container)`
+  padding-top: 96px;
+  padding-bottom: 88px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 56px;
+  align-items: center;
+  > div:first-child { flex: 1 1 520px; min-width: 0; }
+  > div:last-child { flex: 1 1 420px; min-width: 0; }
+  ${({ theme }) => theme.mobile} {
+    padding-top: 36px;
+    padding-bottom: 36px;
+    gap: 28px;
+  }
+`;
+
+const Quote = styled.div`
+  background: ${({ theme }) => theme.colors.paper};
+  border-radius: ${({ theme }) => theme.radius.md};
+  padding: 20px 22px;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  .avatar { width: 44px; height: 44px; flex: 0 0 44px; border-radius: 999px; background: ${({ theme }) => theme.colors.parchment}; }
+  strong { font-size: 15px; }
+  span { font-size: 13px; color: ${({ theme }) => theme.colors.muted}; }
+`;
+
+const HeroPhoto = styled(Placeholder)`
+  height: 420px;
+  font-size: 15px;
+  ${({ theme }) => theme.mobile} {
+    height: 260px;
+  }
+`;
+
+/* ---------- Logos ---------- */
+
+const LogoSection = styled.section`
+  border-bottom: 1px solid ${({ theme }) => theme.colors.line};
+`;
+
+const LogoInner = styled(Container)`
+  padding-top: 56px;
+  padding-bottom: 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  align-items: center;
+  ${({ theme }) => theme.mobile} {
+    padding-top: 36px;
+    padding-bottom: 36px;
+  }
+`;
+
+const LogoGrid = styled.ul`
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  border-top: 1px solid ${({ theme }) => theme.colors.line};
+  border-left: 1px solid ${({ theme }) => theme.colors.line};
+  li {
+    border-right: 1px solid ${({ theme }) => theme.colors.line};
+    border-bottom: 1px solid ${({ theme }) => theme.colors.line};
+    padding: 20px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    text-align: center;
+  }
+  .mark {
+    width: 56px;
+    height: 56px;
+    border: 1px solid ${({ theme }) => theme.colors.line};
+    border-radius: ${({ theme }) => theme.radius.sm};
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 600;
+    color: ${({ theme }) => theme.colors.accent};
+  }
+  .name { font-size: 14px; font-weight: 600; color: ${({ theme }) => theme.colors.inkSoft}; line-height: 1.35; }
+  ${({ theme }) => theme.mobile} {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    li { padding: 16px 10px; gap: 8px; }
+    .mark { width: 44px; height: 44px; font-size: 12px; }
+    .name { font-size: 12px; }
+  }
+`;
+
+/* ---------- Services ---------- */
+
+const Section = styled(Container)<{ $top?: number; $bottom?: number }>`
+  padding-top: ${({ $top = 96 }) => $top}px;
+  padding-bottom: ${({ $bottom = 96 }) => $bottom}px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  ${({ theme }) => theme.mobile} {
+    padding-top: 48px;
+    padding-bottom: 40px;
+    gap: 24px;
+  }
+`;
+
+const CardGrid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+  ${({ theme }) => theme.mobile} {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+`;
+
+const Card = styled.article<{ $featured?: boolean }>`
+  border: 1px solid ${({ theme, $featured }) => ($featured ? theme.colors.accent : theme.colors.line)};
+  background: ${({ theme, $featured }) => ($featured ? theme.colors.parchment : theme.colors.paper)};
+  border-radius: ${({ theme }) => theme.radius.md};
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  h3 { margin: 0; font-size: 22px; font-weight: 700; }
+  .blurb { margin: 0; color: ${({ theme }) => theme.colors.muted}; line-height: 1.6; }
+  .price { margin: 0; font-size: 36px; font-weight: 600; letter-spacing: -0.02em; }
+  .price small { font-size: 14px; font-weight: 500; color: ${({ theme }) => theme.colors.muted}; }
+  > a:last-child { margin-top: auto; }
+  ${({ theme }) => theme.mobile} {
+    padding: 24px;
+    .price { font-size: 30px; }
+  }
+`;
+
+const ProgramLabel = styled.span<{ $featured?: boolean }>`
+  align-self: flex-start;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  ${({ theme, $featured }) =>
+    $featured
+      ? `background: ${theme.colors.accent}; color: ${theme.colors.onAccent}; padding: 6px 10px; border-radius: ${theme.radius.sm};`
+      : `color: ${theme.colors.brown}; border-bottom: 1px solid ${theme.colors.tan}; padding-bottom: 4px;`}
+`;
+
+type Offer = Dictionary["home"]["programs"]["items"][number] | Dictionary["home"]["services"]["items"][number];
+
+function OfferCard({ offer }: { offer: Offer }) {
+  const { t, href } = useI18n();
+  const label = "label" in offer ? offer.label : undefined;
+  const featured = "featured" in offer ? offer.featured : false;
+  return (
+    <Card $featured={featured}>
+      {label && <ProgramLabel $featured={featured}>{label}</ProgramLabel>}
+      <h3>{offer.title}</h3>
+      <p className="blurb">{offer.blurb}</p>
+      <p className="price">
+        {offer.price} <small>{t.common.gst}</small>
+      </p>
+      <CheckList items={offer.features} />
+      <ButtonLink href={href(routes.book)} $variant={featured ? "primary" : "outline"} $block>
+        {offer.cta}
+      </ButtonLink>
+    </Card>
+  );
+}
+
+const Note = styled.p`
+  margin: 0;
+  font-size: 13px;
+  color: ${({ theme }) => theme.colors.muted};
+`;
+
+/* ---------- Stories (dark band) ---------- */
+
+const StoriesBand = styled.section`
+  background: ${({ theme }) => theme.colors.accent};
+  color: ${({ theme }) => theme.colors.onAccent};
+`;
+
+const StoryRow = styled.div`
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+  figure {
+    margin: 0;
+    border-left: 1px solid rgba(197, 179, 157, 0.45);
+    padding: 6px 0 6px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .tag { font-size: 12px; font-weight: 600; letter-spacing: 0.12em; color: ${({ theme }) => theme.colors.line}; }
+  blockquote { margin: 0; font-size: 19px; line-height: 1.65; font-weight: 500; }
+  figcaption {
+    font-size: 14px;
+    color: ${({ theme }) => theme.colors.onAccentMuted};
+    border-top: 1px solid rgba(197, 179, 157, 0.45);
+    padding-top: 14px;
+  }
+  ${({ theme }) => theme.mobile} {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    margin: 0 -20px;
+    padding: 0 20px 4px;
+    figure {
+      flex: 0 0 290px;
+      scroll-snap-align: start;
+      border: 1px solid rgba(197, 179, 157, 0.45);
+      border-radius: ${({ theme }) => theme.radius.sm};
+      padding: 22px;
+      gap: 12px;
+    }
+    .tag { font-size: 11px; }
+    blockquote { font-size: 16px; line-height: 1.6; }
+    figcaption { font-size: 13px; }
+  }
+`;
+
+/* ---------- Team teaser ---------- */
+
+const TeamBand = styled.section`
+  background: ${({ theme }) => theme.colors.parchment};
+`;
+
+const TeamInner = styled(Container)`
+  padding-top: 96px;
+  padding-bottom: 96px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 48px;
+  align-items: center;
+  > div:first-child { flex: 1 1 420px; min-width: 0; }
+  > div:last-child { flex: 1 1 520px; min-width: 0; }
+  ${({ theme }) => theme.mobile} {
+    padding-top: 48px;
+    padding-bottom: 48px;
+    gap: 28px;
+  }
+`;
+
+const CoachRow = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  > div { flex: 1 1 150px; display: flex; flex-direction: column; gap: 10px; }
+  .photo { aspect-ratio: 1; border-radius: ${({ theme }) => theme.radius.md}; background: ${({ theme }) => theme.colors.placeholder}; }
+  span { font-size: 14px; color: ${({ theme }) => theme.colors.muted}; }
+  ${({ theme }) => theme.mobile} {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    strong { font-size: 14px; }
+    span { font-size: 12px; }
+  }
+`;
+
+export function HomePage() {
+  const { t, href } = useI18n();
+  const h = t.home;
+  return (
+    <>
+      <SiteHeader current="home" />
+      <main>
+        <Hero id="top">
+          <HeroInner>
+            <Stack $gap={24}>
+              <Eyebrow color="#482524">{h.hero.eyebrow}</Eyebrow>
+              <H1 $max={64}>{h.hero.title}</H1>
+              <Lead $max={560}>{h.hero.lead}</Lead>
+              <ButtonRow style={{ paddingTop: 8 }}>
+                <ButtonLink href={href(routes.book)} style={{ fontSize: 17, padding: "16px 28px" }}>
+                  {h.hero.primary}
+                </ButtonLink>
+                <ButtonLink href="#services" $variant="outline" style={{ fontSize: 17 }}>
+                  {h.hero.secondary}
+                </ButtonLink>
+              </ButtonRow>
+            </Stack>
+            <Stack $gap={16}>
+              <HeroPhoto label={h.hero.photoAlt} $inset={12}>
+                {h.hero.photo}
+              </HeroPhoto>
+              <Quote>
+                <div className="avatar" />
+                <Stack $gap={4}>
+                  <strong>“{h.hero.quote}”</strong>
+                  <span>{h.hero.quoteBy}</span>
+                </Stack>
+              </Quote>
+            </Stack>
+          </HeroInner>
+        </Hero>
+
+        <LogoSection aria-label={h.logos.aria}>
+          <LogoInner>
+            <Eyebrow center>{h.logos.title}</Eyebrow>
+            <LogoGrid>
+              {h.logos.items.map((l) => (
+                <li key={l.short}>
+                  <div className="mark" role="img" aria-label={`${l.name} ${h.logos.logoSuffix}`}>
+                    {l.short}
+                  </div>
+                  <span className="name">{l.name}</span>
+                </li>
+              ))}
+            </LogoGrid>
+          </LogoInner>
+        </LogoSection>
+
+        <Section as="section" $bottom={40}>
+          <SectionHeading eyebrow={h.process.eyebrow} title={h.process.title} lead={h.process.lead} />
+          <Steps items={h.process.steps} />
+        </Section>
+
+        <SectionDivider />
+
+        <Section as="section" id="services" $top={64}>
+          <SectionHeading eyebrow={h.services.eyebrow} title={h.services.title} lead={h.services.lead} />
+          <CardGrid>
+            {h.services.items.map((o) => (
+              <OfferCard key={o.title} offer={o} />
+            ))}
+          </CardGrid>
+          <Divider />
+          <SectionHeading eyebrow={h.programs.eyebrow} title={h.programs.title} lead={h.programs.lead} />
+          <CardGrid>
+            {h.programs.items.map((o) => (
+              <OfferCard key={o.title} offer={o} />
+            ))}
+          </CardGrid>
+          <Note>{h.pricingNote}</Note>
+        </Section>
+
+        <StoriesBand id="stories">
+          <Section>
+            <Stack $gap={12}>
+              <Eyebrow color="#C5B39D">{h.stories.eyebrow}</Eyebrow>
+              <H2>{h.stories.title}</H2>
+            </Stack>
+            <StoryRow>
+              {h.stories.items.map((s) => (
+                <figure key={s.tag}>
+                  <span className="tag">{s.tag}</span>
+                  <blockquote>“{s.quote}”</blockquote>
+                  <figcaption>{s.who}</figcaption>
+                </figure>
+              ))}
+            </StoryRow>
+            <TextLink href={href(routes.stories)} $light>
+              {h.stories.more}
+            </TextLink>
+          </Section>
+        </StoriesBand>
+
+        <TeamBand id="team">
+          <TeamInner>
+            <Stack $gap={16}>
+              <Eyebrow>{h.team.eyebrow}</Eyebrow>
+              <H2>{h.team.title}</H2>
+              <Lead>{h.team.lead}</Lead>
+              <TextLink href={href(routes.team)}>{h.team.more}</TextLink>
+            </Stack>
+            <CoachRow>
+              {h.team.coaches.map((c) => (
+                <div key={c.background}>
+                  <div className="photo" />
+                  <strong>{c.name}</strong>
+                  <span>{c.background}</span>
+                </div>
+              ))}
+            </CoachRow>
+          </TeamInner>
+        </TeamBand>
+
+        <CtaBanner title={h.cta.title} body={h.cta.body} />
+      </main>
+      <SiteFooter />
+    </>
+  );
+}

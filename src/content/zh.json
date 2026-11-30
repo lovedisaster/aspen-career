@@ -1,0 +1,331 @@
+{
+  "meta": {
+    "siteName": "Aspen 职业辅导",
+    "title": "Aspen 职业辅导 — 澳洲求职一对一辅导",
+    "description": "专为澳洲留学生与转行人士打造的求职辅导。导师来自政府机构、公立大学和知名科技公司，提供简历、Selection Criteria 与面试一对一辅导。"
+  },
+  "nav": {
+    "services": "辅导服务",
+    "stories": "学员案例",
+    "team": "导师团队",
+    "book": "免费咨询",
+    "openMenu": "打开菜单",
+    "closeMenu": "关闭菜单",
+    "switchLabel": "EN",
+    "switchAria": "Switch to English"
+  },
+  "footer": {
+    "tagline": "专为澳洲留学生与转行人士打造的职业辅导。",
+    "explore": "浏览",
+    "contact": "联系我们",
+    "home": "首页",
+    "wechat": "微信",
+    "rights": "Aspen Career Coaching。所有价格均以澳元计。",
+    "terms": "条款与隐私"
+  },
+  "common": {
+    "gst": "+ GST",
+    "step": "第 {n} 步",
+    "bookFree": "预约免费咨询",
+    "addWechat": "加微信咨询"
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "面向澳洲留学生与转行人士",
+      "title": "拿下你的第一个澳洲 offer，也找回求职的自信。",
+      "lead": "导师来自政府机构、公立大学和知名科技公司，深谙澳洲招聘流程。从简历、面试到英文表达，一对一陪你走到签约。",
+      "primary": "预约免费 15 分钟咨询",
+      "secondary": "查看服务与价格",
+      "photo": "[照片：导师与学员，温暖自然光]",
+      "photoAlt": "导师与学员照片占位",
+      "quote": "[一句学员拿到 offer 的评价]",
+      "quoteBy": "[姓名]，现就职于 [机构]"
+    },
+    "logos": {
+      "title": "学员 offer 来自",
+      "aria": "学员拿到 offer 的机构",
+      "logoSuffix": "标志占位",
+      "items": [
+        { "short": "UoM", "name": "墨尔本大学" },
+        { "short": "ANU", "name": "澳大利亚国立大学" },
+        { "short": "UTS", "name": "悉尼科技大学" },
+        { "short": "VU", "name": "维多利亚大学" },
+        { "short": "UC", "name": "堪培拉大学" },
+        { "short": "NSW", "name": "新州政府" },
+        { "short": "QLD", "name": "昆州政府" },
+        { "short": "ACT", "name": "首都领地政府" },
+        { "short": "T", "name": "Telstra" },
+        { "short": "OMG", "name": "宏盟媒体集团" }
+      ]
+    },
+    "process": {
+      "eyebrow": "辅导流程",
+      "title": "我们如何辅导",
+      "lead": "从「投了没回音」到签下 offer，每一步都清清楚楚。",
+      "steps": [
+        { "title": "免费 15 分钟咨询", "body": "了解你的目标、签证时间线和意向岗位。" },
+        { "title": "打磨申请材料", "body": "按澳洲招聘官的标准重写简历、求职信和 Selection Criteria。" },
+        { "title": "模拟面试", "body": "用 STAR 法则打磨答案，练出自然地道的英文表达。" },
+        { "title": "谈薪与签约", "body": "薪资谈判、跟进邮件，签约前帮你把关 offer。" }
+      ]
+    },
+    "services": {
+      "eyebrow": "01 / 一对一辅导",
+      "title": "基础服务",
+      "lead": "针对你当下求职痛点的精准支持。",
+      "items": [
+        {
+          "title": "初次咨询",
+          "blurb": "不知道从哪里开始？",
+          "price": "$49.99",
+          "features": ["15 分钟电话咨询", "聊聊你的职业目标", "规划下一步行动"],
+          "cta": "了解详情"
+        },
+        {
+          "title": "简历辅导",
+          "blurb": "投了很多简历却没有面试？",
+          "price": "$695",
+          "features": ["简历策略", "针对岗位定制简历", "申请指导"],
+          "featured": true,
+          "cta": "了解详情"
+        },
+        {
+          "title": "面试辅导",
+          "blurb": "有面试却拿不到 offer？",
+          "price": "$495",
+          "features": ["120 分钟辅导课程", "个性化反馈", "实战模拟面试"],
+          "cta": "了解详情"
+        }
+      ]
+    },
+    "programs": {
+      "eyebrow": "02 / 招牌辅导项目",
+      "title": "成功之路",
+      "lead": "个性化求职策略，专属职业导师，全程专业陪跑。",
+      "items": [
+        {
+          "label": "项目 01",
+          "title": "基础求职计划",
+          "blurb": "适合方向明确、能独立求职，但需要申请与面试支持的求职者。",
+          "price": "$2,899",
+          "features": ["简历 + 求职信：2 个求职方向", "3 次一对一辅导", "有限次模拟面试", "2 个月微信答疑"],
+          "cta": "查看项目"
+        },
+        {
+          "label": "项目 02",
+          "title": "进阶辅导计划",
+          "blurb": "适合目标明确、希望获得系统化申请、面试与持续辅导支持的求职者。",
+          "price": "$5,500",
+          "features": ["简历 + 求职信：3 个求职方向", "基础 Selection Criteria 辅导", "10 次一对一辅导", "有限次模拟面试", "6 个月微信答疑"],
+          "featured": true,
+          "cta": "查看项目"
+        },
+        {
+          "label": "项目 03",
+          "title": "精英突破计划",
+          "blurb": "专为申请联邦政府（APS）和大学岗位的求职者定制，提供包括入职后在内的全方位支持。",
+          "price": "$7,899",
+          "features": ["简历 + 求职信：3 个求职方向", "高级 Selection Criteria 辅导", "不限次一对一辅导", "不限次模拟面试", "入职后支持", "12 个月微信答疑", "紧急材料审阅"],
+          "cta": "查看项目"
+        }
+      ]
+    },
+    "pricingNote": "所有价格均以澳元计，不含 GST。项目内容与条款仅供参考，上线前需最终确认。",
+    "stories": {
+      "eyebrow": "学员案例",
+      "title": "真实的 offer，真实的学员",
+      "more": "查看全部学员案例 →",
+      "items": [
+        { "tag": "毕业生 → [岗位] · [机构]", "quote": "[学员评价：辅导前后的变化]", "who": "[姓名]，[学校] 毕业生" },
+        { "tag": "转行 → [岗位] · [机构]", "quote": "[学员评价：辅导前后的变化]", "who": "[姓名]，转行人士" },
+        { "tag": "留学生 → [岗位] · [机构]", "quote": "[学员评价：辅导前后的变化]", "who": "[姓名]，国际学生" }
+      ]
+    },
+    "team": {
+      "eyebrow": "导师团队",
+      "title": "导师本身就在为这些岗位招人",
+      "lead": "我们的导师来自政府机构、高校和知名科技公司，清楚澳洲招聘官如何阅读你的申请。",
+      "more": "认识全部导师 →",
+      "coaches": [
+        { "name": "[导师姓名]", "background": "[政府招聘背景]" },
+        { "name": "[导师姓名]", "background": "[高校背景]" },
+        { "name": "[导师姓名]", "background": "[科技公司背景]" }
+      ]
+    },
+    "cta": { "title": "一起拿下你的第一个 offer", "body": "预约 15 分钟免费咨询，无任何义务。" }
+  },
+  "stories": {
+    "metaTitle": "学员案例",
+    "hero": {
+      "eyebrow": "学员案例",
+      "title": "看看我们的学员如何拿到澳洲 offer。",
+      "lead": "覆盖大学、政府与私营企业的真实成果 —— 从国际毕业生到资深转行人士。"
+    },
+    "stats": { "clients": "辅导学员", "featured": "精选案例", "sectors": "行业领域" },
+    "caseStudies": {
+      "eyebrow": "案例展示",
+      "title": "各行各业的 offer",
+      "all": "全部案例",
+      "filterAria": "按行业筛选",
+      "loadMore": "加载更多案例",
+      "open": "查看案例：",
+      "screenshot": "OFFER 截图",
+      "screenshotAlt": "案例截图占位"
+    },
+    "sectors": [
+      { "key": "education", "name": "教育", "count": 16, "body": "墨尔本大学、澳国立、悉尼科技大学、维多利亚大学、堪培拉大学等高校 offer。" },
+      { "key": "government", "name": "政府", "count": 11, "body": "联邦政府（APS）、新州、昆州及首都领地政府岗位 —— 包括 Selection Criteria 与面试小组。" },
+      { "key": "enterprise", "name": "企业", "count": 9, "body": "Telstra、宏盟媒体集团等私营企业 offer。" }
+    ],
+    "items": [
+      { "sector": "government", "title": "商业分析师 · 政府卫生机构", "height": 340 },
+      { "sector": "education", "title": "[岗位] · [大学]", "height": 250 },
+      { "sector": "enterprise", "title": "项目专员 · [机构]", "height": 300 },
+      { "sector": "education", "title": "[岗位] · [大学]", "height": 420 },
+      { "sector": "government", "title": "[APS 岗位] · [部门]", "height": 260 },
+      { "sector": "enterprise", "title": "[岗位] · [机构]", "height": 360 },
+      { "sector": "education", "title": "[岗位] · [大学]", "height": 300 },
+      { "sector": "government", "title": "[岗位] · [部门]", "height": 400 },
+      { "sector": "education", "title": "[岗位] · [大学]", "height": 230 },
+      { "sector": "enterprise", "title": "[岗位] · [机构]", "height": 280 },
+      { "sector": "government", "title": "[岗位] · [部门]", "height": 320 },
+      { "sector": "education", "title": "[岗位] · [大学]", "height": 360 },
+      { "sector": "enterprise", "title": "[岗位] · [机构]", "height": 240 },
+      { "sector": "education", "title": "[岗位] · [大学]", "height": 310 },
+      { "sector": "government", "title": "[岗位] · [部门]", "height": 270 },
+      { "sector": "education", "title": "[岗位] · [大学]", "height": 340 }
+    ],
+    "cta": { "title": "下一个成功故事就是你。", "body": "预约 15 分钟免费咨询，我们帮你规划拿 offer 的路径。" }
+  },
+  "team": {
+    "metaTitle": "导师团队",
+    "hero": {
+      "eyebrow": "导师团队",
+      "title": "导师就在你申请的岗位上工作。",
+      "lead": "七位导师来自 Telstra、墨尔本地铁、墨尔本大学、迪肯大学和澳洲联邦政府 —— 带来最新的一线视角，告诉你澳洲雇主到底如何招人。"
+    },
+    "stats": { "coaches": "专业导师", "clients": "辅导学员" },
+    "founder": {
+      "eyebrow": "创始人",
+      "name": "Chloe",
+      "title": "创始人 & 首席导师",
+      "portrait": "[Chloe — 创始人肖像，自然光]",
+      "portraitAlt": "Chloe 创始人肖像占位",
+      "quote": "[Chloe 关于创办 Aspen 初衷的一句话]",
+      "facts": [
+        { "k": "现任职位", "v": "Telstra 营销技术高级专家" },
+        { "k": "教育与经历", "v": "市场营销硕士；曾任职于澳洲公立大学" },
+        { "k": "辅导方向", "v": "营销技术、数据、金融、市场营销及政府岗位申请" },
+        { "k": "辅导成果", "v": "已帮助 500+ 学员在澳洲和新加坡入职" }
+      ],
+      "cta": "预约 Chloe 咨询"
+    },
+    "coaches": {
+      "eyebrow": "导师团队",
+      "title": "按行业和目标为你匹配导师",
+      "lead": "每位学员都会匹配到行业背景与目标岗位最契合的导师。",
+      "portrait": "肖像",
+      "items": [
+        {
+          "name": "Patrick",
+          "role": "首席导师",
+          "current": "墨尔本地铁 高级技术负责人",
+          "bio": "工程硕士，长期担任志愿职业导师。帮助职场人突破职业瓶颈或顺利转型。",
+          "tags": ["工程", "数据分析", "技术领导力", "职业晋升"]
+        },
+        {
+          "name": "Harley",
+          "role": "职业导师 · 政府与高等教育",
+          "current": "墨尔本大学",
+          "bio": "5 年以上澳洲高等教育行业经验，墨尔本大学硕士。为职场新人和转行人士提供温暖、务实的辅导。",
+          "tags": ["APS 招聘", "州政府", "毕业生项目"]
+        },
+        {
+          "name": "Howard",
+          "role": "资深职业导师",
+          "current": "商业分析师 · 曾任 WPP 高级运营分析师",
+          "bio": "基于项目与运营实战经验，提供结构化、以结果为导向的辅导。",
+          "tags": ["项目管理", "流程与系统", "政府岗位申请"]
+        },
+        {
+          "name": "Jessie",
+          "role": "职业导师 · 高校职业发展",
+          "current": "迪肯大学 就业与实习顾问",
+          "bio": "持证职业发展从业者（CDI 会员），7 年以上高校职业指导经验。",
+          "tags": ["职业规划", "就业能力", "实习", "学术背景转型"]
+        },
+        {
+          "name": "Wendy",
+          "role": "资深财务与职业导师",
+          "current": "会计咨询公司 客户经理 · CPA Australia",
+          "bio": "10 年以上财务分析、预算、税务与战略经验，覆盖零售、酒店、房地产与建筑行业。",
+          "tags": ["财务规划与分析", "商业分析", "房地产与建筑", "政府岗位申请"]
+        },
+        {
+          "name": "Bin",
+          "role": "职业导师 · 政府求职专家",
+          "current": "澳洲联邦政府",
+          "bio": "澳国立双硕士；曾任澳交所上市公司销售总经理。八次联邦政府面试全部进入背调环节。",
+          "tags": ["政府面试", "企业面试", "销售与客户服务", "金融"]
+        }
+      ]
+    },
+    "expertiseAria": "按行业划分的导师",
+    "expertise": [
+      { "area": "政府", "who": "Harley、Howard、Wendy、Bin" },
+      { "area": "高等教育", "who": "Chloe、Harley、Jessie" },
+      { "area": "科技、数据与工程", "who": "Chloe、Patrick、Howard" },
+      { "area": "金融与商业", "who": "Chloe、Wendy、Bin" }
+    ],
+    "cta": { "title": "一起开始吧。", "body": "告诉我们你的目标岗位，我们为你匹配合适的导师。" }
+  },
+  "book": {
+    "metaTitle": "预约免费咨询",
+    "hero": {
+      "eyebrow": "预约免费咨询",
+      "title": "聊聊你的下一份工作。",
+      "lead": "与 Aspen 导师进行一次简短通话，了解你的现状、目标，以及最快的实现路径。"
+    },
+    "perks": ["15 分钟，电话或微信均可", "匹配你所在行业的导师", "无需购买任何服务"],
+    "form": {
+      "title": "介绍一下你自己",
+      "name": "姓名",
+      "namePlaceholder": "陈小明",
+      "email": "邮箱",
+      "emailPlaceholder": "you@example.com",
+      "phone": "手机号",
+      "phonePlaceholder": "04xx xxx xxx",
+      "wechat": "微信号",
+      "optional": "（选填）",
+      "stage": "你目前的阶段",
+      "stages": ["在读留学生", "应届毕业生", "转行人士", "有经验的职场人"],
+      "role": "目标岗位或行业",
+      "rolePlaceholder": "例如：APS 5 政策专员、大学项目专员",
+      "needs": "你希望获得哪些帮助？",
+      "needOptions": ["简历辅导", "面试辅导", "Selection Criteria", "成功之路项目", "还不确定"],
+      "defaultNeed": 1,
+      "message": "还有什么想告诉我们的？",
+      "messagePlaceholder": "签证时间线、即将到来的面试、已申请的岗位……",
+      "submit": "提交预约",
+      "sending": "提交中……",
+      "sent": "提交成功！导师会在一个工作日内联系你。",
+      "error": "抱歉，提交失败。请发邮件或添加微信联系我们。",
+      "emailSubject": "免费咨询预约",
+      "fine": "导师会在一个工作日内联系你安排时间。你的信息仅用于准备本次咨询。"
+    },
+    "next": {
+      "eyebrow": "接下来",
+      "steps": [
+        { "title": "提交信息", "body": "告诉我们你的现状和需求，只需两分钟。" },
+        { "title": "导师联系你", "body": "导师会在一个工作日内联系你，约一个方便的时间。" },
+        { "title": "与导师通话", "body": "获得真诚的建议和下一步方案，没有任何义务。" }
+      ]
+    },
+    "contact": {
+      "eyebrow": "更喜欢发消息？",
+      "email": "发邮件给我们",
+      "wechat": "加微信咨询",
+      "qrAlt": "微信二维码占位"
+    }
+  }
+}

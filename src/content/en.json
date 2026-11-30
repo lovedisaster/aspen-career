@@ -1,0 +1,331 @@
+{
+  "meta": {
+    "siteName": "Aspen Career",
+    "title": "Aspen Career — Career coaching in Australia",
+    "description": "Career coaching for international students and career changers in Australia. Resume, selection criteria and interview coaching from coaches in government, universities and tech."
+  },
+  "nav": {
+    "services": "Services",
+    "stories": "Success stories",
+    "team": "Our team",
+    "book": "Book a free call",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "switchLabel": "中文",
+    "switchAria": "切换到中文"
+  },
+  "footer": {
+    "tagline": "Career coaching for international students and career changers in Australia.",
+    "explore": "EXPLORE",
+    "contact": "CONTACT",
+    "home": "Home",
+    "wechat": "WeChat",
+    "rights": "Aspen Career Coaching. All prices in AUD.",
+    "terms": "Terms & privacy"
+  },
+  "common": {
+    "gst": "+ GST",
+    "step": "STEP {n}",
+    "bookFree": "Book a free call",
+    "addWechat": "Add us on WeChat"
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "For international students & career changers in Australia",
+      "title": "Land your first Australian offer — and the confidence that comes with it.",
+      "lead": "Coaches from government, universities and tech help you write sharper applications, answer interviews in confident English, and think like someone who's ready to be hired.",
+      "primary": "Book a free 15-min call",
+      "secondary": "See services & pricing",
+      "photo": "[Photo: coach with client, warm natural light]",
+      "photoAlt": "Coach with client placeholder photo",
+      "quote": "[Short client quote about getting the offer]",
+      "quoteBy": "[Name], now at [Employer]"
+    },
+    "logos": {
+      "title": "Our clients have landed offers at",
+      "aria": "Where clients landed offers",
+      "logoSuffix": "logo placeholder",
+      "items": [
+        { "short": "UoM", "name": "University of Melbourne" },
+        { "short": "ANU", "name": "Australian National University" },
+        { "short": "UTS", "name": "UTS" },
+        { "short": "VU", "name": "Victoria University" },
+        { "short": "UC", "name": "University of Canberra" },
+        { "short": "NSW", "name": "NSW Government" },
+        { "short": "QLD", "name": "Queensland Government" },
+        { "short": "ACT", "name": "ACT Government" },
+        { "short": "T", "name": "Telstra" },
+        { "short": "OMG", "name": "Omnicom Media Group" }
+      ]
+    },
+    "process": {
+      "eyebrow": "The process",
+      "title": "How coaching works",
+      "lead": "A clear path from “no callbacks” to signed offer.",
+      "steps": [
+        { "title": "Free 15-min call", "body": "We look at your goals, visa timeline and target roles." },
+        { "title": "Fix your applications", "body": "Resume, cover letter and selection criteria rewritten for Australian recruiters." },
+        { "title": "Practise the interview", "body": "Mock interviews with STAR answers and natural English expression." },
+        { "title": "Negotiate & sign", "body": "Salary talk, follow-ups and offer checks before you sign." }
+      ]
+    },
+    "services": {
+      "eyebrow": "01 / Individual coaching",
+      "title": "Basic Services",
+      "lead": "Targeted support for your immediate job search needs.",
+      "items": [
+        {
+          "title": "Initial Consultation",
+          "blurb": "Not sure where to start?",
+          "price": "$49.99",
+          "features": ["15-minute phone consultation", "Discuss your career goals", "Explore your next steps"],
+          "cta": "Learn more"
+        },
+        {
+          "title": "Resume Coaching",
+          "blurb": "Applying but not getting interviews?",
+          "price": "$695",
+          "features": ["Resume strategy", "Targeted resume writing", "Application guidance"],
+          "featured": true,
+          "cta": "Learn more"
+        },
+        {
+          "title": "Interview Coaching",
+          "blurb": "Getting interviews but no offers?",
+          "price": "$495",
+          "features": ["120-minute coaching session", "Personalised feedback", "Practical mock interview"],
+          "cta": "Learn more"
+        }
+      ]
+    },
+    "programs": {
+      "eyebrow": "02 / Signature coaching programs",
+      "title": "Pathway to Success",
+      "lead": "A personalised strategy. A dedicated career coach. Professional support throughout your job search.",
+      "items": [
+        {
+          "label": "PROGRAM 01",
+          "title": "Essential Track",
+          "blurb": "For independent job seekers with a clear direction who need application and interview support.",
+          "price": "$2,899",
+          "features": ["Resume + cover letter: 2 job directions", "3 × 1:1 coaching sessions", "Limited mock interviews", "2-month WeChat support"],
+          "cta": "View program"
+        },
+        {
+          "label": "PROGRAM 02",
+          "title": "Progressive Coaching",
+          "blurb": "For focused job seekers who want structured application, interview and ongoing coaching support.",
+          "price": "$5,500",
+          "features": ["Resume + cover letter: 3 job directions", "Basic selection criteria support", "10 × 1:1 coaching sessions", "Limited mock interviews", "6-month WeChat support"],
+          "featured": true,
+          "cta": "View program"
+        },
+        {
+          "label": "PROGRAM 03",
+          "title": "Elite Breakthrough",
+          "blurb": "Tailored for APS and university applicants seeking comprehensive support, including after an offer.",
+          "price": "$7,899",
+          "features": ["Resume + cover letter: 3 job directions", "Advanced selection criteria support", "Unlimited 1:1 coaching sessions", "Unlimited mock interviews", "Post-offer support", "12-month WeChat support", "Emergency review"],
+          "cta": "View program"
+        }
+      ]
+    },
+    "pricingNote": "All prices in AUD, excluding GST. Programme inclusions and terms are illustrative and must be confirmed before launch.",
+    "stories": {
+      "eyebrow": "Success stories",
+      "title": "Real offers, real people",
+      "more": "Read all success stories →",
+      "items": [
+        { "tag": "GRADUATE → [ROLE] · [EMPLOYER]", "quote": "[Client testimonial — what changed after coaching]", "who": "[Name], [University] graduate" },
+        { "tag": "CAREER CHANGE → [ROLE] · [EMPLOYER]", "quote": "[Client testimonial — what changed after coaching]", "who": "[Name], career changer" },
+        { "tag": "STUDENT → [ROLE] · [EMPLOYER]", "quote": "[Client testimonial — what changed after coaching]", "who": "[Name], international student" }
+      ]
+    },
+    "team": {
+      "eyebrow": "Our coaches",
+      "title": "Coaches who've hired for these roles",
+      "lead": "Our team comes from government, higher education and leading tech companies — we know how Australian recruiters read your application.",
+      "more": "Meet the team →",
+      "coaches": [
+        { "name": "[Coach name]", "background": "[Ex-government hiring panel]" },
+        { "name": "[Coach name]", "background": "[University background]" },
+        { "name": "[Coach name]", "background": "[Tech industry background]" }
+      ]
+    },
+    "cta": { "title": "Ready for your first offer?", "body": "Book a free 15-minute call. No obligation." }
+  },
+  "stories": {
+    "metaTitle": "Success stories",
+    "hero": {
+      "eyebrow": "Success stories",
+      "title": "See how our clients landed their job offers in Australia.",
+      "lead": "Real outcomes across universities, government and private enterprise — from international graduates to experienced career changers."
+    },
+    "stats": { "clients": "clients coached", "featured": "featured stories", "sectors": "sectors" },
+    "caseStudies": {
+      "eyebrow": "Case studies",
+      "title": "Offers across every sector",
+      "all": "All stories",
+      "filterAria": "Filter by sector",
+      "loadMore": "Load more case studies",
+      "open": "Open case study:",
+      "screenshot": "SCREENSHOT",
+      "screenshotAlt": "Case study screenshot placeholder"
+    },
+    "sectors": [
+      { "key": "education", "name": "Education", "count": 16, "body": "Offers at universities including Melbourne, ANU, UTS, Victoria University and Canberra." },
+      { "key": "government", "name": "Government", "count": 11, "body": "APS, NSW, Queensland and ACT roles — including selection criteria and panel interviews." },
+      { "key": "enterprise", "name": "Enterprise", "count": 9, "body": "Private-sector offers at employers such as Telstra and Omnicom Media Group." }
+    ],
+    "items": [
+      { "sector": "government", "title": "Business Analyst · Government health agency", "height": 340 },
+      { "sector": "education", "title": "[Role] · [University]", "height": 250 },
+      { "sector": "enterprise", "title": "Project Officer · [Employer]", "height": 300 },
+      { "sector": "education", "title": "[Role] · [University]", "height": 420 },
+      { "sector": "government", "title": "[APS role] · [Department]", "height": 260 },
+      { "sector": "enterprise", "title": "[Role] · [Employer]", "height": 360 },
+      { "sector": "education", "title": "[Role] · [University]", "height": 300 },
+      { "sector": "government", "title": "[Role] · [Department]", "height": 400 },
+      { "sector": "education", "title": "[Role] · [University]", "height": 230 },
+      { "sector": "enterprise", "title": "[Role] · [Employer]", "height": 280 },
+      { "sector": "government", "title": "[Role] · [Department]", "height": 320 },
+      { "sector": "education", "title": "[Role] · [University]", "height": 360 },
+      { "sector": "enterprise", "title": "[Role] · [Employer]", "height": 240 },
+      { "sector": "education", "title": "[Role] · [University]", "height": 310 },
+      { "sector": "government", "title": "[Role] · [Department]", "height": 270 },
+      { "sector": "education", "title": "[Role] · [University]", "height": 340 }
+    ],
+    "cta": { "title": "Your story could be next.", "body": "Book a free 15-minute call and we'll map out your path to an offer." }
+  },
+  "team": {
+    "metaTitle": "Our team",
+    "hero": {
+      "eyebrow": "Our team",
+      "title": "Coaches who work in the roles you're applying for.",
+      "lead": "Seven coaches from Telstra, Metro Trains, the University of Melbourne, Deakin University and the Australian Federal Government — bringing current, insider knowledge of how Australian employers hire."
+    },
+    "stats": { "coaches": "specialist coaches", "clients": "clients coached" },
+    "founder": {
+      "eyebrow": "Founder",
+      "name": "Chloe",
+      "title": "FOUNDER & PRINCIPAL COACH",
+      "portrait": "[Chloe — founder portrait, natural light]",
+      "portraitAlt": "Chloe — founder portrait placeholder",
+      "quote": "[A short personal line from Chloe on why she started Aspen.]",
+      "facts": [
+        { "k": "Current role", "v": "Senior Specialist, Marketing Technology — Telstra" },
+        { "k": "Background", "v": "Master of Marketing; previously at an Australian public university" },
+        { "k": "Coaching focus", "v": "MarTech, data, finance, marketing and government applications" },
+        { "k": "Track record", "v": "500+ clients coached into roles in Australia and Singapore" }
+      ],
+      "cta": "Book a call with Chloe"
+    },
+    "coaches": {
+      "eyebrow": "Our coaches",
+      "title": "Matched to your industry and goals",
+      "lead": "Every client is paired with the coach whose sector and experience fit their target role.",
+      "portrait": "portrait",
+      "items": [
+        {
+          "name": "Patrick",
+          "role": "Principal Coach",
+          "current": "Senior Tech Lead, Melbourne Metro Trains",
+          "bio": "Master of Engineering and volunteer career mentor. Helps professionals break through a career plateau or pivot into a new role.",
+          "tags": ["Engineering", "Data analysis", "Technical leadership", "Career progression"]
+        },
+        {
+          "name": "Harley",
+          "role": "Career Coach · Government & Higher Education",
+          "current": "University of Melbourne",
+          "bio": "5+ years in Australian higher education and a University of Melbourne master's graduate. Warm, practical coaching for early-career professionals and career changers.",
+          "tags": ["APS recruitment", "State government", "Graduate programs"]
+        },
+        {
+          "name": "Howard",
+          "role": "Senior Career Coach",
+          "current": "Business Analyst · formerly Senior Operations Analyst, WPP",
+          "bio": "Structured, results-focused coaching drawn from project and operations work.",
+          "tags": ["Project management", "Process & systems", "Government applications"]
+        },
+        {
+          "name": "Jessie",
+          "role": "Career Coach · Higher Education Career Development",
+          "current": "Employability & Internship Advisor, Deakin University",
+          "bio": "Certified career development practitioner (CDI member) with 7+ years of university career guidance.",
+          "tags": ["Career planning", "Employability", "Internships", "Academic backgrounds"]
+        },
+        {
+          "name": "Wendy",
+          "role": "Senior Finance & Career Coach",
+          "current": "Client Manager, accounting consultancy · CPA Australia",
+          "bio": "10+ years in financial analysis, budgeting, tax and strategy across retail, hospitality, property and construction.",
+          "tags": ["FP&A", "Business analysis", "Property & construction", "Government applications"]
+        },
+        {
+          "name": "Bin",
+          "role": "Career Coach · Government Career Specialist",
+          "current": "Australian Federal Government",
+          "bio": "Dual master's degrees from ANU; formerly Sales General Manager at an ASX-listed company. Eight federal government interviews, all reaching reference check.",
+          "tags": ["Government interviews", "Corporate interviews", "Sales & customer service", "Finance"]
+        }
+      ]
+    },
+    "expertiseAria": "Coaches by sector",
+    "expertise": [
+      { "area": "Government", "who": "Harley, Howard, Wendy, Bin" },
+      { "area": "Higher education", "who": "Chloe, Harley, Jessie" },
+      { "area": "Tech, data & engineering", "who": "Chloe, Patrick, Howard" },
+      { "area": "Finance & business", "who": "Chloe, Wendy, Bin" }
+    ],
+    "cta": { "title": "Let's work together.", "body": "Tell us your target role — we'll match you with the right coach." }
+  },
+  "book": {
+    "metaTitle": "Book a free call",
+    "hero": {
+      "eyebrow": "Book a free call",
+      "title": "Let's talk about your next role.",
+      "lead": "A short call with an Aspen coach to understand where you are, where you want to go, and the fastest way to get there."
+    },
+    "perks": ["15 minutes, by phone or WeChat", "Matched to a coach in your sector", "No obligation to book a service"],
+    "form": {
+      "title": "Tell us about you",
+      "name": "Full name",
+      "namePlaceholder": "Jane Chen",
+      "email": "Email",
+      "emailPlaceholder": "you@example.com",
+      "phone": "Mobile",
+      "phonePlaceholder": "04xx xxx xxx",
+      "wechat": "WeChat ID",
+      "optional": "(optional)",
+      "stage": "Where are you now?",
+      "stages": ["International student", "Recent graduate", "Career changer", "Experienced professional"],
+      "role": "Target role or sector",
+      "rolePlaceholder": "e.g. APS 5 policy officer, university project officer",
+      "needs": "What would you like help with?",
+      "needOptions": ["Resume coaching", "Interview coaching", "Selection criteria", "Pathway to Success program", "Not sure yet"],
+      "defaultNeed": 1,
+      "message": "Anything we should know?",
+      "messagePlaceholder": "Visa timeline, interviews coming up, roles you've applied for…",
+      "submit": "Request my free call",
+      "sending": "Sending…",
+      "sent": "Thanks — a coach will contact you within one business day.",
+      "error": "Sorry, that didn't send. Please email us or add us on WeChat.",
+      "emailSubject": "Free call request",
+      "fine": "A coach will contact you within one business day to arrange a time. Your details are only used to prepare for your call."
+    },
+    "next": {
+      "eyebrow": "What happens next",
+      "steps": [
+        { "title": "Send your details", "body": "Tell us where you are and what you need — it takes two minutes." },
+        { "title": "We'll be in touch", "body": "A coach contacts you within one business day to arrange a time that suits you." },
+        { "title": "Talk to a coach", "body": "Get honest advice and a recommended next step — no obligation." }
+      ]
+    },
+    "contact": {
+      "eyebrow": "PREFER TO MESSAGE?",
+      "email": "Email us",
+      "wechat": "Add us on WeChat",
+      "qrAlt": "WeChat QR code placeholder"
+    }
+  }
+}

@@ -1,0 +1,240 @@
+"use client";
+
+import styled from "styled-components";
+import { routes } from "@/content/site";
+import { useI18n } from "@/i18n/I18nProvider";
+import { CtaBanner, PageHero, SectionHeading } from "../sections";
+import { SiteFooter } from "../SiteFooter";
+import { SiteHeader } from "../SiteHeader";
+import { ButtonLink, Container, Eyebrow, Placeholder, SectionDivider, Stack, Stats } from "../ui";
+
+const FounderSection = styled(Container)`
+  padding-top: 96px;
+  padding-bottom: 40px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 64px;
+  align-items: center;
+  ${({ theme }) => theme.mobile} {
+    padding-top: 40px;
+    padding-bottom: 16px;
+    gap: 24px;
+  }
+`;
+
+const Portrait = styled(Placeholder)`
+  flex: 1 1 400px;
+  aspect-ratio: 4 / 5;
+  max-height: 600px;
+  ${({ theme }) => theme.mobile} {
+    flex-basis: 100%;
+  }
+`;
+
+const FounderText = styled(Stack)`
+  flex: 1 1 520px;
+  min-width: 0;
+  h2 { margin: 0; font-size: 48px; letter-spacing: -0.025em; font-weight: 600; }
+  .role { font-size: 14px; font-weight: 600; letter-spacing: 0.12em; color: ${({ theme }) => theme.colors.brown}; }
+  blockquote {
+    margin: 0;
+    font-size: 20px;
+    line-height: 1.6;
+    font-weight: 500;
+    color: ${({ theme }) => theme.colors.inkSoft};
+    padding-left: 20px;
+    border-left: 1px solid ${({ theme }) => theme.colors.tan};
+  }
+  ${({ theme }) => theme.mobile} {
+    h2 { font-size: 34px; }
+    blockquote { font-size: 17px; }
+  }
+`;
+
+const Facts = styled.dl`
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid ${({ theme }) => theme.colors.line};
+  > div {
+    display: grid;
+    grid-template-columns: 160px minmax(0, 1fr);
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid ${({ theme }) => theme.colors.lineSoft};
+  }
+  dt { font-size: 12px; font-weight: 600; letter-spacing: 0.14em; color: ${({ theme }) => theme.colors.brown}; text-transform: uppercase; padding-top: 2px; }
+  dd { margin: 0; font-size: 15px; line-height: 1.55; }
+  ${({ theme }) => theme.mobile} {
+    > div { grid-template-columns: 1fr; gap: 4px; }
+  }
+`;
+
+const CoachesSection = styled(Container)`
+  padding-top: 72px;
+  padding-bottom: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  ${({ theme }) => theme.mobile} {
+    padding-top: 36px;
+    gap: 20px;
+  }
+`;
+
+const HeadRow = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  p { margin: 0; font-size: 16px; color: ${({ theme }) => theme.colors.muted}; max-width: 380px; line-height: 1.6; }
+`;
+
+const CoachGrid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 24px;
+  ${({ theme }) => theme.mobile} {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+`;
+
+const CoachCard = styled.article`
+  background: ${({ theme }) => theme.colors.paper};
+  border: 1px solid ${({ theme }) => theme.colors.line};
+  border-radius: ${({ theme }) => theme.radius.md};
+  display: flex;
+  flex-direction: column;
+  .body { padding: 26px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+  h3 { margin: 0; font-size: 22px; font-weight: 700; }
+  .role { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: ${({ theme }) => theme.colors.brown}; text-transform: uppercase; line-height: 1.5; }
+  .current { margin: 0; font-size: 14px; font-weight: 600; color: ${({ theme }) => theme.colors.inkSoft}; padding-top: 12px; border-top: 1px solid ${({ theme }) => theme.colors.lineSoft}; }
+  .bio { margin: 0; font-size: 14px; color: ${({ theme }) => theme.colors.muted}; line-height: 1.65; }
+  ul { list-style: none; margin: auto 0 0; padding: 6px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  li { font-size: 12px; font-weight: 500; color: ${({ theme }) => theme.colors.brown}; border: 1px solid ${({ theme }) => theme.colors.line}; border-radius: ${({ theme }) => theme.radius.sm}; padding: 4px 8px; }
+  ${({ theme }) => theme.mobile} {
+    .body { padding: 20px; }
+  }
+`;
+
+const ExpertiseGrid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  border-top: 1px solid ${({ theme }) => theme.colors.line};
+  border-bottom: 1px solid ${({ theme }) => theme.colors.line};
+  > div { padding: 28px; border-left: 1px solid ${({ theme }) => theme.colors.line}; display: flex; flex-direction: column; gap: 8px; }
+  > div:first-child { padding-left: 0; border-left: 0; }
+  > div:last-child { padding-right: 0; }
+  h3 { margin: 0; font-size: 18px; font-weight: 700; }
+  p { margin: 0; font-size: 14px; color: ${({ theme }) => theme.colors.muted}; line-height: 1.6; }
+  ${({ theme }) => theme.mobile} {
+    grid-template-columns: 1fr;
+    > div { padding: 18px 0; border-left: 0; border-top: 1px solid ${({ theme }) => theme.colors.lineSoft}; }
+    > div:first-child { border-top: 0; }
+  }
+`;
+
+const ExpertiseSection = styled(Container)`
+  padding-top: 64px;
+  padding-bottom: 8px;
+  ${({ theme }) => theme.mobile} {
+    padding-top: 32px;
+  }
+`;
+
+export function TeamPage() {
+  const { t, href } = useI18n();
+  const p = t.team;
+  const f = p.founder;
+  return (
+    <>
+      <SiteHeader current="team" />
+      <main>
+        <PageHero
+          eyebrow={p.hero.eyebrow}
+          title={p.hero.title}
+          lead={p.hero.lead}
+          asideBasis={380}
+          aside={
+            <Stats
+              items={[
+                { value: String(p.coaches.items.length + 1), label: p.stats.coaches },
+                { value: "500+", label: p.stats.clients },
+              ]}
+            />
+          }
+        />
+
+        <FounderSection as="section">
+          <Portrait label={f.portraitAlt}>{f.portrait}</Portrait>
+          <FounderText $gap={22}>
+            <Eyebrow>{f.eyebrow}</Eyebrow>
+            <Stack $gap={6}>
+              <h2>{f.name}</h2>
+              <span className="role">{f.title}</span>
+            </Stack>
+            <blockquote>“{f.quote}”</blockquote>
+            <Facts>
+              {f.facts.map((x) => (
+                <div key={x.k}>
+                  <dt>{x.k}</dt>
+                  <dd>{x.v}</dd>
+                </div>
+              ))}
+            </Facts>
+            <ButtonLink href={href(routes.book)} style={{ alignSelf: "flex-start" }}>
+              {f.cta}
+            </ButtonLink>
+          </FounderText>
+        </FounderSection>
+
+        <SectionDivider />
+
+        <CoachesSection as="section">
+          <HeadRow>
+            <SectionHeading eyebrow={p.coaches.eyebrow} title={p.coaches.title} />
+            <p>{p.coaches.lead}</p>
+          </HeadRow>
+          <CoachGrid>
+            {p.coaches.items.map((c) => (
+              <CoachCard key={c.name}>
+                <Placeholder label={`${c.name} ${p.coaches.portrait}`} $ratio="4 / 3" style={{ borderRadius: 2 }}>
+                  [{c.name} {p.coaches.portrait}]
+                </Placeholder>
+                <div className="body">
+                  <Stack $gap={4}>
+                    <h3>{c.name}</h3>
+                    <span className="role">{c.role}</span>
+                  </Stack>
+                  <p className="current">{c.current}</p>
+                  <p className="bio">{c.bio}</p>
+                  <ul>
+                    {c.tags.map((tag) => (
+                      <li key={tag}>{tag}</li>
+                    ))}
+                  </ul>
+                </div>
+              </CoachCard>
+            ))}
+          </CoachGrid>
+        </CoachesSection>
+
+        <ExpertiseSection as="section" aria-label={p.expertiseAria}>
+          <ExpertiseGrid>
+            {p.expertise.map((e) => (
+              <div key={e.area}>
+                <h3>{e.area}</h3>
+                <p>{e.who}</p>
+              </div>
+            ))}
+          </ExpertiseGrid>
+        </ExpertiseSection>
+
+        <CtaBanner title={p.cta.title} body={p.cta.body} />
+      </main>
+      <SiteFooter />
+    </>
+  );
+}

@@ -1,0 +1,329 @@
+"use client";
+
+import { useState, type FormEvent } from "react";
+import styled from "styled-components";
+import { contact } from "@/content/site";
+import { useI18n } from "@/i18n/I18nProvider";
+import { PageHero, Steps } from "../sections";
+import { SiteFooter } from "../SiteFooter";
+import { SiteHeader } from "../SiteHeader";
+import { Button, Container, Eyebrow, Label, SectionDivider, Tick } from "../ui";
+
+// GitHub Pages is static, so the form needs a third-party endpoint
+// (e.g. Formspree, Getform, Basin). Set NEXT_PUBLIC_FORM_ENDPOINT at build
+// time; without it the form falls back to opening a pre-filled email.
+const FORM_ENDPOINT = process.env.NEXT_PUBLIC_FORM_ENDPOINT ?? "";
+
+const Perks = styled.ul`
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid ${({ theme }) => theme.colors.line};
+  li {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid ${({ theme }) => theme.colors.line};
+    font-size: 15px;
+    font-weight: 500;
+  }
+`;
+
+const FormSection = styled(Container)`
+  padding-top: 64px;
+  padding-bottom: 64px;
+  display: flex;
+  justify-content: center;
+  ${({ theme }) => theme.mobile} {
+    padding-top: 28px;
+    padding-bottom: 8px;
+  }
+`;
+
+const Form = styled.form`
+  flex: 0 1 760px;
+  min-width: 0;
+  background: ${({ theme }) => theme.colors.paper};
+  border: 1px solid ${({ theme }) => theme.colors.line};
+  border-radius: ${({ theme }) => theme.radius.md};
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  h2 { margin: 0; font-size: 26px; font-weight: 600; letter-spacing: -0.01em; }
+  .fine { margin: 0; font-size: 12px; color: ${({ theme }) => theme.colors.muted}; line-height: 1.6; }
+  ${({ theme }) => theme.mobile} {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    gap: 16px;
+    h2 { font-size: 22px; }
+  }
+`;
+
+const Row = styled.div`
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  ${({ theme }) => theme.mobile} {
+    grid-template-columns: 1fr;
+  }
+`;
+
+const Field = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  label { font-size: 14px; font-weight: 600; }
+  label span { font-weight: 500; color: ${({ theme }) => theme.colors.muted}; }
+  input, select, textarea {
+    font: inherit;
+    font-size: 16px;
+    padding: 13px 14px;
+    border: 1px solid ${({ theme }) => theme.colors.line};
+    border-radius: ${({ theme }) => theme.radius.sm};
+    background: ${({ theme }) => theme.colors.paper};
+    color: ${({ theme }) => theme.colors.ink};
+    min-height: 48px;
+    width: 100%;
+  }
+  textarea { resize: vertical; }
+`;
+
+const Needs = styled.fieldset`
+  margin: 0;
+  padding: 0;
+  border: 0;
+  legend { font-size: 14px; font-weight: 600; padding: 0 0 10px; }
+  div { display: flex; flex-wrap: wrap; gap: 8px; }
+`;
+
+const NeedChip = styled.button<{ $on: boolean }>`
+  min-height: 40px;
+  padding: 9px 14px;
+  border-radius: ${({ theme }) => theme.radius.sm};
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid ${({ theme, $on }) => ($on ? theme.colors.accent : theme.colors.line)};
+  background: ${({ theme, $on }) => ($on ? theme.colors.accent : "transparent")};
+  color: ${({ theme, $on }) => ($on ? theme.colors.onAccent : theme.colors.ink)};
+`;
+
+const Status = styled.p<{ $error?: boolean }>`
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: ${({ theme }) => theme.radius.sm};
+  font-size: 14px;
+  background: ${({ theme, $error }) => ($error ? "#F6E3E0" : theme.colors.parchment)};
+  color: ${({ theme, $error }) => ($error ? "#7A1E16" : theme.colors.ink)};
+`;
+
+const NextSection = styled(Container)`
+  padding-top: 72px;
+  padding-bottom: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  ${({ theme }) => theme.mobile} {
+    padding-top: 28px;
+    gap: 8px;
+  }
+`;
+
+const ContactSection = styled(Container)`
+  padding-top: 48px;
+  padding-bottom: 96px;
+  ${({ theme }) => theme.mobile} {
+    padding-top: 28px;
+    padding-bottom: 40px;
+  }
+`;
+
+const ContactBox = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  border: 1px solid ${({ theme }) => theme.colors.line};
+  border-radius: ${({ theme }) => theme.radius.md};
+  > div { flex: 1 1 360px; padding: 32px; display: flex; gap: 10px; }
+  > div:first-child { flex-direction: column; }
+  > div:last-child { border-left: 1px solid ${({ theme }) => theme.colors.line}; gap: 20px; align-items: center; }
+  h3 { margin: 0; font-size: 22px; font-weight: 600; }
+  .email { font-size: 17px; font-weight: 600; }
+  .qr {
+    width: 96px;
+    height: 96px;
+    flex: 0 0 96px;
+    background: ${({ theme }) => theme.colors.placeholder};
+    outline: 1px solid rgba(121, 84, 67, 0.45);
+    outline-offset: -6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: ${({ theme }) => theme.colors.muted};
+  }
+  ${({ theme }) => theme.mobile} {
+    > div { flex-basis: 100%; padding: 20px; }
+    > div:last-child { border-left: 0; border-top: 1px solid ${({ theme }) => theme.colors.line}; }
+    h3 { font-size: 18px; }
+    .qr { width: 64px; height: 64px; flex-basis: 64px; }
+  }
+`;
+
+type SendState = { kind: "idle" | "sending" | "sent" | "error"; message?: string };
+
+export function BookPage() {
+  const { t } = useI18n();
+  const p = t.book;
+  const f = p.form;
+  const [needs, setNeeds] = useState<string[]>([f.needOptions[f.defaultNeed]]);
+  const [status, setStatus] = useState<SendState>({ kind: "idle" });
+
+  const toggle = (n: string) => setNeeds((cur) => (cur.includes(n) ? cur.filter((x) => x !== n) : [...cur, n]));
+
+  async function onSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const data = new FormData(form);
+    data.set("needs", needs.join(", "));
+
+    if (!FORM_ENDPOINT) {
+      const lines = [...data.entries()].map(([k, v]) => `${k}: ${v}`).join("\n");
+      window.location.href = `mailto:${contact.email}?subject=${encodeURIComponent(f.emailSubject)}&body=${encodeURIComponent(lines)}`;
+      return;
+    }
+
+    setStatus({ kind: "sending" });
+    try {
+      const res = await fetch(FORM_ENDPOINT, { method: "POST", body: data, headers: { Accept: "application/json" } });
+      if (!res.ok) throw new Error(String(res.status));
+      form.reset();
+      setStatus({ kind: "sent", message: f.sent });
+    } catch {
+      setStatus({ kind: "error", message: `${f.error} ${contact.email}` });
+    }
+  }
+
+  return (
+    <>
+      <SiteHeader current="book" />
+      <main>
+        <PageHero
+          compact
+          eyebrow={p.hero.eyebrow}
+          title={p.hero.title}
+          lead={p.hero.lead}
+          asideBasis={360}
+          aside={
+            <Perks>
+              {p.perks.map((perk) => (
+                <li key={perk}>
+                  <Tick size={14} />
+                  {perk}
+                </li>
+              ))}
+            </Perks>
+          }
+        />
+
+        <FormSection as="section" id="book">
+          <Form onSubmit={onSubmit}>
+            <h2>{f.title}</h2>
+            <Row>
+              <Field>
+                <label htmlFor="name">{f.name}</label>
+                <input id="name" name="name" type="text" placeholder={f.namePlaceholder} autoComplete="name" required />
+              </Field>
+              <Field>
+                <label htmlFor="email">{f.email}</label>
+                <input id="email" name="email" type="email" placeholder={f.emailPlaceholder} autoComplete="email" required />
+              </Field>
+            </Row>
+            <Row>
+              <Field>
+                <label htmlFor="phone">{f.phone}</label>
+                <input id="phone" name="phone" type="tel" placeholder={f.phonePlaceholder} autoComplete="tel" />
+              </Field>
+              <Field>
+                <label htmlFor="wechat">
+                  {f.wechat} <span>{f.optional}</span>
+                </label>
+                <input id="wechat" name="wechat" type="text" />
+              </Field>
+            </Row>
+            <Field>
+              <label htmlFor="stage">{f.stage}</label>
+              <select id="stage" name="stage" defaultValue={f.stages[0]}>
+                {f.stages.map((s) => (
+                  <option key={s}>{s}</option>
+                ))}
+              </select>
+            </Field>
+            <Field>
+              <label htmlFor="role">{f.role}</label>
+              <input id="role" name="role" type="text" placeholder={f.rolePlaceholder} />
+            </Field>
+            <Needs>
+              <legend>{f.needs}</legend>
+              <div>
+                {f.needOptions.map((n) => (
+                  <NeedChip key={n} type="button" $on={needs.includes(n)} aria-pressed={needs.includes(n)} onClick={() => toggle(n)}>
+                    {n}
+                  </NeedChip>
+                ))}
+              </div>
+            </Needs>
+            <Field>
+              <label htmlFor="message">
+                {f.message} <span>{f.optional}</span>
+              </label>
+              <textarea id="message" name="message" rows={3} placeholder={f.messagePlaceholder} />
+            </Field>
+            {status.message && (
+              <Status role="status" $error={status.kind === "error"}>
+                {status.message}
+              </Status>
+            )}
+            <Button type="submit" $block disabled={status.kind === "sending"} style={{ minHeight: 52 }}>
+              {status.kind === "sending" ? f.sending : f.submit}
+            </Button>
+            <p className="fine">{f.fine}</p>
+          </Form>
+        </FormSection>
+
+        <SectionDivider />
+
+        <NextSection as="section">
+          <Eyebrow>{p.next.eyebrow}</Eyebrow>
+          <Steps items={p.next.steps} min={260} />
+        </NextSection>
+
+        <ContactSection as="section" id="wechat">
+          <ContactBox>
+            <div>
+              <Label>{p.contact.eyebrow}</Label>
+              <h3>{p.contact.email}</h3>
+              <a className="email" href={`mailto:${contact.email}`}>
+                {contact.email}
+              </a>
+            </div>
+            <div>
+              {/* TODO: replace with the real WeChat QR image */}
+              <div className="qr" role="img" aria-label={p.contact.qrAlt}>
+                QR
+              </div>
+              <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+                <h3>{p.contact.wechat}</h3>
+                <span>{contact.wechat}</span>
+              </div>
+            </div>
+          </ContactBox>
+        </ContactSection>
+      </main>
+      <SiteFooter />
+    </>
+  );
+}
