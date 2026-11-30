@@ -3,10 +3,11 @@
 import { useState } from "react";
 import styled from "styled-components";
 import { useI18n } from "@/i18n/I18nProvider";
+import { asset } from "@/lib/asset";
 import { CtaBanner, PageHero, SectionHeading } from "../sections";
 import { SiteFooter } from "../SiteFooter";
 import { SiteHeader } from "../SiteHeader";
-import { Button, Container, SectionDivider, Stats } from "../ui";
+import { Button, Container, SectionDivider, SHINE_ON_DARK, SHINE_ON_LIGHT, shine, Stats } from "../ui";
 
 type Filter = "all" | string;
 const PAGE_SIZE = 12;
@@ -44,6 +45,8 @@ const Filters = styled.div`
 `;
 
 const Chip = styled.button<{ $on: boolean }>`
+  ${shine}
+  --shine: ${({ $on }) => ($on ? SHINE_ON_DARK : SHINE_ON_LIGHT)};
   display: inline-flex;
   gap: 8px;
   align-items: center;
@@ -62,17 +65,17 @@ const Chip = styled.button<{ $on: boolean }>`
 `;
 
 const Masonry = styled.div`
-  columns: 4 240px;
-  column-gap: 16px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 24px 16px;
   ${({ theme }) => theme.mobile} {
-    columns: 2;
-    column-gap: 12px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 12px;
   }
 `;
 
 const Shot = styled.figure`
-  margin: 0 0 16px;
-  break-inside: avoid;
+  margin: 0;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -83,21 +86,45 @@ const Shot = styled.figure`
     background: ${({ theme }) => theme.colors.paper};
     padding: 8px;
     text-decoration: none;
+    position: relative;
+    transform-origin: 50% 100%;
+    box-shadow: 0 1px 2px rgba(72, 37, 36, 0);
+    /* Slight overshoot on the way up reads as a soft bounce; settles back smoothly. */
+    transition:
+      transform 520ms cubic-bezier(0.34, 1.56, 0.64, 1),
+      box-shadow 520ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 300ms ease;
+    will-change: transform;
   }
-  .img {
+  @media (hover: hover) {
+    &:hover a,
+    a:focus-visible {
+      z-index: 1;
+      transform: translateY(-8px) scale(1.04);
+      border-color: ${({ theme }) => theme.colors.tan};
+      box-shadow:
+        0 18px 36px -12px rgba(72, 37, 36, 0.28),
+        0 6px 12px -6px rgba(72, 37, 36, 0.18);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    a { transition: border-color 200ms ease; }
+    &:hover a, a:focus-visible { transform: none; }
+  }
+  img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 9 / 14;
+    object-fit: cover;
+    object-position: top;
     background: ${({ theme }) => theme.colors.placeholder};
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: ${({ theme }) => theme.colors.muted};
-    font-size: 12px;
-    letter-spacing: 0.08em;
+    border-radius: 2px;
   }
   figcaption { display: flex; flex-direction: column; gap: 3px; }
   .sector { font-size: 11px; font-weight: 600; letter-spacing: 0.16em; color: ${({ theme }) => theme.colors.brown}; text-transform: uppercase; }
   .title { font-size: 14px; font-weight: 600; line-height: 1.4; }
+  .outcome { font-size: 13px; color: ${({ theme }) => theme.colors.muted}; }
   ${({ theme }) => theme.mobile} {
-    margin-bottom: 12px;
     a { padding: 5px; }
     .title { font-size: 12px; }
     .sector { font-size: 10px; }
@@ -131,10 +158,14 @@ export function StoriesPage() {
   const [filter, setFilter] = useState<Filter>("all");
   const [visible, setVisible] = useState(PAGE_SIZE);
 
-  // Counts come from the design (36 featured stories); only 16 placeholders exist so far.
-  const total = p.sectors.reduce((n, s) => n + s.count, 0);
+  // Filter chips count the screenshots actually shown; the sector grid below keeps
+  // the overall numbers from the content file.
+  const countFor = (key: string) => p.items.filter((c) => c.sector === key).length;
   const sectorName = Object.fromEntries(p.sectors.map((s) => [s.key, s.name]));
-  const options = [{ key: "all", name: p.caseStudies.all, count: total }, ...p.sectors];
+  const options = [
+    { key: "all", name: p.caseStudies.all, count: p.items.length },
+    ...p.sectors.map((s) => ({ key: s.key, name: s.name, count: countFor(s.key) })),
+  ].filter((o) => o.count > 0);
 
   const filtered = p.items.filter((c) => filter === "all" || c.sector === filter);
   const shown = filtered.slice(0, visible);
@@ -151,7 +182,7 @@ export function StoriesPage() {
             <Stats
               items={[
                 { value: "500+", label: p.stats.clients },
-                { value: String(total), label: p.stats.featured },
+                { value: String(p.items.length), label: p.stats.featured },
                 { value: String(p.sectors.length), label: p.stats.sectors },
               ]}
             />
@@ -183,15 +214,13 @@ export function StoriesPage() {
           <Masonry>
             {shown.map((c, i) => (
               <Shot key={`${c.title}-${i}`}>
-                {/* TODO: link to the full case study once pages exist */}
-                <a href="#stories" aria-label={`${p.caseStudies.open} ${c.title}`}>
-                  <div className="img" role="img" aria-label={p.caseStudies.screenshotAlt} style={{ height: c.height }}>
-                    {p.caseStudies.screenshot}
-                  </div>
+                <a href={asset(c.image)} target="_blank" rel="noopener" aria-label={`${p.caseStudies.open} ${c.title}`}>
+                  <img src={asset(c.image)} alt={`${c.title} — ${p.caseStudies.screenshotAlt}`} loading="lazy" decoding="async" />
                 </a>
                 <figcaption>
                   <span className="sector">{sectorName[c.sector]}</span>
                   <span className="title">{c.title}</span>
+                  <span className="outcome">{c.outcome}</span>
                 </figcaption>
               </Shot>
             ))}

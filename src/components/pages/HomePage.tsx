@@ -4,6 +4,7 @@ import styled from "styled-components";
 import { routes } from "@/content/site";
 import type { Dictionary } from "@/i18n";
 import { useI18n } from "@/i18n/I18nProvider";
+import { asset } from "@/lib/asset";
 import { CtaBanner, SectionHeading, Steps } from "../sections";
 import { SiteFooter } from "../SiteFooter";
 import { SiteHeader } from "../SiteHeader";
@@ -17,7 +18,7 @@ import {
   H1,
   H2,
   Lead,
-  Placeholder,
+  Photo,
   SectionDivider,
   Stack,
   TextLink,
@@ -57,9 +58,28 @@ const Quote = styled.div`
   span { font-size: 13px; color: ${({ theme }) => theme.colors.muted}; }
 `;
 
-const HeroPhoto = styled(Placeholder)`
+const HeroPhoto = styled(Photo)`
   height: 420px;
-  font-size: 15px;
+  /* Floating card: a tight contact shadow plus a wide, soft oxblood-tinted one. */
+  box-shadow:
+    0 1px 3px rgba(72, 37, 36, 0.08),
+    0 8px 16px -6px rgba(72, 37, 36, 0.16),
+    0 14px 28px -14px rgba(72, 37, 36, 0.28);
+  transition:
+    transform 600ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  @media (hover: hover) {
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow:
+        0 2px 4px rgba(72, 37, 36, 0.08),
+        0 10px 20px -6px rgba(72, 37, 36, 0.18),
+        0 18px 32px -14px rgba(72, 37, 36, 0.32);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &:hover { transform: none; }
+  }
   ${({ theme }) => theme.mobile} {
     height: 260px;
   }
@@ -96,30 +116,40 @@ const LogoGrid = styled.ul`
   li {
     border-right: 1px solid ${({ theme }) => theme.colors.line};
     border-bottom: 1px solid ${({ theme }) => theme.colors.line};
-    padding: 20px 16px;
+    padding: 28px 16px 20px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 12px;
+    gap: 14px;
     text-align: center;
   }
   .mark {
-    width: 56px;
-    height: 56px;
-    border: 1px solid ${({ theme }) => theme.colors.line};
-    border-radius: ${({ theme }) => theme.radius.sm};
+    width: 100%;
+    height: 72px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 14px;
-    font-weight: 600;
-    color: ${({ theme }) => theme.colors.accent};
   }
-  .name { font-size: 14px; font-weight: 600; color: ${({ theme }) => theme.colors.inkSoft}; line-height: 1.35; }
+  .mark img {
+    display: block;
+    max-width: min(170px, 100%);
+    max-height: 100%;
+    object-fit: contain;
+  }
+  .name { font-size: 13px; font-weight: 600; color: ${({ theme }) => theme.colors.muted}; line-height: 1.35; }
+  /* Full-colour logos with a soft bounce on hover. */
+  @media (hover: hover) {
+    .mark img { transition: transform 520ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+    li:hover .mark img { transform: scale(1.06); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    li:hover .mark img { transform: none; }
+  }
   ${({ theme }) => theme.mobile} {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    li { padding: 16px 10px; gap: 8px; }
-    .mark { width: 44px; height: 44px; font-size: 12px; }
+    li { padding: 20px 10px 14px; gap: 10px; }
+    .mark { height: 52px; }
+    .mark img { max-width: min(130px, 100%); }
     .name { font-size: 12px; }
   }
 `;
@@ -282,7 +312,6 @@ const CoachRow = styled.div`
   flex-wrap: wrap;
   gap: 20px;
   > div { flex: 1 1 150px; display: flex; flex-direction: column; gap: 10px; }
-  .photo { aspect-ratio: 1; border-radius: ${({ theme }) => theme.radius.md}; background: ${({ theme }) => theme.colors.placeholder}; }
   span { font-size: 14px; color: ${({ theme }) => theme.colors.muted}; }
   ${({ theme }) => theme.mobile} {
     display: grid;
@@ -316,9 +345,7 @@ export function HomePage() {
               </ButtonRow>
             </Stack>
             <Stack $gap={16}>
-              <HeroPhoto label={h.hero.photoAlt} $inset={12}>
-                {h.hero.photo}
-              </HeroPhoto>
+              <HeroPhoto src={h.hero.photo} alt={h.hero.photoAlt} focus="50% 35%" eager />
               <Quote>
                 <div className="avatar" />
                 <Stack $gap={4}>
@@ -336,8 +363,9 @@ export function HomePage() {
             <LogoGrid>
               {h.logos.items.map((l) => (
                 <li key={l.short}>
-                  <div className="mark" role="img" aria-label={`${l.name} ${h.logos.logoSuffix}`}>
-                    {l.short}
+                  <div className="mark">
+                    {/* eslint-disable-next-line @next/next/no-img-element -- static export */}
+                    <img src={asset(l.logo)} alt={`${l.name} ${h.logos.logoSuffix}`} loading="lazy" decoding="async" />
                   </div>
                   <span className="name">{l.name}</span>
                 </li>
@@ -401,8 +429,8 @@ export function HomePage() {
             </Stack>
             <CoachRow>
               {h.team.coaches.map((c) => (
-                <div key={c.background}>
-                  <div className="photo" />
+                <div key={c.name}>
+                  <Photo src={c.photo} alt={c.name} ratio="1 / 1" focus="50% 25%" />
                   <strong>{c.name}</strong>
                   <span>{c.background}</span>
                 </div>

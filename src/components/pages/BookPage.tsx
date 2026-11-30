@@ -7,7 +7,7 @@ import { useI18n } from "@/i18n/I18nProvider";
 import { PageHero, Steps } from "../sections";
 import { SiteFooter } from "../SiteFooter";
 import { SiteHeader } from "../SiteHeader";
-import { Button, Container, Eyebrow, Label, SectionDivider, Tick } from "../ui";
+import { Button, Container, Eyebrow, Label, SectionDivider, SHINE_ON_DARK, SHINE_ON_LIGHT, shine, Tick } from "../ui";
 
 // GitHub Pages is static, so the form needs a third-party endpoint
 // (e.g. Formspree, Getform, Basin). Set NEXT_PUBLIC_FORM_ENDPOINT at build
@@ -100,6 +100,8 @@ const Needs = styled.fieldset`
 `;
 
 const NeedChip = styled.button<{ $on: boolean }>`
+  ${shine}
+  --shine: ${({ $on }) => ($on ? SHINE_ON_DARK : SHINE_ON_LIGHT)};
   min-height: 40px;
   padding: 9px 14px;
   border-radius: ${({ theme }) => theme.radius.sm};

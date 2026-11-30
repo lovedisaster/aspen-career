@@ -6,7 +6,7 @@ import { useI18n } from "@/i18n/I18nProvider";
 import { CtaBanner, PageHero, SectionHeading } from "../sections";
 import { SiteFooter } from "../SiteFooter";
 import { SiteHeader } from "../SiteHeader";
-import { ButtonLink, Container, Eyebrow, Placeholder, SectionDivider, Stack, Stats } from "../ui";
+import { ButtonLink, Container, Eyebrow, Photo, SectionDivider, Stack, Stats } from "../ui";
 
 const FounderSection = styled(Container)`
   padding-top: 96px;
@@ -22,12 +22,12 @@ const FounderSection = styled(Container)`
   }
 `;
 
-const Portrait = styled(Placeholder)`
+const Portrait = styled.div`
   flex: 1 1 400px;
-  aspect-ratio: 4 / 5;
-  max-height: 600px;
+  max-width: 480px;
   ${({ theme }) => theme.mobile} {
     flex-basis: 100%;
+    max-width: none;
   }
 `;
 
@@ -107,6 +107,7 @@ const CoachCard = styled.article`
   border-radius: ${({ theme }) => theme.radius.md};
   display: flex;
   flex-direction: column;
+  .photo { border-radius: ${({ theme }) => theme.radius.md} ${({ theme }) => theme.radius.md} 0 0; }
   .body { padding: 26px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
   h3 { margin: 0; font-size: 22px; font-weight: 700; }
   .role { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: ${({ theme }) => theme.colors.brown}; text-transform: uppercase; line-height: 1.5; }
@@ -168,7 +169,9 @@ export function TeamPage() {
         />
 
         <FounderSection as="section">
-          <Portrait label={f.portraitAlt}>{f.portrait}</Portrait>
+          <Portrait>
+            <Photo src={f.photo} alt={f.portraitAlt} ratio="4 / 5" eager />
+          </Portrait>
           <FounderText $gap={22}>
             <Eyebrow>{f.eyebrow}</Eyebrow>
             <Stack $gap={6}>
@@ -200,9 +203,7 @@ export function TeamPage() {
           <CoachGrid>
             {p.coaches.items.map((c) => (
               <CoachCard key={c.name}>
-                <Placeholder label={`${c.name} ${p.coaches.portrait}`} $ratio="4 / 3" style={{ borderRadius: 2 }}>
-                  [{c.name} {p.coaches.portrait}]
-                </Placeholder>
+                <Photo src={c.photo} alt={`${c.name} ${p.coaches.portrait}`} ratio="1 / 1" focus="50% 25%" className="photo" />
                 <div className="body">
                   <Stack $gap={4}>
                     <h3>{c.name}</h3>

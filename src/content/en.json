@@ -36,8 +36,8 @@
       "lead": "Coaches from government, universities and tech help you write sharper applications, answer interviews in confident English, and think like someone who's ready to be hired.",
       "primary": "Book a free 15-min call",
       "secondary": "See services & pricing",
-      "photo": "[Photo: coach with client, warm natural light]",
-      "photoAlt": "Coach with client placeholder photo",
+      "photo": "/images/banner.jpg",
+      "photoAlt": "Two colleagues high-fiving across a desk in a bright office",
       "quote": "[Short client quote about getting the offer]",
       "quoteBy": "[Name], now at [Employer]"
     },
@@ -46,16 +46,16 @@
       "aria": "Where clients landed offers",
       "logoSuffix": "logo placeholder",
       "items": [
-        { "short": "UoM", "name": "University of Melbourne" },
-        { "short": "ANU", "name": "Australian National University" },
-        { "short": "UTS", "name": "UTS" },
-        { "short": "VU", "name": "Victoria University" },
-        { "short": "UC", "name": "University of Canberra" },
-        { "short": "NSW", "name": "NSW Government" },
-        { "short": "QLD", "name": "Queensland Government" },
-        { "short": "ACT", "name": "ACT Government" },
-        { "short": "T", "name": "Telstra" },
-        { "short": "OMG", "name": "Omnicom Media Group" }
+        { "short": "UoM", "name": "University of Melbourne", "logo": "/images/logos/unimelb.svg" },
+        { "short": "ANU", "name": "Australian National University", "logo": "/images/logos/anu.svg" },
+        { "short": "UTS", "name": "UTS", "logo": "/images/logos/uts.svg" },
+        { "short": "VU", "name": "Victoria University", "logo": "/images/logos/vu.svg" },
+        { "short": "UC", "name": "University of Canberra", "logo": "/images/logos/canberra.svg" },
+        { "short": "NSW", "name": "NSW Government", "logo": "/images/logos/nsw-gov.svg" },
+        { "short": "QLD", "name": "Queensland Government", "logo": "/images/logos/qld-gov.svg" },
+        { "short": "ACT", "name": "ACT Government", "logo": "/images/logos/act-gov.svg" },
+        { "short": "T", "name": "Telstra", "logo": "/images/logos/telstra.svg" },
+        { "short": "OMG", "name": "Omnicom Media Group", "logo": "/images/logos/omnicom.svg" }
       ]
     },
     "process": {
@@ -147,9 +147,9 @@
       "lead": "Our team comes from government, higher education and leading tech companies — we know how Australian recruiters read your application.",
       "more": "Meet the team →",
       "coaches": [
-        { "name": "[Coach name]", "background": "[Ex-government hiring panel]" },
-        { "name": "[Coach name]", "background": "[University background]" },
-        { "name": "[Coach name]", "background": "[Tech industry background]" }
+        { "name": "Patrick", "background": "Senior Tech Lead, Melbourne Metro Trains", "photo": "/images/coaches/patrick.jpg" },
+        { "name": "Harley", "background": "Government & higher education, University of Melbourne", "photo": "/images/coaches/harley.jpg" },
+        { "name": "Bin", "background": "Government career specialist, Australian Federal Government", "photo": "/images/coaches/bin.jpg" }
       ]
     },
     "cta": { "title": "Ready for your first offer?", "body": "Book a free 15-minute call. No obligation." }
@@ -169,8 +169,7 @@
       "filterAria": "Filter by sector",
       "loadMore": "Load more case studies",
       "open": "Open case study:",
-      "screenshot": "SCREENSHOT",
-      "screenshotAlt": "Case study screenshot placeholder"
+      "screenshotAlt": "Offer screenshot, personal details hidden"
     },
     "sectors": [
       { "key": "education", "name": "Education", "count": 16, "body": "Offers at universities including Melbourne, ANU, UTS, Victoria University and Canberra." },
@@ -178,22 +177,14 @@
       { "key": "enterprise", "name": "Enterprise", "count": 9, "body": "Private-sector offers at employers such as Telstra and Omnicom Media Group." }
     ],
     "items": [
-      { "sector": "government", "title": "Business Analyst · Government health agency", "height": 340 },
-      { "sector": "education", "title": "[Role] · [University]", "height": 250 },
-      { "sector": "enterprise", "title": "Project Officer · [Employer]", "height": 300 },
-      { "sector": "education", "title": "[Role] · [University]", "height": 420 },
-      { "sector": "government", "title": "[APS role] · [Department]", "height": 260 },
-      { "sector": "enterprise", "title": "[Role] · [Employer]", "height": 360 },
-      { "sector": "education", "title": "[Role] · [University]", "height": 300 },
-      { "sector": "government", "title": "[Role] · [Department]", "height": 400 },
-      { "sector": "education", "title": "[Role] · [University]", "height": 230 },
-      { "sector": "enterprise", "title": "[Role] · [Employer]", "height": 280 },
-      { "sector": "government", "title": "[Role] · [Department]", "height": 320 },
-      { "sector": "education", "title": "[Role] · [University]", "height": 360 },
-      { "sector": "enterprise", "title": "[Role] · [Employer]", "height": 240 },
-      { "sector": "education", "title": "[Role] · [University]", "height": 310 },
-      { "sector": "government", "title": "[Role] · [Department]", "height": 270 },
-      { "sector": "education", "title": "[Role] · [University]", "height": 340 }
+      { "sector": "education", "title": "Student Service Advisor · Australian National University", "outcome": "Confirmed offer", "image": "/images/case-studies/anu-student-service-advisor.webp" },
+      { "sector": "government", "title": "Landscape Design Officer · City council", "outcome": "Permanent offer", "image": "/images/case-studies/council-landscape-design-officer-offer.webp" },
+      { "sector": "enterprise", "title": "Marketing Executive", "outcome": "Confirmed offer", "image": "/images/case-studies/marketing-executive.webp" },
+      { "sector": "education", "title": "Insights Analyst · Swinburne University of Technology", "outcome": "Confirmed offer", "image": "/images/case-studies/swinburne-insights-analyst.webp" },
+      { "sector": "government", "title": "Landscape Design Officer · City council", "outcome": "From contract to full-time", "image": "/images/case-studies/council-landscape-design-officer-chat.webp" },
+      { "sector": "education", "title": "Torrens Global Education", "outcome": "Offer above the advertised salary", "image": "/images/case-studies/torrens-global-education.webp" },
+      { "sector": "enterprise", "title": "Office Administrator & Manager Assistant", "outcome": "Confirmed offer", "image": "/images/case-studies/office-administrator.webp" },
+      { "sector": "education", "title": "Support Officer · TAFE SA", "outcome": "Selected for the talent pool", "image": "/images/case-studies/tafe-sa-support-officer.webp" }
     ],
     "cta": { "title": "Your story could be next.", "body": "Book a free 15-minute call and we'll map out your path to an offer." }
   },
@@ -209,8 +200,8 @@
       "eyebrow": "Founder",
       "name": "Chloe",
       "title": "FOUNDER & PRINCIPAL COACH",
-      "portrait": "[Chloe — founder portrait, natural light]",
-      "portraitAlt": "Chloe — founder portrait placeholder",
+      "photo": "/images/coaches/chloe.jpg",
+      "portraitAlt": "Chloe, founder of Aspen Career Coaching",
       "quote": "[A short personal line from Chloe on why she started Aspen.]",
       "facts": [
         { "k": "Current role", "v": "Senior Specialist, Marketing Technology — Telstra" },
@@ -228,6 +219,7 @@
       "items": [
         {
           "name": "Patrick",
+          "photo": "/images/coaches/patrick.jpg",
           "role": "Principal Coach",
           "current": "Senior Tech Lead, Melbourne Metro Trains",
           "bio": "Master of Engineering and volunteer career mentor. Helps professionals break through a career plateau or pivot into a new role.",
@@ -235,6 +227,7 @@
         },
         {
           "name": "Harley",
+          "photo": "/images/coaches/harley.jpg",
           "role": "Career Coach · Government & Higher Education",
           "current": "University of Melbourne",
           "bio": "5+ years in Australian higher education and a University of Melbourne master's graduate. Warm, practical coaching for early-career professionals and career changers.",
@@ -242,6 +235,7 @@
         },
         {
           "name": "Howard",
+          "photo": "/images/coaches/howard.jpg",
           "role": "Senior Career Coach",
           "current": "Business Analyst · formerly Senior Operations Analyst, WPP",
           "bio": "Structured, results-focused coaching drawn from project and operations work.",
@@ -249,6 +243,7 @@
         },
         {
           "name": "Jessie",
+          "photo": "/images/coaches/jessie.jpg",
           "role": "Career Coach · Higher Education Career Development",
           "current": "Employability & Internship Advisor, Deakin University",
           "bio": "Certified career development practitioner (CDI member) with 7+ years of university career guidance.",
@@ -256,6 +251,7 @@
         },
         {
           "name": "Wendy",
+          "photo": "/images/coaches/wendy.jpg",
           "role": "Senior Finance & Career Coach",
           "current": "Client Manager, accounting consultancy · CPA Australia",
           "bio": "10+ years in financial analysis, budgeting, tax and strategy across retail, hospitality, property and construction.",
@@ -263,6 +259,7 @@
         },
         {
           "name": "Bin",
+          "photo": "/images/coaches/bin.jpg",
           "role": "Career Coach · Government Career Specialist",
           "current": "Australian Federal Government",
           "bio": "Dual master's degrees from ANU; formerly Sales General Manager at an ASX-listed company. Eight federal government interviews, all reaching reference check.",

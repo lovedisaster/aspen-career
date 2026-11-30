@@ -3,6 +3,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import styled, { css } from "styled-components";
+import { asset } from "@/lib/asset";
 
 /* ---------- Layout ---------- */
 
@@ -106,7 +107,44 @@ export const Label = styled.span`
 
 type Variant = "primary" | "outline" | "light" | "outlineLight";
 
+/** Light glints used by `shine`: bright on dark buttons, warm tan on light ones. */
+export const SHINE_ON_DARK = "rgba(255, 246, 236, 0.32)";
+export const SHINE_ON_LIGHT = "rgba(149, 109, 89, 0.2)";
+
+/**
+ * Hover effect for buttons: a band of light sweeps left → right.
+ * Set `--shine` on the element to change the glint colour.
+ * The sweep only animates on the way in; it resets instantly (off-screen) on leave.
+ */
+export const shine = css`
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 60%;
+    background: linear-gradient(100deg, transparent 0%, var(--shine, ${SHINE_ON_DARK}) 50%, transparent 100%);
+    transform: translateX(-140%) skewX(-20deg);
+    pointer-events: none;
+  }
+  @media (hover: hover) {
+    &:hover::after,
+    &:focus-visible::after {
+      transform: translateX(270%) skewX(-20deg);
+      transition: transform 800ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &::after { display: none; }
+  }
+`;
+
 const buttonStyles = css<{ $variant?: Variant; $block?: boolean }>`
+  ${shine}
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -130,6 +168,7 @@ const buttonStyles = css<{ $variant?: Variant; $block?: boolean }>`
         return css`
           background: ${c.accent};
           border-color: ${c.accent};
+          --shine: ${SHINE_ON_DARK};
           color: ${c.onAccent};
           &:hover { background: ${c.accentHover}; color: ${c.onAccent}; }
         `;
@@ -137,6 +176,7 @@ const buttonStyles = css<{ $variant?: Variant; $block?: boolean }>`
         return css`
           background: ${c.paper};
           border-color: ${c.accent};
+          --shine: ${SHINE_ON_LIGHT};
           color: ${c.accent};
           &:hover { background: ${c.parchment}; color: ${c.accent}; }
         `;
@@ -144,6 +184,7 @@ const buttonStyles = css<{ $variant?: Variant; $block?: boolean }>`
         return css`
           background: ${c.page};
           border-color: ${c.page};
+          --shine: ${SHINE_ON_LIGHT};
           color: ${c.accent};
           &:hover { background: ${c.parchment}; color: ${c.accent}; }
         `;
@@ -151,6 +192,7 @@ const buttonStyles = css<{ $variant?: Variant; $block?: boolean }>`
         return css`
           background: transparent;
           border-color: ${c.line};
+          --shine: ${SHINE_ON_DARK};
           color: ${c.onAccent};
           &:hover { background: rgba(255, 255, 255, 0.06); color: ${c.onAccent}; }
         `;
@@ -235,6 +277,46 @@ export const Placeholder = styled.div.attrs<{ label?: string }>(({ label }) => (
   ${({ $height }) => $height && `height: ${$height};`}
   ${({ $ratio }) => $ratio && `aspect-ratio: ${$ratio};`}
 `;
+
+/** A photo from public/, cropped to fill its box. Paths are base-path aware. */
+const PhotoImg = styled.img<{ $ratio?: string; $focus?: string }>`
+  display: block;
+  width: 100%;
+  object-fit: cover;
+  object-position: ${({ $focus = "50% 30%" }) => $focus};
+  background: ${({ theme }) => theme.colors.placeholder};
+  border-radius: ${({ theme }) => theme.radius.md};
+  ${({ $ratio }) => $ratio && `aspect-ratio: ${$ratio};`}
+`;
+
+export function Photo({
+  src,
+  alt,
+  ratio,
+  focus,
+  className,
+  eager,
+}: {
+  src: string;
+  alt: string;
+  ratio?: string;
+  focus?: string;
+  className?: string;
+  eager?: boolean;
+}) {
+  return (
+    // eslint-disable-next-line @next/next/no-img-element -- static export, images are pre-sized
+    <PhotoImg
+      src={asset(src)}
+      alt={alt}
+      $ratio={ratio}
+      $focus={focus}
+      className={className}
+      loading={eager ? "eager" : "lazy"}
+      decoding="async"
+    />
+  );
+}
 
 /* ---------- Lists ---------- */
 

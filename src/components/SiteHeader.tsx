@@ -8,7 +8,7 @@ import { routes } from "@/content/site";
 import { alternatePath } from "@/i18n";
 import { useI18n } from "@/i18n/I18nProvider";
 import { Logo } from "./Logo";
-import { ButtonLink } from "./ui";
+import { ButtonLink, SHINE_ON_LIGHT, shine } from "./ui";
 
 export type NavKey = "home" | "stories" | "team" | "book";
 
@@ -80,6 +80,8 @@ const NavLink = styled(Link)<{ $current?: boolean }>`
 `;
 
 const LangSwitch = styled.a`
+  ${shine}
+  --shine: ${SHINE_ON_LIGHT};
   min-width: 44px;
   min-height: 44px;
   padding: 0 10px;
@@ -96,6 +98,8 @@ const LangSwitch = styled.a`
 `;
 
 const MenuButton = styled.button`
+  ${shine}
+  --shine: ${SHINE_ON_LIGHT};
   display: none;
   width: 44px;
   height: 44px;

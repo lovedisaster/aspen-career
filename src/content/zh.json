@@ -36,8 +36,8 @@
       "lead": "导师来自政府机构、公立大学和知名科技公司，深谙澳洲招聘流程。从简历、面试到英文表达，一对一陪你走到签约。",
       "primary": "预约免费 15 分钟咨询",
       "secondary": "查看服务与价格",
-      "photo": "[照片：导师与学员，温暖自然光]",
-      "photoAlt": "导师与学员照片占位",
+      "photo": "/images/banner.jpg",
+      "photoAlt": "明亮办公室里，两位同事隔着桌子击掌庆祝",
       "quote": "[一句学员拿到 offer 的评价]",
       "quoteBy": "[姓名]，现就职于 [机构]"
     },
@@ -46,16 +46,16 @@
       "aria": "学员拿到 offer 的机构",
       "logoSuffix": "标志占位",
       "items": [
-        { "short": "UoM", "name": "墨尔本大学" },
-        { "short": "ANU", "name": "澳大利亚国立大学" },
-        { "short": "UTS", "name": "悉尼科技大学" },
-        { "short": "VU", "name": "维多利亚大学" },
-        { "short": "UC", "name": "堪培拉大学" },
-        { "short": "NSW", "name": "新州政府" },
-        { "short": "QLD", "name": "昆州政府" },
-        { "short": "ACT", "name": "首都领地政府" },
-        { "short": "T", "name": "Telstra" },
-        { "short": "OMG", "name": "宏盟媒体集团" }
+        { "short": "UoM", "name": "墨尔本大学", "logo": "/images/logos/unimelb.svg" },
+        { "short": "ANU", "name": "澳大利亚国立大学", "logo": "/images/logos/anu.svg" },
+        { "short": "UTS", "name": "悉尼科技大学", "logo": "/images/logos/uts.svg" },
+        { "short": "VU", "name": "维多利亚大学", "logo": "/images/logos/vu.svg" },
+        { "short": "UC", "name": "堪培拉大学", "logo": "/images/logos/canberra.svg" },
+        { "short": "NSW", "name": "新州政府", "logo": "/images/logos/nsw-gov.svg" },
+        { "short": "QLD", "name": "昆州政府", "logo": "/images/logos/qld-gov.svg" },
+        { "short": "ACT", "name": "首都领地政府", "logo": "/images/logos/act-gov.svg" },
+        { "short": "T", "name": "Telstra", "logo": "/images/logos/telstra.svg" },
+        { "short": "OMG", "name": "宏盟媒体集团", "logo": "/images/logos/omnicom.svg" }
       ]
     },
     "process": {
@@ -147,9 +147,9 @@
       "lead": "我们的导师来自政府机构、高校和知名科技公司，清楚澳洲招聘官如何阅读你的申请。",
       "more": "认识全部导师 →",
       "coaches": [
-        { "name": "[导师姓名]", "background": "[政府招聘背景]" },
-        { "name": "[导师姓名]", "background": "[高校背景]" },
-        { "name": "[导师姓名]", "background": "[科技公司背景]" }
+        { "name": "Patrick", "background": "墨尔本地铁 高级技术负责人", "photo": "/images/coaches/patrick.jpg" },
+        { "name": "Harley", "background": "政府与高校方向 · 墨尔本大学", "photo": "/images/coaches/harley.jpg" },
+        { "name": "Bin", "background": "政府求职专家 · 澳洲联邦政府", "photo": "/images/coaches/bin.jpg" }
       ]
     },
     "cta": { "title": "一起拿下你的第一个 offer", "body": "预约 15 分钟免费咨询，无任何义务。" }
@@ -169,8 +169,7 @@
       "filterAria": "按行业筛选",
       "loadMore": "加载更多案例",
       "open": "查看案例：",
-      "screenshot": "OFFER 截图",
-      "screenshotAlt": "案例截图占位"
+      "screenshotAlt": "offer 截图（个人信息已隐去）"
     },
     "sectors": [
       { "key": "education", "name": "教育", "count": 16, "body": "墨尔本大学、澳国立、悉尼科技大学、维多利亚大学、堪培拉大学等高校 offer。" },
@@ -178,22 +177,14 @@
       { "key": "enterprise", "name": "企业", "count": 9, "body": "Telstra、宏盟媒体集团等私营企业 offer。" }
     ],
     "items": [
-      { "sector": "government", "title": "商业分析师 · 政府卫生机构", "height": 340 },
-      { "sector": "education", "title": "[岗位] · [大学]", "height": 250 },
-      { "sector": "enterprise", "title": "项目专员 · [机构]", "height": 300 },
-      { "sector": "education", "title": "[岗位] · [大学]", "height": 420 },
-      { "sector": "government", "title": "[APS 岗位] · [部门]", "height": 260 },
-      { "sector": "enterprise", "title": "[岗位] · [机构]", "height": 360 },
-      { "sector": "education", "title": "[岗位] · [大学]", "height": 300 },
-      { "sector": "government", "title": "[岗位] · [部门]", "height": 400 },
-      { "sector": "education", "title": "[岗位] · [大学]", "height": 230 },
-      { "sector": "enterprise", "title": "[岗位] · [机构]", "height": 280 },
-      { "sector": "government", "title": "[岗位] · [部门]", "height": 320 },
-      { "sector": "education", "title": "[岗位] · [大学]", "height": 360 },
-      { "sector": "enterprise", "title": "[岗位] · [机构]", "height": 240 },
-      { "sector": "education", "title": "[岗位] · [大学]", "height": 310 },
-      { "sector": "government", "title": "[岗位] · [部门]", "height": 270 },
-      { "sector": "education", "title": "[岗位] · [大学]", "height": 340 }
+      { "sector": "education", "title": "学生服务顾问 · 澳大利亚国立大学", "outcome": "正式 offer", "image": "/images/case-studies/anu-student-service-advisor.webp" },
+      { "sector": "government", "title": "景观设计专员 · 市政府", "outcome": "永久职位 offer", "image": "/images/case-studies/council-landscape-design-officer-offer.webp" },
+      { "sector": "enterprise", "title": "市场营销专员", "outcome": "正式 offer", "image": "/images/case-studies/marketing-executive.webp" },
+      { "sector": "education", "title": "洞察分析师 · 斯威本科技大学", "outcome": "正式 offer", "image": "/images/case-studies/swinburne-insights-analyst.webp" },
+      { "sector": "government", "title": "景观设计专员 · 市政府", "outcome": "合同工转全职", "image": "/images/case-studies/council-landscape-design-officer-chat.webp" },
+      { "sector": "education", "title": "Torrens Global Education", "outcome": "薪资高于招聘预期", "image": "/images/case-studies/torrens-global-education.webp" },
+      { "sector": "enterprise", "title": "办公室行政兼经理助理", "outcome": "正式 offer", "image": "/images/case-studies/office-administrator.webp" },
+      { "sector": "education", "title": "支持专员 · TAFE SA", "outcome": "进入人才库", "image": "/images/case-studies/tafe-sa-support-officer.webp" }
     ],
     "cta": { "title": "下一个成功故事就是你。", "body": "预约 15 分钟免费咨询，我们帮你规划拿 offer 的路径。" }
   },
@@ -209,8 +200,8 @@
       "eyebrow": "创始人",
       "name": "Chloe",
       "title": "创始人 & 首席导师",
-      "portrait": "[Chloe — 创始人肖像，自然光]",
-      "portraitAlt": "Chloe 创始人肖像占位",
+      "photo": "/images/coaches/chloe.jpg",
+      "portraitAlt": "Chloe，Aspen Career Coaching 创始人",
       "quote": "[Chloe 关于创办 Aspen 初衷的一句话]",
       "facts": [
         { "k": "现任职位", "v": "Telstra 营销技术高级专家" },
@@ -228,6 +219,7 @@
       "items": [
         {
           "name": "Patrick",
+          "photo": "/images/coaches/patrick.jpg",
           "role": "首席导师",
           "current": "墨尔本地铁 高级技术负责人",
           "bio": "工程硕士，长期担任志愿职业导师。帮助职场人突破职业瓶颈或顺利转型。",
@@ -235,6 +227,7 @@
         },
         {
           "name": "Harley",
+          "photo": "/images/coaches/harley.jpg",
           "role": "职业导师 · 政府与高等教育",
           "current": "墨尔本大学",
           "bio": "5 年以上澳洲高等教育行业经验，墨尔本大学硕士。为职场新人和转行人士提供温暖、务实的辅导。",
@@ -242,6 +235,7 @@
         },
         {
           "name": "Howard",
+          "photo": "/images/coaches/howard.jpg",
           "role": "资深职业导师",
           "current": "商业分析师 · 曾任 WPP 高级运营分析师",
           "bio": "基于项目与运营实战经验，提供结构化、以结果为导向的辅导。",
@@ -249,6 +243,7 @@
         },
         {
           "name": "Jessie",
+          "photo": "/images/coaches/jessie.jpg",
           "role": "职业导师 · 高校职业发展",
           "current": "迪肯大学 就业与实习顾问",
           "bio": "持证职业发展从业者（CDI 会员），7 年以上高校职业指导经验。",
@@ -256,6 +251,7 @@
         },
         {
           "name": "Wendy",
+          "photo": "/images/coaches/wendy.jpg",
           "role": "资深财务与职业导师",
           "current": "会计咨询公司 客户经理 · CPA Australia",
           "bio": "10 年以上财务分析、预算、税务与战略经验，覆盖零售、酒店、房地产与建筑行业。",
@@ -263,6 +259,7 @@
         },
         {
           "name": "Bin",
+          "photo": "/images/coaches/bin.jpg",
           "role": "职业导师 · 政府求职专家",
           "current": "澳洲联邦政府",
           "bio": "澳国立双硕士；曾任澳交所上市公司销售总经理。八次联邦政府面试全部进入背调环节。",
