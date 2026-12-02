@@ -1,3 +1,70 @@
+# Aspen Career website — guide for AI assistants
+
+This is the Aspen Career Coaching website: a bilingual (English / 简体中文) static
+site built with Next.js, published to GitHub Pages. Most requests are **content
+edits from the site owner** (text, prices, coaches, case studies, images).
+Keep changes small and focused on what was asked.
+
+## Where content lives
+
+| What | File |
+| --- | --- |
+| All English text | `src/content/en.json` |
+| All Chinese text | `src/content/zh.json` |
+| Email address, WeChat ID, page links | `src/content/site.ts` |
+| Coach photos | `public/images/coaches/` |
+| Case-study screenshots | `public/images/case-studies/` |
+| Organisation logos | `public/images/logos/` |
+| Home page banner | `public/images/banner.jpg` |
+
+Sections in the JSON files: `home` (hero, logos, process, services and prices,
+stories, team teaser), `stories` (case studies), `team` (founder, coaches),
+`book` (booking form), plus `nav`, `footer`, `common`, `meta`.
+
+## Rules for content edits
+
+1. **Always edit both languages.** `en.json` and `zh.json` must keep exactly the
+   same keys and the same number of items in lists of objects (coaches,
+   case studies, services…). If only one language was given, write the other
+   one yourself in natural, professional language (Simplified Chinese for zh).
+2. **Don't rename or remove keys** unless asked — components read them.
+3. **Images:** put new files in the right `public/images/...` folder with
+   lowercase-hyphenated names (`jane-smith.jpg`), and reference them in the JSON
+   as `/images/...` (no `public`, no base path). Keep photos under ~300 KB
+   (resize to ~900 px wide — `convert in.png -resize 900x -quality 82 out.jpg`
+   on Linux, `sips` on macOS). Images attached to a GitHub issue can be
+   downloaded from their link with `curl -L`.
+4. Text in `[square brackets]` is placeholder copy waiting for real content.
+5. Don't change code under `src/components`, `src/app`, `src/i18n`, `src/lib`,
+   config files or workflows unless the request needs it. If it does, say so
+   clearly in the PR description.
+6. Prices are in AUD and include GST — keep the existing format (`$150`).
+
+## Check your work
+
+```bash
+npm ci            # first time only
+npm run check     # content check (both languages match, images exist) + type check
+npm run dev       # optional: preview at http://localhost:3000 and /zh/
+```
+
+`npm run check` must pass before you propose the change.
+
+## Propose the change (opens a pull request)
+
+Never push to `main` directly. When the edit is done and checks pass:
+
+```bash
+npm run propose -- "Short description of the change"
+```
+
+This creates a branch, commits, pushes and opens a pull request for the owner
+to review. Merging the PR deploys the site automatically.
+
+If you are running inside GitHub Actions (the `@claude` workflow), commit to the
+branch you were given and open a pull request against `main` with
+`gh pr create` — include a short summary of what changed.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

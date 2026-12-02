@@ -7,6 +7,9 @@
     "build": "next build",
     "preview": "next build && npx --yes serve@14 out",
     "typecheck": "tsc --noEmit",
+    "check:content": "node scripts/check-content.mjs",
+    "check": "npm run check:content && npm run typecheck",
+    "propose": "bash scripts/propose.sh",
     "deploy": "bash scripts/deploy.sh"
   },
   "dependencies": {

@@ -32,6 +32,43 @@ don't match. Contact details shared by both languages (email, WeChat ID) are in
 Text in `[square brackets]` is placeholder content from the design that still needs
 real copy, photos or logos before launch.
 
+## Editing content with AI
+
+The site owner can change content by chatting with an AI. Every change arrives as
+a pull request; merging it deploys. The client-facing how-to is
+[`docs/EDITING-GUIDE.md`](docs/EDITING-GUIDE.md).
+
+```
+request ──► AI edits en.json + zh.json ──► PR ──► checks ──► you review & merge ──► deploy
+```
+
+**Two ways in:**
+
+1. **On GitHub (no install):** open an issue with the *Content change* form, or comment
+   `@claude …` on any issue/PR. [`.github/workflows/claude.yml`](.github/workflows/claude.yml)
+   runs Claude, which edits, runs `npm run check` and opens a PR.
+2. **Any AI on a computer** (Claude Code, Cursor, Copilot, ChatGPT…): the assistant reads
+   [`AGENTS.md`](AGENTS.md) for the rules, edits, then runs
+   `npm run propose -- "what changed"` to open the PR.
+
+**Guard rails:** [`AGENTS.md`](AGENTS.md) tells the AI to edit both languages and stay in
+content; `npm run check` fails if `en.json`/`zh.json` drift apart or an image path is
+missing; [`pr-check.yml`](.github/workflows/pr-check.yml) runs the checks and a full build
+on every PR and flags any change outside `src/content/` and `public/images/`.
+
+### One-time setup (repo owner)
+
+1. **Claude GitHub App + API key** — in Claude Code run `/install-github-app`, or
+   install <https://github.com/apps/claude> on this repo and add an `ANTHROPIC_API_KEY`
+   secret (*Settings → Secrets and variables → Actions*).
+2. **Label** — create a label named `claude` (the issue form adds it):
+   `gh label create claude --color 482524 --description "Ask Claude to make this change"`
+3. **Protect `main`** — *Settings → Branches → Add rule* for `main`: require a pull request,
+   require review from Code Owners ([`.github/CODEOWNERS`](.github/CODEOWNERS)), and require
+   the *Check pull request* status check.
+4. **Invite the client** as a collaborator with **Write** access (needed to trigger Claude;
+   branch protection still stops them merging without your review).
+
 ## Develop
 
 ```bash

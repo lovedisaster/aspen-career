@@ -1,0 +1,36 @@
+name: ✏️ Content change (AI)
+description: Describe a change to the website in plain words. Claude makes the edit and opens a pull request for review.
+title: "Content: "
+labels: ["claude"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Write what you'd like changed — in English or 中文. Be as specific as you can
+        (which page, which section, the new wording). Drag images straight into the box.
+
+        Claude will reply here, make the change in **both languages**, and open a pull
+        request. Nothing goes live until it's reviewed and merged.
+  - type: dropdown
+    id: page
+    attributes:
+      label: Which page?
+      options:
+        - Home
+        - Success stories
+        - Our team
+        - Book a call
+        - Header / footer / every page
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: request
+    attributes:
+      label: What should change?
+      placeholder: |
+        e.g. Update Wendy's bio to: "…"
+        e.g. Change the Advanced program price to $1,800
+        e.g. Add this offer screenshot as a new Government case study (attach the image)
+    validations:
+      required: true
