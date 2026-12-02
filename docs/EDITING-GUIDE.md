@@ -1,58 +1,70 @@
-# Updating the Aspen Career website
+# Updating the Aspen Career website with ChatGPT
 
-You can change anything on the website — text, prices, coaches, success stories,
-photos — just by describing it. An AI assistant makes the change in **both English
-and 中文**, and sends it for review. Once it's approved, the website updates by itself
-within a few minutes.
+You can change the website's text, prices, coaches and success stories by
+describing the change to ChatGPT. It updates **both English and 中文**, and sends
+the change for review. Once it's approved, the website updates by itself within
+a few minutes.
 
-You never edit code, and nothing goes live without a review.
+You never touch code, and nothing goes live until it's been reviewed.
 
 ---
 
-## Option 1 — on GitHub (easiest, nothing to install)
+## One-time setup (about 10 minutes)
 
-1. Go to the website's repository on GitHub and open the **Issues** tab.
-2. Click **New issue** → **✏️ Content change (AI)**.
-3. Pick the page and describe the change in your own words (English or 中文).
-   Attach photos by dragging them into the box.
-4. Click **Create**.
+**You need:** a ChatGPT plan that includes **Codex** (Plus or higher), and a free
+GitHub account.
 
-Claude replies on the issue within a few minutes, makes the change and opens a
-**pull request** (a proposed change). You'll see a link to it in Claude's reply.
+1. **GitHub account** — if you don't have one, sign up free at
+   [github.com](https://github.com/signup), then send your GitHub **username** to
+   the site owner.
+2. **Accept the invitation** — you'll get an email from GitHub inviting you to
+   `aspen-career`. Click **Accept invitation**.
+3. **Connect ChatGPT to the website** —
+   1. Go to [chatgpt.com/codex](https://chatgpt.com/codex) (or click **Codex** in the
+      ChatGPT sidebar).
+   2. Click **Connect to GitHub** and approve access when GitHub asks.
+   3. Choose the repository **lovedisaster/aspen-career**.
+   4. If asked to set up an **environment**, open its settings and type
+      `npm ci` in the **Setup script** box, then save.
 
-**Want something adjusted?** Comment on the pull request starting with `@claude`, e.g.
+That's it — you only do this once.
 
-> @claude make the Chinese wording for Wendy's bio a bit more formal
+---
 
-**Good requests are specific:**
+## Making a change
+
+1. Open [chatgpt.com/codex](https://chatgpt.com/codex) and check the repository
+   says **aspen-career**.
+2. Type what you want changed — in English or 中文 — and click **Code**.
+3. Wait a minute or two. ChatGPT shows a summary of what it changed. Read it over.
+   Want it different? Just reply, e.g. *"Make the Chinese more formal"*.
+4. When you're happy, click **Create PR**.
+5. Let the site owner know. Once they approve it, the website updates within a
+   few minutes.
+
+### Write requests like this
 
 | Instead of… | Try… |
 | --- | --- |
 | "Update the prices" | "Change the Advanced Coaching program price from $1,500 to $1,800" |
-| "Add a new coach" | "Add a coach called Amy, Career Coach · Data & Analytics, currently at NAB. Bio: … Photo attached." |
-| "Add a success story" | "Add this screenshot as a new Education case study: Research Officer at Monash University, confirmed offer." |
+| "Fix Wendy" | "Update Wendy's bio to: '…'" |
+| "Add a coach" | "Add a coach called Amy, Career Coach · Data & Analytics, currently at NAB, with this bio: … (I'll send the photo separately)" |
+| "Change the homepage" | "On the home page, change the main heading to '…'" |
 
-## Option 2 — with your own AI assistant
+### Photos and screenshots
 
-If you use an AI coding assistant on your computer (Claude Code, Cursor, Copilot,
-ChatGPT…) and have the website folder open:
+ChatGPT can't add new image files for you. Send new photos or offer screenshots
+to the site owner (say what they're for). For offer screenshots, **hide names,
+salaries and email addresses** first.
 
-1. Ask it for the change in plain words.
-2. When it's done, ask it to **"propose the change"**. It runs
-   `npm run propose -- "…"`, which checks everything and opens the pull request.
-
-The assistant finds the rules for this website in `AGENTS.md` automatically.
-
-## What happens next
-
-1. Automatic checks run on the pull request (✓ green = all good).
-2. The site owner reviews it and clicks **Merge**.
-3. The website updates automatically, usually within 2–3 minutes.
+---
 
 ## Good to know
 
-- **Both languages are always updated together.** If you only write English, the AI
-  writes the Chinese too (and vice versa) — please read it over.
-- **Photos:** portraits look best square-ish with the face near the top. Offer
-  screenshots: hide names, salaries and email addresses before uploading.
-- Text in `[square brackets]` on the site is placeholder text waiting for real content.
+- **Both languages are always updated.** If you only write English, ChatGPT
+  writes the Chinese too — please read it over.
+- **Nothing breaks the live site.** Every change is checked automatically and
+  reviewed before it goes live.
+- Text in `[square brackets]` on the website is placeholder text waiting for
+  real content — tell ChatGPT what should go there.
+- Stuck? Take a screenshot and send it to the site owner.
