@@ -51,6 +51,39 @@ request ──► AI edits en.json + zh.json ──► PR ──► checks ─�
    [`AGENTS.md`](AGENTS.md) for the rules, edits, then runs
    `npm run propose -- "what changed"` to open the PR.
 
+### Using ChatGPT (Codex)
+
+Plain ChatGPT chat can't change the repo — use **Codex**, OpenAI's coding agent in
+ChatGPT. It reads [`AGENTS.md`](AGENTS.md) automatically, so it follows the same rules.
+
+**Codex in ChatGPT (web) — recommended, no clone needed.** Codex works on its own copy
+of the repo in the cloud.
+
+1. Needs a ChatGPT plan that includes Codex, and the client's GitHub account added to
+   this repo with **Write** access.
+2. One-time: in ChatGPT open **Codex** → connect GitHub → choose `lovedisaster/aspen-career`.
+   In the environment settings set the **setup script** to `npm ci`.
+3. Each change: describe it in plain words (e.g. *"Update Wendy's bio to …, in both
+   languages"*). Codex edits, runs `npm run check`, then click **Create PR**.
+
+**Codex on a computer (Codex app / CLI) — needs a local clone.**
+
+```bash
+# one-time (needs Node.js 22, Git, GitHub CLI and Codex installed)
+git clone https://github.com/lovedisaster/aspen-career.git
+cd aspen-career
+npm ci
+gh auth login
+
+# each time
+git pull                      # get the latest version first
+# … ask Codex for the change; optionally preview with: npm run dev
+npm run propose -- "Update Wendy's bio"   # or ask Codex to "propose the change"
+```
+
+Either way the change arrives as a pull request: checks run, you review and merge, and
+the site deploys.
+
 **Guard rails:** [`AGENTS.md`](AGENTS.md) tells the AI to edit both languages and stay in
 content; `npm run check` fails if `en.json`/`zh.json` drift apart or an image path is
 missing; [`pr-check.yml`](.github/workflows/pr-check.yml) runs the checks and a full build

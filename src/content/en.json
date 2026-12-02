@@ -308,6 +308,14 @@
       "sent": "Thanks — a coach will contact you within one business day.",
       "error": "Sorry, that didn't send. Please email us or add us on WeChat.",
       "emailSubject": "Free call request",
+      "manualTitle": "Almost there — please send us your details",
+      "manualBody": "Copy your details below and send them to us by email or WeChat. A coach will reply within one business day.",
+      "copy": "Copy details",
+      "copied": "Copied ✓",
+      "emailUs": "Email",
+      "openGmail": "Open in Gmail",
+      "openOutlook": "Open in Outlook",
+      "wechatUs": "WeChat",
       "fine": "A coach will contact you within one business day to arrange a time. Your details are only used to prepare for your call."
     },
     "next": {

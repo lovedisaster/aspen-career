@@ -61,9 +61,16 @@ npm run propose -- "Short description of the change"
 This creates a branch, commits, pushes and opens a pull request for the owner
 to review. Merging the PR deploys the site automatically.
 
-If you are running inside GitHub Actions (the `@claude` workflow), commit to the
-branch you were given and open a pull request against `main` with
-`gh pr create` — include a short summary of what changed.
+### Depending on where you are running
+
+| Environment | How to finish |
+| --- | --- |
+| **Local clone** (Claude Code, Codex app/CLI, Cursor, Copilot…) | `git pull` before starting, then `npm run propose -- "…"` when done. Needs `gh auth login` once. |
+| **Codex in ChatGPT (cloud)** | The environment setup script is `npm ci`. Run `npm run check`, then let the user click **Create PR** — don't run `npm run propose` (no GitHub CLI there). Use a clear PR title like "Update Wendy's bio". |
+| **GitHub Actions (`@claude` workflow)** | Commit to the branch you were given and open a PR against `main` with `gh pr create`, with a short summary of what changed. |
+
+Whatever the environment, the PR description should say in plain words what
+changed on the site, and mention any non-content files you touched.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
