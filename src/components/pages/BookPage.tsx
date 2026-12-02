@@ -7,7 +7,7 @@ import { useI18n } from "@/i18n/I18nProvider";
 import { PageHero, Steps } from "../sections";
 import { SiteFooter } from "../SiteFooter";
 import { SiteHeader } from "../SiteHeader";
-import { Button, Container, Eyebrow, Label, SectionDivider, SHINE_ON_DARK, SHINE_ON_LIGHT, shine, Tick } from "../ui";
+import { Button, ButtonLink, Container, Eyebrow, Label, SectionDivider, SHINE_ON_DARK, SHINE_ON_LIGHT, shine, Tick } from "../ui";
 
 // GitHub Pages is static, so the form needs a third-party endpoint
 // (e.g. Formspree, Getform, Basin). Set NEXT_PUBLIC_FORM_ENDPOINT at build
@@ -175,7 +175,33 @@ const ContactBox = styled.div`
   }
 `;
 
-type SendState = { kind: "idle" | "sending" | "sent" | "error"; message?: string };
+type SendState = { kind: "idle" | "sending" | "sent" | "error" | "manual"; message?: string };
+
+const Manual = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  border: 1px solid ${({ theme }) => theme.colors.tan};
+  border-radius: ${({ theme }) => theme.radius.sm};
+  background: ${({ theme }) => theme.colors.parchment};
+  h3 { margin: 0; font-size: 17px; font-weight: 700; }
+  p { margin: 0; font-size: 14px; color: ${({ theme }) => theme.colors.muted}; line-height: 1.6; }
+  pre {
+    margin: 0;
+    padding: 14px;
+    background: ${({ theme }) => theme.colors.paper};
+    border: 1px solid ${({ theme }) => theme.colors.lineSoft};
+    border-radius: ${({ theme }) => theme.radius.sm};
+    font: inherit;
+    font-size: 14px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .contact { font-size: 14px; font-weight: 600; }
+`;
 
 export function BookPage() {
   const { t } = useI18n();
@@ -183,6 +209,8 @@ export function BookPage() {
   const f = p.form;
   const [needs, setNeeds] = useState<string[]>([f.needOptions[f.defaultNeed]]);
   const [status, setStatus] = useState<SendState>({ kind: "idle" });
+  const [summary, setSummary] = useState("");
+  const [copied, setCopied] = useState(false);
 
   const toggle = (n: string) => setNeeds((cur) => (cur.includes(n) ? cur.filter((x) => x !== n) : [...cur, n]));
 
@@ -193,8 +221,19 @@ export function BookPage() {
     data.set("needs", needs.join(", "));
 
     if (!FORM_ENDPOINT) {
-      const lines = [...data.entries()].map(([k, v]) => `${k}: ${v}`).join("\n");
-      window.location.href = `mailto:${contact.email}?subject=${encodeURIComponent(f.emailSubject)}&body=${encodeURIComponent(lines)}`;
+      // No form service configured: show the details so the visitor can send
+      // them by email or WeChat. (Opening the mail app via mailto: is unreliable.)
+      const labels: Record<string, string> = {
+        name: f.name, email: f.email, phone: f.phone, wechat: f.wechat,
+        stage: f.stage, role: f.role, needs: f.needs, message: f.message,
+      };
+      const text = [...data.entries()]
+        .filter(([, v]) => String(v).trim())
+        .map(([k, v]) => `${(labels[k] ?? k).replace(/[?？:：\s]+$/, "")}: ${v}`)
+        .join("\n");
+      setSummary(text);
+      setCopied(false);
+      setStatus({ kind: "manual" });
       return;
     }
 
@@ -208,6 +247,41 @@ export function BookPage() {
       setStatus({ kind: "error", message: `${f.error} ${contact.email}` });
     }
   }
+
+  async function copySummary() {
+    let ok = false;
+    try {
+      await navigator.clipboard.writeText(summary);
+      ok = true;
+    } catch {
+      // Clipboard API refused (permissions, older browser): fall back to a hidden textarea.
+      const ta = document.createElement("textarea");
+      ta.value = summary;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        ok = document.execCommand("copy");
+      } catch {
+        ok = false;
+      }
+      ta.remove();
+    }
+    if (!ok) {
+      // Last resort: select the text so the visitor can press Cmd/Ctrl+C.
+      const pre = document.getElementById("booking-summary");
+      if (pre) window.getSelection()?.selectAllChildren(pre);
+    }
+    setCopied(ok);
+  }
+
+  const subject = encodeURIComponent(f.emailSubject);
+  const body = encodeURIComponent(summary);
+  const to = encodeURIComponent(contact.email);
+  const gmailHref = `https://mail.google.com/mail/?view=cm&fs=1&to=${to}&su=${subject}&body=${body}`;
+  const outlookHref = `https://outlook.live.com/mail/0/deeplink/compose?to=${to}&subject=${subject}&body=${body}`;
 
   return (
     <>
@@ -284,6 +358,32 @@ export function BookPage() {
               </label>
               <textarea id="message" name="message" rows={3} placeholder={f.messagePlaceholder} />
             </Field>
+            {status.kind === "manual" && (
+              <Manual role="status">
+                <h3>{f.manualTitle}</h3>
+                <p>{f.manualBody}</p>
+                <pre id="booking-summary">{summary}</pre>
+                <div className="row">
+                  <Button type="button" $variant="outline" onClick={copySummary}>
+                    {copied ? f.copied : f.copy}
+                  </Button>
+                  <ButtonLink href={gmailHref} target="_blank" rel="noopener" $variant="outline">
+                    {f.openGmail}
+                  </ButtonLink>
+                  <ButtonLink href={outlookHref} target="_blank" rel="noopener" $variant="outline">
+                    {f.openOutlook}
+                  </ButtonLink>
+                </div>
+                <div className="row">
+                  <span className="contact">
+                    {f.emailUs}: <a href={`mailto:${contact.email}?subject=${subject}&body=${body}`}>{contact.email}</a>
+                  </span>
+                  <span className="contact">
+                    {f.wechatUs}: {contact.wechat}
+                  </span>
+                </div>
+              </Manual>
+            )}
             {status.message && (
               <Status role="status" $error={status.kind === "error"}>
                 {status.message}
