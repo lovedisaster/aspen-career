@@ -26,6 +26,11 @@ export function localeMetadata(locale: Locale): Metadata {
   return {
     title: { default: t.meta.title, template: `%s — ${t.meta.siteName}` },
     description: t.meta.description,
+    openGraph: {
+      type: "website",
+      siteName: t.meta.siteName,
+      locale: locale === "zh" ? "zh_CN" : "en_AU",
+    },
   };
 }
 

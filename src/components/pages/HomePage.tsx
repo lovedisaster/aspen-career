@@ -37,6 +37,7 @@ const HeroInner = styled(Container)`
   flex-wrap: wrap;
   gap: 56px;
   align-items: center;
+  h1 { text-wrap: balance; }
   > div:first-child { flex: 1 1 520px; min-width: 0; }
   > div:last-child { flex: 1 1 420px; min-width: 0; }
   ${({ theme }) => theme.mobile} {
@@ -46,16 +47,11 @@ const HeroInner = styled(Container)`
   }
 `;
 
-const Quote = styled.div`
+const BrandCard = styled(Stack)`
   background: ${({ theme }) => theme.colors.paper};
   border-radius: ${({ theme }) => theme.radius.md};
   padding: 20px 22px;
-  display: flex;
-  gap: 14px;
-  align-items: center;
-  .avatar { width: 44px; height: 44px; flex: 0 0 44px; border-radius: 999px; background: ${({ theme }) => theme.colors.parchment}; }
-  strong { font-size: 15px; }
-  span { font-size: 13px; color: ${({ theme }) => theme.colors.muted}; }
+  p { margin: 0; line-height: 1.6; color: ${({ theme }) => theme.colors.muted}; }
 `;
 
 const HeroPhoto = styled(Photo)`
@@ -214,6 +210,7 @@ type Offer = Dictionary["home"]["programs"]["items"][number] | Dictionary["home"
 function OfferCard({ offer }: { offer: Offer }) {
   const { t, href } = useI18n();
   const label = "label" in offer ? offer.label : undefined;
+  const gst = "gstIncluded" in offer && offer.gstIncluded ? t.common.gstIncluded : t.common.gst;
   const featured = "featured" in offer ? offer.featured : false;
   return (
     <Card $featured={featured}>
@@ -221,7 +218,7 @@ function OfferCard({ offer }: { offer: Offer }) {
       <h3>{offer.title}</h3>
       <p className="blurb">{offer.blurb}</p>
       <p className="price">
-        {offer.price} <small>{t.common.gst}</small>
+        {offer.price} <small>{gst}</small>
       </p>
       <CheckList items={offer.features} />
       <ButtonLink href={href(routes.book)} $variant={featured ? "primary" : "outline"} $block>
@@ -346,13 +343,10 @@ export function HomePage() {
             </Stack>
             <Stack $gap={16}>
               <HeroPhoto src={h.hero.photo} alt={h.hero.photoAlt} focus="50% 35%" eager />
-              <Quote>
-                <div className="avatar" />
-                <Stack $gap={4}>
-                  <strong>“{h.hero.quote}”</strong>
-                  <span>{h.hero.quoteBy}</span>
-                </Stack>
-              </Quote>
+              <BrandCard $gap={4}>
+                <strong>{h.hero.brandCard.title}</strong>
+                <p>{h.hero.brandCard.body}</p>
+              </BrandCard>
             </Stack>
           </HeroInner>
         </Hero>
@@ -375,7 +369,7 @@ export function HomePage() {
         </LogoSection>
 
         <Section as="section" $bottom={40}>
-          <SectionHeading eyebrow={h.process.eyebrow} title={h.process.title} lead={h.process.lead} />
+          <SectionHeading eyebrow={h.process.eyebrow} title={h.process.title} />
           <Steps items={h.process.steps} />
         </Section>
 

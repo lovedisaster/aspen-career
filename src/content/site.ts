@@ -12,5 +12,6 @@ export const routes = {
   services: "/#services",
   stories: "/stories/",
   team: "/team/",
+  about: "/about/",
   book: "/book/",
 };

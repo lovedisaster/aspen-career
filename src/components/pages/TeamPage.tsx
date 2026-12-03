@@ -2,11 +2,21 @@
 
 import styled from "styled-components";
 import { routes } from "@/content/site";
+import { fill } from "@/i18n";
 import { useI18n } from "@/i18n/I18nProvider";
 import { CtaBanner, PageHero, SectionHeading } from "../sections";
 import { SiteFooter } from "../SiteFooter";
 import { SiteHeader } from "../SiteHeader";
-import { ButtonLink, Container, Eyebrow, Photo, SectionDivider, Stack, Stats } from "../ui";
+import { ButtonLink, ButtonRow, Container, Eyebrow, Photo, SectionDivider, Stack, TextLink } from "../ui";
+
+const TeamStats = styled.p`
+  margin: 0;
+  padding-top: 16px;
+  border-top: 1px solid ${({ theme }) => theme.colors.line};
+  color: ${({ theme }) => theme.colors.accent};
+  font-weight: 600;
+  line-height: 1.6;
+`;
 
 const FounderSection = styled(Container)`
   padding-top: 96px;
@@ -15,6 +25,7 @@ const FounderSection = styled(Container)`
   flex-wrap: wrap;
   gap: 64px;
   align-items: center;
+  scroll-margin-top: 104px;
   ${({ theme }) => theme.mobile} {
     padding-top: 40px;
     padding-bottom: 16px;
@@ -70,6 +81,13 @@ const Facts = styled.dl`
   }
 `;
 
+const CoachAudience = styled.p`
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.65;
+  strong { display: block; margin-bottom: 4px; }
+`;
+
 const CoachesSection = styled(Container)`
   padding-top: 72px;
   padding-bottom: 32px;
@@ -107,6 +125,7 @@ const CoachCard = styled.article`
   border-radius: ${({ theme }) => theme.radius.md};
   display: flex;
   flex-direction: column;
+  scroll-margin-top: 104px;
   .photo { border-radius: ${({ theme }) => theme.radius.md} ${({ theme }) => theme.radius.md} 0 0; }
   .body { padding: 26px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
   h3 { margin: 0; font-size: 22px; font-weight: 700; }
@@ -122,28 +141,24 @@ const CoachCard = styled.article`
 
 const ExpertiseGrid = styled.div`
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px 24px;
+  padding-block: 20px;
   border-top: 1px solid ${({ theme }) => theme.colors.line};
   border-bottom: 1px solid ${({ theme }) => theme.colors.line};
-  > div { padding: 28px; border-left: 1px solid ${({ theme }) => theme.colors.line}; display: flex; flex-direction: column; gap: 8px; }
-  > div:first-child { padding-left: 0; border-left: 0; }
-  > div:last-child { padding-right: 0; }
+  > div { display: flex; flex-direction: column; gap: 8px; }
   h3 { margin: 0; font-size: 18px; font-weight: 700; }
-  p { margin: 0; font-size: 14px; color: ${({ theme }) => theme.colors.muted}; line-height: 1.6; }
+  ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  a { display: inline-block; padding-block: 4px; font-size: 14px; text-underline-offset: 3px; }
+  @media (max-width: 1000px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   ${({ theme }) => theme.mobile} {
     grid-template-columns: 1fr;
-    > div { padding: 18px 0; border-left: 0; border-top: 1px solid ${({ theme }) => theme.colors.lineSoft}; }
-    > div:first-child { border-top: 0; }
   }
 `;
 
-const ExpertiseSection = styled(Container)`
-  padding-top: 64px;
-  padding-bottom: 8px;
-  ${({ theme }) => theme.mobile} {
-    padding-top: 32px;
-  }
-`;
+const coachId = (name: string) => name.toLowerCase().replace(/\s+/g, "-");
 
 export function TeamPage() {
   const { t, href } = useI18n();
@@ -159,16 +174,11 @@ export function TeamPage() {
           lead={p.hero.lead}
           asideBasis={380}
           aside={
-            <Stats
-              items={[
-                { value: String(p.coaches.items.length + 1), label: p.stats.coaches },
-                { value: "500+", label: p.stats.clients },
-              ]}
-            />
+            <TeamStats>{fill(p.stats.coaches, { n: p.coaches.items.length + 1 })} · {p.stats.clients}</TeamStats>
           }
         />
 
-        <FounderSection as="section">
+        <FounderSection as="section" id={coachId(f.name)} tabIndex={-1}>
           <Portrait>
             <Photo src={f.photo} alt={f.portraitAlt} ratio="4 / 5" eager />
           </Portrait>
@@ -187,9 +197,14 @@ export function TeamPage() {
                 </div>
               ))}
             </Facts>
-            <ButtonLink href={href(routes.book)} style={{ alignSelf: "flex-start" }}>
-              {f.cta}
-            </ButtonLink>
+            <CoachAudience>
+              <strong>{p.whoICanHelp}</strong>
+              {f.audience}
+            </CoachAudience>
+            <ButtonRow>
+              <ButtonLink href={href(`${routes.about}#chloe`)} $variant="outline">{f.storyLink}</ButtonLink>
+              <ButtonLink href={href(routes.book)}>{f.cta}</ButtonLink>
+            </ButtonRow>
           </FounderText>
         </FounderSection>
 
@@ -200,9 +215,21 @@ export function TeamPage() {
             <SectionHeading eyebrow={p.coaches.eyebrow} title={p.coaches.title} />
             <p>{p.coaches.lead}</p>
           </HeadRow>
+          <ExpertiseGrid as="nav" aria-label={p.expertiseAria}>
+            {p.expertise.map(({ area, who }) => (
+              <div key={area}>
+                <h3>{area}</h3>
+                <ul>
+                  {who.map((name) => (
+                    <li key={name}><TextLink href={`#${coachId(name)}`}>{name}</TextLink></li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </ExpertiseGrid>
           <CoachGrid>
             {p.coaches.items.map((c) => (
-              <CoachCard key={c.name}>
+              <CoachCard key={c.name} id={coachId(c.name)} tabIndex={-1}>
                 <Photo src={c.photo} alt={`${c.name} ${p.coaches.portrait}`} ratio="1 / 1" focus="50% 25%" className="photo" />
                 <div className="body">
                   <Stack $gap={4}>
@@ -211,6 +238,10 @@ export function TeamPage() {
                   </Stack>
                   <p className="current">{c.current}</p>
                   <p className="bio">{c.bio}</p>
+                  <CoachAudience>
+                    <strong>{p.whoICanHelp}</strong>
+                    {c.audience}
+                  </CoachAudience>
                   <ul>
                     {c.tags.map((tag) => (
                       <li key={tag}>{tag}</li>
@@ -221,17 +252,6 @@ export function TeamPage() {
             ))}
           </CoachGrid>
         </CoachesSection>
-
-        <ExpertiseSection as="section" aria-label={p.expertiseAria}>
-          <ExpertiseGrid>
-            {p.expertise.map((e) => (
-              <div key={e.area}>
-                <h3>{e.area}</h3>
-                <p>{e.who}</p>
-              </div>
-            ))}
-          </ExpertiseGrid>
-        </ExpertiseSection>
 
         <CtaBanner title={p.cta.title} body={p.cta.body} />
       </main>

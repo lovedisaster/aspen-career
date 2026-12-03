@@ -97,6 +97,7 @@ export function SiteFooter() {
             <Link href={href(routes.services)}>{t.nav.services}</Link>
             <Link href={href(routes.stories)}>{t.nav.stories}</Link>
             <Link href={href(routes.team)}>{t.nav.team}</Link>
+            <Link href={href(routes.about)}>{t.nav.about}</Link>
           </Col>
           <Col>
             <span>{t.footer.contact}</span>

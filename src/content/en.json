@@ -1,14 +1,15 @@
 {
   "meta": {
-    "siteName": "Aspen Career",
-    "title": "Aspen Career — Career coaching in Australia",
-    "description": "Career coaching for international students and career changers in Australia. Resume, selection criteria and interview coaching from coaches in government, universities and tech."
+    "siteName": "Aspen Career Coaching",
+    "title": "Aspen Career Coaching — Build your career in Australia",
+    "description": "Aspen Career Coaching helps international students and career changers with résumés, selection criteria and interviews for roles across Australia."
   },
   "nav": {
     "services": "Services",
     "stories": "Success stories",
     "team": "Our team",
-    "book": "Book a free call",
+    "about": "About",
+    "book": "Book your initial consultation",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "switchLabel": "中文",
@@ -25,21 +26,23 @@
   },
   "common": {
     "gst": "+ GST",
+    "gstIncluded": "incl. GST",
     "step": "STEP {n}",
-    "bookFree": "Book a free call",
     "addWechat": "Add us on WeChat"
   },
   "home": {
     "hero": {
       "eyebrow": "For international students & career changers in Australia",
-      "title": "Land your first Australian offer — and the confidence that comes with it.",
+      "title": "Career Coaching for Your Next Role in Australia",
       "lead": "Coaches from government, universities and tech help you write sharper applications, answer interviews in confident English, and think like someone who's ready to be hired.",
       "primary": "Book your initial consultation",
       "secondary": "See services & pricing",
       "photo": "/images/banner.jpg",
       "photoAlt": "Two colleagues high-fiving across a desk in a bright office",
-      "quote": "[Short client quote about getting the offer]",
-      "quoteBy": "[Name], now at [Employer]"
+      "brandCard": {
+        "title": "500+ job seekers supported",
+        "body": "Career coaching for university, government and corporate roles across Australia."
+      }
     },
     "logos": {
       "title": "Our clients have landed offers at",
@@ -61,12 +64,24 @@
     "process": {
       "eyebrow": "The process",
       "title": "How coaching works",
-      "lead": "A clear path from “no callbacks” to signed offer.",
       "steps": [
-        { "title": "Free 15-min call", "body": "We look at your goals, visa timeline and target roles." },
-        { "title": "Fix your applications", "body": "Resume, cover letter and selection criteria rewritten for Australian recruiters." },
-        { "title": "Practise the interview", "body": "Mock interviews with STAR answers and natural English expression." },
-        { "title": "Negotiate & sign", "body": "Salary talk, follow-ups and offer checks before you sign." }
+        {
+          "title": "Start with your initial consultation",
+          "body": "Tell us what roles you’re considering and where you’re getting stuck. We’ll help you identify what to focus on first.",
+          "example": "If you’re applying for a Marketing Executive role, bring the job ad. We can look at whether the employer is prioritising campaign delivery, stakeholder management or reporting, then decide what to highlight in your résumé or practise for the interview."
+        },
+        {
+          "title": "Tailor your application",
+          "body": "Show how your experience meets the requirements in your résumé, cover letter or selection criteria responses."
+        },
+        {
+          "title": "Practise for your interview",
+          "body": "Rehearse likely questions and get feedback on how you explain your experience."
+        },
+        {
+          "title": "Get support at the offer stage",
+          "body": "If you receive an offer, we can help you prepare for a salary conversation or review the next steps."
+        }
       ]
     },
     "services": {
@@ -75,11 +90,12 @@
       "lead": "Targeted support for your immediate job search needs.",
       "items": [
         {
-          "title": "Initial Consultation",
+          "title": "Paid initial consultation",
           "blurb": "Not sure where to start?",
-          "price": "$49.99",
-          "features": ["15-minute phone consultation", "Discuss your career goals", "Explore your next steps"],
-          "cta": "Learn more"
+          "price": "$55",
+          "gstIncluded": true,
+          "features": ["15-minute consultation", "Discuss your career goals", "Explore your next steps"],
+          "cta": "Book your initial consultation"
         },
         {
           "title": "Resume Coaching",
@@ -130,7 +146,7 @@
         }
       ]
     },
-    "pricingNote": "All prices in AUD, excluding GST. Programme inclusions and terms are illustrative and must be confirmed before launch.",
+    "pricingNote": "All prices in AUD. Programme inclusions and terms are illustrative and must be confirmed before launch.",
     "stories": {
       "eyebrow": "Success stories",
       "title": "Real offers, real people",
@@ -152,7 +168,10 @@
         { "name": "Bin", "background": "Government career specialist, Australian Federal Government", "photo": "/images/coaches/bin.jpg" }
       ]
     },
-    "cta": { "title": "Ready for your first offer?", "body": "Book a free 15-minute call. No obligation." }
+    "cta": {
+      "title": "What should you focus on next?",
+      "body": "Bring your target role or a job ad to your initial consultation. We’ll discuss where you are in your search and what to work on first."
+    }
   },
   "stories": {
     "metaTitle": "Success stories",
@@ -186,30 +205,32 @@
       { "sector": "enterprise", "title": "Office Administrator & Manager Assistant", "outcome": "Confirmed offer", "image": "/images/case-studies/office-administrator.webp" },
       { "sector": "education", "title": "Support Officer · TAFE SA", "outcome": "Selected for the talent pool", "image": "/images/case-studies/tafe-sa-support-officer.webp" }
     ],
-    "cta": { "title": "Your story could be next.", "body": "Book a free 15-minute call and we'll map out your path to an offer." }
+    "cta": { "title": "Your story could be next.", "body": "Book your initial consultation and we'll help you decide what to focus on next." }
   },
   "team": {
     "metaTitle": "Our team",
     "hero": {
       "eyebrow": "Our team",
-      "title": "Coaches who work in the roles you're applying for.",
-      "lead": "Seven coaches from Telstra, Metro Trains, the University of Melbourne, Deakin University and the Australian Federal Government — bringing current, insider knowledge of how Australian employers hire."
+      "title": "Find a coach who understands your target sector",
+      "lead": "Our coaches bring experience across Australian universities, government and business. Tell us what role you’re aiming for and whether you’d like help with your application, interview preparation or career direction. We’ll match you with a coach based on your goals."
     },
-    "stats": { "coaches": "specialist coaches", "clients": "clients coached" },
+    "stats": { "coaches": "{n} coaches", "clients": "500+ job seekers supported" },
+    "whoICanHelp": "Who I can help",
     "founder": {
       "eyebrow": "Founder",
       "name": "Chloe",
       "title": "FOUNDER & PRINCIPAL COACH",
       "photo": "/images/coaches/chloe.jpg",
       "portraitAlt": "Chloe, founder of Aspen Career Coaching",
-      "quote": "[A short personal line from Chloe on why she started Aspen.]",
+      "quote": "I started Aspen Career Coaching to help people who are new to Australia or changing careers understand what interviewers are asking and talk about their experience with confidence.",
       "facts": [
         { "k": "Current role", "v": "Senior Specialist, Marketing Technology — Telstra" },
         { "k": "Background", "v": "Master of Marketing; previously at an Australian public university" },
-        { "k": "Coaching focus", "v": "MarTech, data, finance, marketing and government applications" },
-        { "k": "Track record", "v": "500+ clients coached into roles in Australia and Singapore" }
+        { "k": "Coaching focus", "v": "MarTech, data, finance, marketing and government applications" }
       ],
-      "cta": "Book a call with Chloe"
+      "audience": "I can help you position your experience and prepare interview examples for roles in marketing, marketing technology or data.",
+      "cta": "Book your initial consultation",
+      "storyLink": "Read Chloe’s founder story"
     },
     "coaches": {
       "eyebrow": "Our coaches",
@@ -223,6 +244,7 @@
           "role": "Principal Coach",
           "current": "Senior Tech Lead, Melbourne Metro Trains",
           "bio": "Master of Engineering and volunteer career mentor. Helps professionals break through a career plateau or pivot into a new role.",
+          "audience": "I can help you prepare for engineering, data analysis or technical leadership roles, including a move into leading a team.",
           "tags": ["Engineering", "Data analysis", "Technical leadership", "Career progression"]
         },
         {
@@ -231,6 +253,7 @@
           "role": "Career Coach · Government & Higher Education",
           "current": "University of Melbourne",
           "bio": "5+ years in Australian higher education and a University of Melbourne master's graduate. Warm, practical coaching for early-career professionals and career changers.",
+          "audience": "I can help you understand the recruitment process and prepare applications for APS roles, state government roles or graduate programs.",
           "tags": ["APS recruitment", "State government", "Graduate programs"]
         },
         {
@@ -239,6 +262,7 @@
           "role": "Senior Career Coach",
           "current": "Business Analyst · formerly Senior Operations Analyst, WPP",
           "bio": "Structured, results-focused coaching drawn from project and operations work.",
+          "audience": "I can help you turn project, operations or process improvement experience into examples for your applications and interviews.",
           "tags": ["Project management", "Process & systems", "Government applications"]
         },
         {
@@ -246,7 +270,8 @@
           "photo": "/images/coaches/jessie.jpg",
           "role": "Career Coach · Higher Education Career Development",
           "current": "Employability & Internship Advisor, Deakin University",
-          "bio": "Certified career development practitioner (CDI member) with 7+ years of university career guidance.",
+          "bio": "Jessie has over seven years of university career guidance experience and is a CDI member. She also holds a professional certification in career development.",
+          "audience": "I can help you explore career options, prepare internship applications or show how your academic experience is relevant to the roles you’re applying for.",
           "tags": ["Career planning", "Employability", "Internships", "Academic backgrounds"]
         },
         {
@@ -255,6 +280,7 @@
           "role": "Senior Finance & Career Coach",
           "current": "Client Manager, accounting consultancy · CPA Australia",
           "bio": "10+ years in financial analysis, budgeting, tax and strategy across retail, hospitality, property and construction.",
+          "audience": "I can help you prepare for roles in financial planning and analysis (FP&A), business analysis or accounting.",
           "tags": ["FP&A", "Business analysis", "Property & construction", "Government applications"]
         },
         {
@@ -262,28 +288,53 @@
           "photo": "/images/coaches/bin.jpg",
           "role": "Career Coach · Government Career Specialist",
           "current": "Australian Federal Government",
-          "bio": "Dual master's degrees from ANU; formerly Sales General Manager at an ASX-listed company. Eight federal government interviews, all reaching reference check.",
+          "bio": "Bin holds two master’s degrees from ANU and previously worked as Sales General Manager at an ASX-listed company. In his own job search, he attended eight federal government interviews, all reaching reference check.",
+          "audience": "I can help you prepare for federal government interviews or apply for roles in corporate sales, customer service and business.",
           "tags": ["Government interviews", "Corporate interviews", "Sales & customer service", "Finance"]
         }
       ]
     },
     "expertiseAria": "Coaches by sector",
     "expertise": [
-      { "area": "Government", "who": "Harley, Howard, Wendy, Bin" },
-      { "area": "Higher education", "who": "Chloe, Harley, Jessie" },
-      { "area": "Tech, data & engineering", "who": "Chloe, Patrick, Howard" },
-      { "area": "Finance & business", "who": "Chloe, Wendy, Bin" }
+      { "area": "Government", "who": ["Harley", "Howard", "Wendy", "Bin"] },
+      { "area": "Higher education", "who": ["Chloe", "Harley", "Jessie"] },
+      { "area": "Technology, data and engineering", "who": ["Chloe", "Patrick", "Howard"] },
+      { "area": "Finance and business", "who": ["Chloe", "Wendy", "Bin"] }
     ],
-    "cta": { "title": "Let's work together.", "body": "Tell us your target role — we'll match you with the right coach." }
+    "cta": {
+      "title": "Unsure which coach is right for you?",
+      "body": "Book your initial consultation and tell us what role you’re aiming for and where you are in your job search. We’ll recommend a coach based on the support you need."
+    }
+  },
+  "about": {
+    "title": "About Aspen Career Coaching",
+    "description": "Learn how Aspen Career Coaching helps people build careers in Australia, and meet Chloe, the founder behind our application and interview coaching.",
+    "mission": {
+      "title": "Our Mission",
+      "paragraphs": [
+        "We help more people build careers in Australia that make full use of their skills and experience.",
+        "If you’re new to Australia or changing careers, it can be hard to know what interviewers are looking for. We help you work out what each question is assessing, choose a relevant example from your own experience, and explain what you did and what came of it. You’ll build a way to prepare that you can use in future interviews, too.",
+        "Our coaches bring extensive experience with university and government applications, including selection criteria and panel interviews. We also support people applying for corporate roles. Wherever you want to work, we’ll help you understand the hiring process and show what you can bring to the role."
+      ]
+    },
+    "founder": {
+      "title": "Meet Chloe, Founder of Aspen Career Coaching",
+      "paragraphs": [
+        "I started Aspen Career Coaching to make the Australian hiring process easier to understand, especially for people who are new to Australia or applying to a sector they haven’t worked in before.",
+        "One of my favourite moments in coaching is when someone realises they already have a good example for an interview question. We look at what happened, what they contributed and how to tell that story clearly. I want people to leave a session knowing how to do that for themselves the next time they prepare for an interview."
+      ],
+      "signature": "Chloe, Founder of Aspen Career Coaching"
+    },
+    "meetCoaches": "Meet our coaches"
   },
   "book": {
-    "metaTitle": "Book a free call",
+    "metaTitle": "Book your initial consultation",
     "hero": {
-      "eyebrow": "Book a free call",
+      "eyebrow": "Paid initial consultation",
       "title": "Let's talk about your next role.",
-      "lead": "A short call with an Aspen coach to understand where you are, where you want to go, and the fastest way to get there."
+      "lead": "Talk with a coach from Aspen Career Coaching about your target role, where you are in your job search and what to work on first."
     },
-    "perks": ["15 minutes, by phone or WeChat", "Matched to a coach in your sector", "No obligation to book a service"],
+    "perks": ["A$55 (incl. GST) for 15 minutes", "Consultation by phone or WeChat", "Matched to a coach in your sector"],
     "form": {
       "title": "Tell us about you",
       "name": "Full name",
@@ -303,11 +354,11 @@
       "defaultNeed": 1,
       "message": "Anything we should know?",
       "messagePlaceholder": "Visa timeline, interviews coming up, roles you've applied for…",
-      "submit": "Request my free call",
+      "submit": "Book your initial consultation",
       "sending": "Sending…",
-      "sent": "Thanks — a coach will contact you within one business day.",
+      "sent": "Thanks for requesting an initial consultation. A coach will contact you within one business day.",
       "error": "Sorry, that didn't send. Please email us or add us on WeChat.",
-      "emailSubject": "Free call request",
+      "emailSubject": "Paid initial consultation request",
       "manualTitle": "Almost there — please send us your details",
       "manualBody": "Copy your details below and send them to us by email or WeChat. A coach will reply within one business day.",
       "copy": "Copy details",
@@ -316,14 +367,14 @@
       "openGmail": "Open in Gmail",
       "openOutlook": "Open in Outlook",
       "wechatUs": "WeChat",
-      "fine": "A coach will contact you within one business day to arrange a time. Your details are only used to prepare for your call."
+      "fine": "A coach will contact you within one business day to arrange your consultation. Your details are only used to prepare for the consultation."
     },
     "next": {
       "eyebrow": "What happens next",
       "steps": [
         { "title": "Send your details", "body": "Tell us where you are and what you need — it takes two minutes." },
         { "title": "We'll be in touch", "body": "A coach contacts you within one business day to arrange a time that suits you." },
-        { "title": "Talk to a coach", "body": "Get honest advice and a recommended next step — no obligation." }
+        { "title": "Have your initial consultation", "body": "Discuss your target role with your coach and decide what to focus on first." }
       ]
     },
     "contact": {

@@ -10,13 +10,15 @@ import { useI18n } from "@/i18n/I18nProvider";
 import { Logo } from "./Logo";
 import { ButtonLink, SHINE_ON_LIGHT, shine } from "./ui";
 
-export type NavKey = "home" | "stories" | "team" | "book";
+export type NavKey = "home" | "stories" | "team" | "about" | "book";
+
+const compactNavigation = "@media (max-width: 1000px)";
 
 const Header = styled.header`
   border-top: 3px solid ${({ theme }) => theme.colors.accent};
   border-bottom: 1px solid ${({ theme }) => theme.colors.line};
   background: ${({ theme }) => theme.colors.page};
-  ${({ theme }) => theme.mobile} {
+  ${compactNavigation} {
     position: sticky;
     top: 0;
     z-index: 10;
@@ -28,12 +30,13 @@ const Nav = styled.nav`
   margin: 0 auto;
   padding: 18px 24px;
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  ${({ theme }) => theme.mobile} {
+  ${compactNavigation} {
+    flex-wrap: wrap;
     padding: 12px 20px;
+    > a:first-child { flex: 1 1 0; min-width: 0; }
   }
 `;
 
@@ -42,7 +45,7 @@ const Right = styled.div`
   align-items: center;
   gap: 8px;
   order: 2;
-  ${({ theme }) => theme.mobile} {
+  ${compactNavigation} {
     margin-left: auto;
   }
 `;
@@ -50,13 +53,13 @@ const Right = styled.div`
 const Links = styled.div<{ $open: boolean }>`
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: clamp(16px, 2vw, 28px);
   font-size: 15px;
   font-weight: 500;
   order: 1;
   margin-left: auto;
 
-  ${({ theme }) => theme.mobile} {
+  ${compactNavigation} {
     order: 3;
     margin-left: 0;
     display: ${({ $open }) => ($open ? "flex" : "none")};
@@ -109,7 +112,7 @@ const MenuButton = styled.button`
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  ${({ theme }) => theme.mobile} {
+  ${compactNavigation} {
     display: flex;
   }
 `;
@@ -124,6 +127,7 @@ export function SiteHeader({ current }: { current: NavKey }) {
     { key: "home", path: routes.services, label: t.nav.services },
     { key: "stories", path: routes.stories, label: t.nav.stories },
     { key: "team", path: routes.team, label: t.nav.team },
+    { key: "about", path: routes.about, label: t.nav.about },
   ];
 
   return (

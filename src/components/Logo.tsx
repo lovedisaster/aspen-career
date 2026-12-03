@@ -11,10 +11,12 @@ const Wrap = styled(Link)<{ $small?: boolean }>`
   gap: 10px;
   text-decoration: none;
   color: ${({ theme }) => theme.colors.ink};
+  svg { flex-shrink: 0; }
   span {
     font-weight: 600;
     font-size: ${({ $small }) => ($small ? 18 : 20)}px;
     letter-spacing: -0.01em;
+    text-wrap: balance;
   }
   &:hover { color: ${({ theme }) => theme.colors.ink}; }
   ${({ theme }) => theme.mobile} {
@@ -23,7 +25,7 @@ const Wrap = styled(Link)<{ $small?: boolean }>`
 `;
 
 export function Logo({ small }: { small?: boolean }) {
-  const { href } = useI18n();
+  const { t, href } = useI18n();
   const size = small ? 28 : 32;
   return (
     <Wrap href={href(routes.home)} $small={small}>
@@ -31,7 +33,7 @@ export function Logo({ small }: { small?: boolean }) {
         <path d="M16 3c5 6 8 11 8 16a8 8 0 0 1-16 0c0-5 3-10 8-16Z" fill="#482524" />
         <path d="M16 12v17" stroke="#F5F0E8" strokeWidth="2" strokeLinecap="round" />
       </svg>
-      <span>Aspen Career</span>
+      <span>{t.meta.siteName}</span>
     </Wrap>
   );
 }
