@@ -49,9 +49,9 @@ export function PageHero({
   asideBasis = 420,
   compact,
 }: {
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
-  lead: string;
+  lead?: string;
   aside?: ReactNode;
   asideBasis?: number;
   compact?: boolean;
@@ -60,9 +60,9 @@ export function PageHero({
     <HeroBand>
       <HeroInner $compact={compact}>
         <HeroText $gap={22}>
-          <Eyebrow color="#482524">{eyebrow}</Eyebrow>
+          {eyebrow && <Eyebrow color="#482524">{eyebrow}</Eyebrow>}
           <H1>{title}</H1>
-          <Lead $max={580}>{lead}</Lead>
+          {lead && <Lead $max={580}>{lead}</Lead>}
         </HeroText>
         {aside && <HeroAside $basis={asideBasis}>{aside}</HeroAside>}
       </HeroInner>
@@ -113,6 +113,7 @@ const StepsGrid = styled.ol<{ $min: number }>`
   .num .short { display: none; }
   h3 { margin: 0; font-size: 20px; font-weight: 600; }
   p { margin: 0; color: ${({ theme }) => theme.colors.muted}; line-height: 1.6; }
+  .example { margin-top: 8px; }
 
   ${({ theme }) => theme.mobile} {
     grid-template-columns: 1fr;
@@ -132,7 +133,7 @@ const StepsGrid = styled.ol<{ $min: number }>`
   }
 `;
 
-export function Steps({ items, min = 240 }: { items: { title: string; body: string }[]; min?: number }) {
+export function Steps({ items, min = 240 }: { items: { title: string; body: string; example?: string }[]; min?: number }) {
   const { t } = useI18n();
   return (
     <StepsGrid $min={min}>
@@ -145,6 +146,7 @@ export function Steps({ items, min = 240 }: { items: { title: string; body: stri
           <div>
             <h3>{s.title}</h3>
             <p>{s.body}</p>
+            {s.example && <p className="example">{s.example}</p>}
           </div>
         </li>
       ))}
@@ -197,7 +199,7 @@ export function CtaBanner({ title, body }: { title: string; body: string }) {
         </Stack>
         <ButtonRow>
           <ButtonLink href={href(routes.book)} $variant="light">
-            {t.common.bookFree}
+            {t.nav.book}
           </ButtonLink>
           <ButtonLink href={`${href(routes.book)}#wechat`} $variant="outlineLight">
             {t.common.addWechat}
