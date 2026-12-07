@@ -32,9 +32,12 @@ jobs:
         run: npm run check
 
       - name: Build static site
-        run: npm run build
         env:
-          PAGES_BASE_PATH: /${{ github.event.repository.name }}
+          REPO: ${{ github.event.repository.name }}
+        run: |
+          # Same base path as the deploy: root for a custom domain, else /<repo>.
+          if [ -s public/CNAME ]; then export PAGES_BASE_PATH=""; else export PAGES_BASE_PATH="/$REPO"; fi
+          npm run build
 
       - name: Summarise what changed
         env:

@@ -27,7 +27,8 @@ fi
 if [[ "${1:-}" != "--skip-build" ]]; then
   echo "▸ Checking the build locally…"
   npm run typecheck
-  PAGES_BASE_PATH="/$(basename "$(git rev-parse --show-toplevel)")" npm run build >/dev/null
+  if [[ -s public/CNAME ]]; then base=""; else base="/$(basename "$(git rev-parse --show-toplevel)")"; fi
+  PAGES_BASE_PATH="$base" npm run build >/dev/null
   echo "  ok"
 fi
 
