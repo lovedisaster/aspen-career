@@ -22,8 +22,12 @@ if [[ -z "$(git status --porcelain)" ]]; then
   echo "No changes to propose."; exit 1
 fi
 
-echo "▸ Checking content…"
-npm run --silent check
+echo "▸ Checking content and building the site (same as the PR check)…"
+if ! npm run --silent verify >/tmp/aspen-verify.log 2>&1; then
+  tail -30 /tmp/aspen-verify.log
+  echo "✗ The check or build failed — fix the errors above, then run this again. No PR was opened."; exit 1
+fi
+echo "  ok"
 
 current=$(git rev-parse --abbrev-ref HEAD)
 if [[ "$current" == "main" ]]; then
@@ -40,7 +44,7 @@ git commit -q -m "$title"
 echo "▸ Pushing $branch…"
 git push -q -u origin "$branch"
 
-body=$(printf '%s\n\n### Changed files\n%s\n\n### Before merging\n- [ ] Checks pass (content + build)\n- [ ] Text reads well in both English and 中文\n\nMerging deploys to GitHub Pages automatically.\n' "$title" "$changed")
+body=$(printf '%s\n\n### Changed files\n%s\n\n✓ `npm run verify` passed (content check + full build).\n\n### Before merging\n- [ ] The \"Check pull request\" check is green\n- [ ] Text reads well in both English and 中文\n\nMerging deploys to GitHub Pages automatically.\n' "$title" "$changed")
 
 if gh pr view "$branch" >/dev/null 2>&1; then
   echo "✓ Pushed to the existing PR: $(gh pr view "$branch" --json url -q .url)"

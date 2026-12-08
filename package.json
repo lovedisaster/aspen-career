@@ -9,6 +9,7 @@
     "typecheck": "tsc --noEmit",
     "check:content": "node scripts/check-content.mjs",
     "check": "npm run check:content && npm run typecheck",
+    "verify": "npm run check && next build",
     "propose": "bash scripts/propose.sh",
     "deploy": "bash scripts/deploy.sh"
   },
