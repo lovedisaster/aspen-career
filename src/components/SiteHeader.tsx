@@ -10,7 +10,7 @@ import { useI18n } from "@/i18n/I18nProvider";
 import { Logo } from "./Logo";
 import { ButtonLink, SHINE_ON_LIGHT, shine } from "./ui";
 
-export type NavKey = "home" | "stories" | "team" | "about" | "book";
+export type NavKey = "home" | "services" | "stories" | "team" | "about" | "book";
 
 const compactNavigation = "@media (max-width: 1000px)";
 
@@ -124,7 +124,7 @@ export function SiteHeader({ current }: { current: NavKey }) {
   const other = locale === "en" ? "zh" : "en";
 
   const links: { key: NavKey; path: string; label: string }[] = [
-    { key: "home", path: routes.services, label: t.nav.services },
+    { key: "services", path: routes.services, label: t.nav.services },
     { key: "stories", path: routes.stories, label: t.nav.stories },
     { key: "team", path: routes.team, label: t.nav.team },
     { key: "about", path: routes.about, label: t.nav.about },
@@ -162,13 +162,14 @@ export function SiteHeader({ current }: { current: NavKey }) {
         </Right>
         <Links id="main-menu" $open={open}>
           {links.map((l) => {
-            const isCurrent = l.key === current && l.key !== "home";
+            const isCurrent = l.key === current;
+            const isExactPage = pathname.replace(/\/$/, "") === href(l.path).replace(/\/$/, "");
             return (
               <NavLink
                 key={l.key}
                 href={href(l.path)}
                 $current={isCurrent}
-                aria-current={isCurrent ? "page" : undefined}
+                aria-current={isCurrent ? (isExactPage ? "page" : "location") : undefined}
                 onClick={() => setOpen(false)}
               >
                 {l.label}

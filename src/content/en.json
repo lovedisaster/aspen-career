@@ -37,8 +37,8 @@
       "lead": "Coaches from government, universities and tech help you write sharper applications, answer interviews in confident English, and think like someone who's ready to be hired.",
       "primary": "Book your initial consultation",
       "secondary": "See services & pricing",
-      "photo": "/images/banner.jpg",
-      "photoAlt": "Two colleagues high-fiving across a desk in a bright office",
+      "photo": "/images/hero-career-coaching.jpg",
+      "photoAlt": "Career coach and job seeker reviewing a résumé together",
       "brandCard": {
         "title": "500+ job seekers supported",
         "body": "Career coaching for university, government and corporate roles across Australia."
@@ -47,7 +47,7 @@
     "logos": {
       "title": "Our clients have landed offers at",
       "aria": "Where clients landed offers",
-      "logoSuffix": "logo placeholder",
+      "logoSuffix": "logo",
       "items": [
         { "short": "UoM", "name": "University of Melbourne", "logo": "/images/logos/unimelb.svg" },
         { "short": "ANU", "name": "Australian National University", "logo": "/images/logos/anu.svg" },
@@ -67,8 +67,7 @@
       "steps": [
         {
           "title": "Start with your initial consultation",
-          "body": "Tell us what roles you’re considering and where you’re getting stuck. We’ll help you identify what to focus on first.",
-          "example": "If you’re applying for a Marketing Executive role, bring the job ad. We can look at whether the employer is prioritising campaign delivery, stakeholder management or reporting, then decide what to highlight in your résumé or practise for the interview."
+          "body": "Tell us what roles you’re considering and where you’re getting stuck. We’ll help you identify what to focus on first."
         },
         {
           "title": "Tailor your application",
@@ -85,9 +84,9 @@
       ]
     },
     "services": {
-      "eyebrow": "01 / Individual coaching",
-      "title": "Basic Services",
-      "lead": "Targeted support for your immediate job search needs.",
+      "eyebrow": "01 / Focused support",
+      "title": "Individual Coaching",
+      "lead": "Targeted support for a specific stage of your job search.",
       "items": [
         {
           "title": "Paid initial consultation",
@@ -99,6 +98,7 @@
         },
         {
           "title": "Resume Coaching",
+          "slug": "resume-coaching",
           "blurb": "Applying but not getting interviews?",
           "price": "$695",
           "features": ["Resume strategy", "Targeted resume writing", "Application guidance"],
@@ -107,70 +107,393 @@
         },
         {
           "title": "Interview Coaching",
+          "slug": "interview-coaching",
           "blurb": "Getting interviews but no offers?",
           "price": "$495",
-          "features": ["120-minute coaching session", "Personalised feedback", "Practical mock interview"],
+          "features": ["Personalised Interview Toolbox", "Tailored mock interview", "Feedback and post-interview reflection"],
           "cta": "Learn more"
         }
       ]
     },
     "programs": {
-      "eyebrow": "02 / Signature coaching programs",
-      "title": "Pathway to Success",
-      "lead": "A personalised strategy. A dedicated career coach. Professional support throughout your job search.",
+      "eyebrow": "02 / Comprehensive support",
+      "title": "Signature Coaching Programs",
+      "lead": "Pathway to Success brings career direction, applications and interview preparation together in one structured program.",
       "items": [
         {
           "label": "PROGRAM 01",
           "title": "Essential Track",
+          "slug": "essential-track",
           "blurb": "For independent job seekers with a clear direction who need application and interview support.",
           "price": "$2,899",
-          "features": ["Resume + cover letter: 2 job directions", "3 × 1:1 coaching sessions", "Limited mock interviews", "2-month WeChat support"],
+          "features": ["Resume and cover letter for two job directions", "Career positioning and a job-search roadmap", "Coaching and interview preparation guidance"],
           "cta": "View program"
         },
         {
           "label": "PROGRAM 02",
           "title": "Progressive Coaching",
+          "slug": "progressive-coaching",
           "blurb": "For focused job seekers who want structured application, interview and ongoing coaching support.",
           "price": "$5,500",
-          "features": ["Resume + cover letter: 3 job directions", "Basic selection criteria support", "10 × 1:1 coaching sessions", "Limited mock interviews", "6-month WeChat support"],
+          "features": ["Resume and cover letter for up to three job directions", "Basic selection criteria support", "10 × 1:1 coaching sessions", "Mock interview support within agreed limits", "6-month WeChat support"],
           "featured": true,
           "cta": "View program"
         },
         {
           "label": "PROGRAM 03",
           "title": "Elite Breakthrough",
-          "blurb": "Tailored for APS and university applicants seeking comprehensive support, including after an offer.",
+          "slug": "elite-breakthrough",
+          "blurb": "Comprehensive, personalised support for a significant or complex career transition.",
           "price": "$7,899",
-          "features": ["Resume + cover letter: 3 job directions", "Advanced selection criteria support", "Unlimited 1:1 coaching sessions", "Unlimited mock interviews", "Post-offer support", "12-month WeChat support", "Emergency review"],
+          "features": ["Resume and cover letter for up to three job directions", "Advanced selection criteria support", "Personalised coaching and mock interviews", "Offer evaluation and post-offer guidance"],
           "cta": "View program"
         }
       ]
     },
-    "pricingNote": "All prices in AUD. Programme inclusions and terms are illustrative and must be confirmed before launch.",
+    "pricingNote": "Prices are shown in AUD. Confirm program inclusions and limits before enrolment.",
     "stories": {
       "eyebrow": "Success stories",
-      "title": "Real offers, real people",
+      "title": "Real clients. Real career outcomes.",
+      "lead": "Selected outcomes across Australian universities, government and business.",
+      "privacy": "Client identities are withheld to protect their privacy.",
       "more": "Read all success stories →",
       "items": [
-        { "tag": "GRADUATE → [ROLE] · [EMPLOYER]", "quote": "[Client testimonial — what changed after coaching]", "who": "[Name], [University] graduate" },
-        { "tag": "CAREER CHANGE → [ROLE] · [EMPLOYER]", "quote": "[Client testimonial — what changed after coaching]", "who": "[Name], career changer" },
-        { "tag": "STUDENT → [ROLE] · [EMPLOYER]", "quote": "[Client testimonial — what changed after coaching]", "who": "[Name], international student" }
+        { "sector": "Higher education", "title": "Student Service Advisor", "outcome": "Confirmed offer" },
+        { "sector": "Local government", "title": "Landscape Design Officer", "outcome": "Permanent offer" },
+        { "sector": "Corporate", "title": "Marketing Executive", "outcome": "Confirmed offer" }
       ]
     },
     "team": {
       "eyebrow": "Our coaches",
-      "title": "Coaches who've hired for these roles",
+      "title": "Coaches who understand your target sector",
       "lead": "Our team comes from government, higher education and leading tech companies — we know how Australian recruiters read your application.",
       "more": "Meet the team →",
       "coaches": [
-        { "name": "Patrick", "background": "Senior Tech Lead, Melbourne Metro Trains", "photo": "/images/coaches/patrick.jpg" },
+        { "name": "Chloe", "background": "Founder & Principal Coach", "photo": "/images/coaches/chloe.jpg" },
         { "name": "Harley", "background": "Government & higher education, University of Melbourne", "photo": "/images/coaches/harley.jpg" },
-        { "name": "Bin", "background": "Government career specialist, Australian Federal Government", "photo": "/images/coaches/bin.jpg" }
+        { "name": "Jessie", "background": "Higher education career development, Deakin University", "photo": "/images/coaches/jessie.jpg" }
       ]
     },
     "cta": {
       "title": "What should you focus on next?",
-      "body": "Bring your target role or a job ad to your initial consultation. We’ll discuss where you are in your search and what to work on first."
+      "body": "Bring your target role or a job ad to your initial consultation. We’ll discuss where you are in your search and what to work on first.",
+      "wechatNote": "For questions about coaching, find us on WeChat."
+    }
+  },
+  "services": {
+    "title": "Career coaching services",
+    "description": "Explore individual résumé and interview coaching and compare Aspen Career Coaching’s three signature programs for your job search in Australia.",
+    "lead": "Get focused help with an application or interview, or choose a program that supports several stages of your job search.",
+    "labels": {
+      "individual": "Individual Coaching",
+      "signature": "Signature Coaching Programs",
+      "overview": "Service overview",
+      "who": "Who it’s for",
+      "included": "What’s included",
+      "process": "How it works",
+      "outcomes": "What you’ll walk away with",
+      "investment": "Investment",
+      "all": "Explore all services",
+      "view": "View details",
+      "programTerms": "Current listed prices are in AUD, excluding GST. Confirm program inclusions and limits before enrolment.",
+      "individualTerms": "Listed price in AUD, excluding GST."
+    },
+    "framework": {
+      "title": "The Aspen Career Coaching Framework",
+      "lead": "Pathway to Success is our approach to Signature Coaching Programs. All six stages inform our coaching, with the level of support depending on the program you choose.",
+      "steps": [
+        {
+          "title": "Discover",
+          "body": "Review your career history, strengths, qualifications, challenges and aspirations."
+        },
+        {
+          "title": "Position",
+          "body": "Identify your transferable skills and work out how to explain your value to employers."
+        },
+        {
+          "title": "Plan",
+          "body": "Set target roles, priorities and milestones in a job-search roadmap."
+        },
+        {
+          "title": "Apply",
+          "body": "Develop targeted application materials and refine your application strategy."
+        },
+        {
+          "title": "Perform",
+          "body": "Build a bank of examples and practise how to communicate them in interviews."
+        },
+        {
+          "title": "Progress",
+          "body": "Review your results, refine your approach and build skills for your next career move."
+        }
+      ]
+    },
+    "comparison": {
+      "title": "Compare our coaching programs",
+      "lead": "Compare the depth of support for applications, interviews and your broader career goals.",
+      "feature": "Support",
+      "rows": [
+        {
+          "label": "Best for",
+          "values": [
+            "A clear direction and stronger applications",
+            "Ongoing strategy, practice and feedback",
+            "Comprehensive support for a complex transition"
+          ]
+        },
+        {
+          "label": "Résumé and cover letter",
+          "values": [
+            "2 job directions",
+            "Up to 3 job directions",
+            "Up to 3 job directions"
+          ]
+        },
+        {
+          "label": "Selection criteria",
+          "values": [
+            "Ask about additional support",
+            "Basic support",
+            "Advanced support"
+          ]
+        },
+        {
+          "label": "One-to-one coaching",
+          "values": [
+            "Session count to be confirmed",
+            "10 sessions",
+            "Ongoing support within agreed scope"
+          ]
+        },
+        {
+          "label": "Mock interviews",
+          "values": [
+            "Scope to be confirmed",
+            "Available within agreed limits",
+            "Tailored practice within agreed scope"
+          ]
+        },
+        {
+          "label": "WeChat support",
+          "values": [
+            "Support period to be confirmed",
+            "6 months",
+            "Support period to be confirmed"
+          ]
+        },
+        {
+          "label": "Offer-stage guidance",
+          "values": [
+            "Confirm availability",
+            "Confirm availability",
+            "Offer evaluation and post-offer guidance"
+          ]
+        }
+      ]
+    },
+    "details": {
+      "resume-coaching": {
+        "title": "Resume & Application Coaching",
+        "lead": "Show Australian employers how your experience fits the role you want.",
+        "overview": "We combine career positioning, recruitment insights and professional writing to develop an editable résumé tailored to your target roles in Australia.",
+        "who": [
+          "Job seekers applying for university, government or corporate roles",
+          "Professionals changing industry or job function",
+          "Candidates whose applications are getting few interview invitations or underselling their achievements"
+        ],
+        "included": [
+          "Career positioning and application strategy",
+          "A targeted résumé with relevant skills, keywords and evidence of your achievements",
+          "A draft review and guidance on tailoring the document"
+        ],
+        "steps": [
+          {
+            "title": "Career discovery",
+            "body": "We review your résumé, qualifications, professional background, goals and target job descriptions."
+          },
+          {
+            "title": "Professional positioning",
+            "body": "We identify the transferable skills, achievements and experience that are most relevant to your target roles, and note any gaps."
+          },
+          {
+            "title": "Achievement and evidence development",
+            "body": "We work with you to find specific examples and quantify achievements where the evidence supports it."
+          },
+          {
+            "title": "Résumé development",
+            "body": "We develop a targeted résumé aligned with the role requirements and Australian hiring practices."
+          },
+          {
+            "title": "Review and refinement",
+            "body": "We review the draft together and refine it based on your feedback so it accurately represents your experience."
+          },
+          {
+            "title": "Final delivery",
+            "body": "You receive an editable résumé and guidance for adapting it to future roles."
+          }
+        ],
+        "outcomes": [
+          "A targeted, editable résumé",
+          "A clearer way to describe your experience and professional value",
+          "Practical guidance on tailoring future applications"
+        ],
+        "extraTitle": "Additional application writing",
+        "extraBody": "Cover letters, Selection Criteria and Key Selection Criteria responses, and Australian Public Service statements of claims are available as separate services. Discuss scope and pricing before adding them."
+      },
+      "interview-coaching": {
+        "title": "Interview Coaching",
+        "lead": "Understand what interviewers are assessing and practise explaining your experience with confidence.",
+        "overview": "We tailor the preparation to the role, your background and the interview format, from discovery and coach preparation to your own practice and a brief reflection after the interview.",
+        "who": [
+          "Candidates preparing for Australian university, government or corporate interviews",
+          "Job seekers expecting behavioural, competency-based or panel questions",
+          "Professionals explaining a career transition"
+        ],
+        "included": [
+          "Personalised Interview Toolbox",
+          "Tailored mock interview and feedback on content, structure and delivery",
+          "Guidance for independent practice and a brief post-interview reflection"
+        ],
+        "steps": [
+          {
+            "title": "Pre-interview discovery",
+            "body": "Share your current résumé, job description, interview invitation and format, relevant achievements and any concerns."
+          },
+          {
+            "title": "Coach preparation",
+            "body": "Your coach spends 45–60 minutes reviewing the role and developing a personalised Interview Toolbox."
+          },
+          {
+            "title": "Tailored mock interview",
+            "body": "Rehearse with your coach, ideally about three days before your interview, subject to availability. Get feedback on your content, structure and delivery."
+          },
+          {
+            "title": "Independent practice",
+            "body": "Use the feedback to refine your examples and practise your delivery before the interview."
+          },
+          {
+            "title": "Post-interview reflection",
+            "body": "Briefly review what worked and what you can improve for future interviews."
+          }
+        ],
+        "outcomes": [
+          "A clearer picture of what interviewers may assess",
+          "A bank of relevant examples and a plan for refining them",
+          "Feedback you can use in future interviews"
+        ],
+        "extraTitle": "Inside your Interview Toolbox",
+        "extraBody": "It may cover role analysis, likely behavioural and technical questions, key capabilities, guidance on STAR examples, interview strategy, questions for the panel and final practice priorities."
+      },
+      "essential-track": {
+        "title": "Essential Track",
+        "lead": "Clarify your career direction and build a stronger foundation for your job search.",
+        "overview": "Personalised guidance helps you identify how to position your experience, develop targeted applications and manage your job search with a clear plan.",
+        "who": [
+          "People who can manage their job search independently and want a structured starting point",
+          "Professionals who need stronger materials for their next career move"
+        ],
+        "included": [
+          "Career discovery and professional positioning",
+          "A job-search roadmap and application strategy",
+          "Résumé and cover letter development for two job directions",
+          "Coaching and interview preparation guidance within the agreed scope"
+        ],
+        "steps": [
+          {
+            "title": "Define your direction",
+            "body": "Identify target roles, transferable skills and your immediate priorities."
+          },
+          {
+            "title": "Develop applications",
+            "body": "Build targeted résumés and cover letters around relevant evidence."
+          },
+          {
+            "title": "Put your plan to work",
+            "body": "Review your approach to applications and interviews, then agree on next steps."
+          }
+        ],
+        "outcomes": [
+          "A clearer career direction and a practical roadmap",
+          "Targeted applications for two job directions",
+          "A structured way to continue your job search independently"
+        ],
+        "extraTitle": "Scope to confirm",
+        "extraBody": "Confirm session numbers, interview practice limits and the WeChat support period before enrolment."
+      },
+      "progressive-coaching": {
+        "title": "Progressive Coaching",
+        "lead": "Develop your career strategy, strengthen your applications and improve through ongoing coaching.",
+        "overview": "Structured, ongoing support combines professional positioning, application development, interview practice and review of your job-search results.",
+        "who": [
+          "Professionals applying in a competitive market or making a career transition",
+          "Job seekers who need continued feedback through several applications and interviews"
+        ],
+        "included": [
+          "Career roadmap, positioning and application strategy",
+          "Résumé and cover letter development for up to three job directions",
+          "Basic Selection Criteria support",
+          "10 individual coaching sessions and six months of WeChat support",
+          "Mock interview support within agreed limits"
+        ],
+        "steps": [
+          {
+            "title": "Set your strategy",
+            "body": "Identify your strongest evidence and build a roadmap for target roles."
+          },
+          {
+            "title": "Develop application materials",
+            "body": "Prepare targeted résumés and cover letters with basic Selection Criteria support."
+          },
+          {
+            "title": "Practise and refine",
+            "body": "Prepare for interviews, review application and interview outcomes, and adjust the strategy based on feedback."
+          }
+        ],
+        "outcomes": [
+          "A stronger job-search strategy and targeted applications",
+          "More practice explaining your evidence in interviews",
+          "A way to review results and adjust your approach"
+        ],
+        "extraTitle": "Interview support",
+        "extraBody": "Confirm the number of mock interviews and whether a personalised Interview Toolbox is included in your agreed scope."
+      },
+      "elite-breakthrough": {
+        "title": "Elite Breakthrough",
+        "lead": "Comprehensive, personalised coaching for a significant or complex career move.",
+        "overview": "Work closely with a coach on career positioning, tailored applications, interview preparation and decisions at the offer stage.",
+        "who": [
+          "Professionals making a substantial career transition",
+          "Applicants seeking in-depth support for university, APS, government or other complex selection processes"
+        ],
+        "included": [
+          "Career assessment, professional positioning and a transition roadmap",
+          "Résumé and cover letter development for up to three job directions",
+          "Advanced Selection Criteria support",
+          "Personalised mock interviews and Interview Toolbox preparation within the agreed scope",
+          "Offer evaluation and post-offer guidance"
+        ],
+        "steps": [
+          {
+            "title": "Set your direction",
+            "body": "Identify suitable roles, build a transition roadmap and prioritise the evidence you want employers to see."
+          },
+          {
+            "title": "Prepare and practise",
+            "body": "Develop targeted applications, address selection criteria and prepare for interviews."
+          },
+          {
+            "title": "Review and progress",
+            "body": "Review your search and adjust the strategy. Get guidance on evaluating an offer and planning your next steps when relevant."
+          }
+        ],
+        "outcomes": [
+          "A career transition roadmap and stronger application materials",
+          "Interview preparation tailored to your background and target roles",
+          "Support to think through an offer and what follows"
+        ],
+        "extraTitle": "Working together",
+        "extraBody": "You’ll take part in coaching, complete agreed preparation and apply the feedback. Confirm coaching limits, response expectations and the support period before enrolment."
+      }
     }
   },
   "stories": {
@@ -381,7 +704,22 @@
       "eyebrow": "PREFER TO MESSAGE?",
       "email": "Email us",
       "wechat": "Add us on WeChat",
-      "qrAlt": "WeChat QR code placeholder"
+      "qrAlt": "Scan to contact Aspen Career Coaching on WeChat"
+    },
+    "preparation": {
+      "title": "Prepare for your initial consultation",
+      "intro": "To make the most of your consultation, have these details ready:",
+      "items": [
+        "Your latest résumé, if available.",
+        "Your career goals and target roles.",
+        "One or two relevant job ads, if available.",
+        "Any questions or challenges you want to discuss."
+      ],
+      "submission": "If you’d like to share documents in advance, follow the submission instructions in the reply from our team.",
+      "emailSubject": "Your Aspen Career Coaching consultation",
+      "emailIntro": "Thank you for booking your initial consultation with Aspen Career Coaching.",
+      "emailClose": "We’ll discuss your background, career goals and current job-search challenges, and recommend the support that fits. We look forward to speaking with you.",
+      "signature": "The Aspen Career Coaching team"
     }
   }
 }

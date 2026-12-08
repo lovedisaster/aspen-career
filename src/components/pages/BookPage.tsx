@@ -4,14 +4,15 @@ import { useState, type FormEvent } from "react";
 import styled from "styled-components";
 import { contact } from "@/content/site";
 import { useI18n } from "@/i18n/I18nProvider";
+import { asset } from "@/lib/asset";
 import { PageHero, Steps } from "../sections";
 import { SiteFooter } from "../SiteFooter";
 import { SiteHeader } from "../SiteHeader";
-import { Button, ButtonLink, Container, Eyebrow, Label, SectionDivider, SHINE_ON_DARK, SHINE_ON_LIGHT, shine, Tick } from "../ui";
+import { Button, ButtonLink, CheckList, Container, Eyebrow, H2, Label, Lead, SectionDivider, SHINE_ON_DARK, SHINE_ON_LIGHT, shine, Stack, Tick } from "../ui";
 
 // GitHub Pages is static, so the form needs a third-party endpoint
 // (e.g. Formspree, Getform, Basin). Set NEXT_PUBLIC_FORM_ENDPOINT at build
-// time; without it the form falls back to opening a pre-filled email.
+// time; without it visitors can copy their request or open an email draft.
 const FORM_ENDPOINT = process.env.NEXT_PUBLIC_FORM_ENDPOINT ?? "";
 
 const Perks = styled.ul`
@@ -135,9 +136,18 @@ const NextSection = styled(Container)`
   }
 `;
 
+const Preparation = styled(Stack)`
+  margin-top: 16px;
+  padding: clamp(20px, 4vw, 36px);
+  background: ${({ theme }) => theme.colors.parchment};
+  border-radius: ${({ theme }) => theme.radius.md};
+  h2 { font-size: clamp(23px, 3vw, 30px); }
+`;
+
 const ContactSection = styled(Container)`
   padding-top: 48px;
   padding-bottom: 96px;
+  scroll-margin-top: 104px;
   ${({ theme }) => theme.mobile} {
     padding-top: 28px;
     padding-bottom: 40px;
@@ -154,24 +164,11 @@ const ContactBox = styled.div`
   > div:last-child { border-left: 1px solid ${({ theme }) => theme.colors.line}; gap: 20px; align-items: center; }
   h3 { margin: 0; font-size: 22px; font-weight: 600; }
   .email { font-size: 17px; font-weight: 600; }
-  .qr {
-    width: 96px;
-    height: 96px;
-    flex: 0 0 96px;
-    background: ${({ theme }) => theme.colors.placeholder};
-    outline: 1px solid rgba(121, 84, 67, 0.45);
-    outline-offset: -6px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 11px;
-    color: ${({ theme }) => theme.colors.muted};
-  }
+  .qr { display: block; width: min(42%, 144px); height: auto; align-self: start; }
   ${({ theme }) => theme.mobile} {
     > div { flex-basis: 100%; padding: 20px; }
     > div:last-child { border-left: 0; border-top: 1px solid ${({ theme }) => theme.colors.line}; }
     h3 { font-size: 18px; }
-    .qr { width: 64px; height: 64px; flex-basis: 64px; }
   }
 `;
 
@@ -401,6 +398,12 @@ export function BookPage() {
         <NextSection as="section">
           <Eyebrow>{p.next.eyebrow}</Eyebrow>
           <Steps items={p.next.steps} min={260} />
+          <Preparation as="section" aria-labelledby="prepare-title" $gap={12}>
+            <H2 id="prepare-title">{p.preparation.title}</H2>
+            <Lead>{p.preparation.intro}</Lead>
+            <CheckList items={p.preparation.items} />
+            <Lead>{p.preparation.submission}</Lead>
+          </Preparation>
         </NextSection>
 
         <ContactSection as="section" id="wechat">
@@ -413,10 +416,10 @@ export function BookPage() {
               </a>
             </div>
             <div>
-              {/* TODO: replace with the real WeChat QR image */}
-              <div className="qr" role="img" aria-label={p.contact.qrAlt}>
-                QR
-              </div>
+              {contact.wechatQr && (
+                // eslint-disable-next-line @next/next/no-img-element -- keep the complete, uncropped QR image
+                <img className="qr" src={asset(contact.wechatQr)} alt={p.contact.qrAlt} loading="lazy" />
+              )}
               <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
                 <h3>{p.contact.wechat}</h3>
                 <span>{contact.wechat}</span>

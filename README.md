@@ -135,7 +135,7 @@ The workflow picks up the new base path (`/`) automatically.
 
 ### Booking form
 
-GitHub Pages can't run server code, so the "Book a free call" form either:
+GitHub Pages can't run server code, so the initial consultation form either:
 
 - posts to a form service (Formspree, Getform, Basin, …) — set a repository variable
   `FORM_ENDPOINT` (*Settings → Secrets and variables → Actions → Variables*) to the

@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 import styled from "styled-components";
-import { routes } from "@/content/site";
+import { contact, routes } from "@/content/site";
 import { fill } from "@/i18n";
 import { useI18n } from "@/i18n/I18nProvider";
 import { ButtonLink, ButtonRow, Container, Eyebrow, H1, H2, Lead, Stack } from "./ui";
@@ -113,7 +113,6 @@ const StepsGrid = styled.ol<{ $min: number }>`
   .num .short { display: none; }
   h3 { margin: 0; font-size: 20px; font-weight: 600; }
   p { margin: 0; color: ${({ theme }) => theme.colors.muted}; line-height: 1.6; }
-  .example { margin-top: 8px; }
 
   ${({ theme }) => theme.mobile} {
     grid-template-columns: 1fr;
@@ -133,7 +132,7 @@ const StepsGrid = styled.ol<{ $min: number }>`
   }
 `;
 
-export function Steps({ items, min = 240 }: { items: { title: string; body: string; example?: string }[]; min?: number }) {
+export function Steps({ items, min = 240 }: { items: { title: string; body: string }[]; min?: number }) {
   const { t } = useI18n();
   return (
     <StepsGrid $min={min}>
@@ -146,7 +145,6 @@ export function Steps({ items, min = 240 }: { items: { title: string; body: stri
           <div>
             <h3>{s.title}</h3>
             <p>{s.body}</p>
-            {s.example && <p className="example">{s.example}</p>}
           </div>
         </li>
       ))}
@@ -179,6 +177,8 @@ const CtaBox = styled.div`
   justify-content: space-between;
   > div:first-child { flex: 1 1 480px; }
   p { margin: 0; font-size: 18px; color: ${({ theme }) => theme.colors.onAccentMuted}; }
+  .wechat-note { font-size: 14px; line-height: 1.6; }
+  .wechat-note strong { color: ${({ theme }) => theme.colors.onAccent}; }
   ${({ theme }) => theme.mobile} {
     padding: 36px 24px;
     outline-offset: -8px;
@@ -188,7 +188,7 @@ const CtaBox = styled.div`
   }
 `;
 
-export function CtaBanner({ title, body }: { title: string; body: string }) {
+export function CtaBanner({ title, body, wechatNote }: { title: string; body: string; wechatNote?: string }) {
   const { t, href } = useI18n();
   return (
     <CtaWrap as="section" id="book">
@@ -196,6 +196,7 @@ export function CtaBanner({ title, body }: { title: string; body: string }) {
         <Stack $gap={12}>
           <H2>{title}</H2>
           <p>{body}</p>
+          {wechatNote && <p className="wechat-note">{wechatNote} <strong>{contact.wechat}</strong></p>}
         </Stack>
         <ButtonRow>
           <ButtonLink href={href(routes.book)} $variant="light">

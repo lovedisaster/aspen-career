@@ -1,7 +1,7 @@
 "use client";
 
 import styled from "styled-components";
-import { routes } from "@/content/site";
+import { isServiceSlug, routes, servicePath } from "@/content/site";
 import type { Dictionary } from "@/i18n";
 import { useI18n } from "@/i18n/I18nProvider";
 import { asset } from "@/lib/asset";
@@ -92,12 +92,19 @@ const LogoInner = styled(Container)`
   padding-bottom: 56px;
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 36px;
   align-items: center;
   ${({ theme }) => theme.mobile} {
     padding-top: 36px;
     padding-bottom: 36px;
   }
+`;
+
+const LogoTitle = styled(H2)`
+  font-size: clamp(22px, 3vw, 34px);
+  font-weight: 700;
+  text-align: center;
+  text-wrap: balance;
 `;
 
 const LogoGrid = styled.ul`
@@ -158,6 +165,7 @@ const Section = styled(Container)<{ $top?: number; $bottom?: number }>`
   display: flex;
   flex-direction: column;
   gap: 40px;
+  &[id] { scroll-margin-top: 104px; }
   ${({ theme }) => theme.mobile} {
     padding-top: 48px;
     padding-bottom: 40px;
@@ -172,6 +180,23 @@ const CardGrid = styled.div`
   ${({ theme }) => theme.mobile} {
     grid-template-columns: 1fr;
     gap: 16px;
+  }
+`;
+
+const ServiceGroup = styled.section<{ $signature?: boolean }>`
+  display: grid;
+  gap: 32px;
+  ${({ theme }) => theme.mobile} {
+    gap: 16px;
+    > div:first-child {
+      padding: 18px 20px;
+      border-radius: ${({ theme }) => theme.radius.md};
+      background: ${({ theme, $signature }) => $signature ? theme.colors.accent : theme.colors.parchment};
+      color: ${({ theme, $signature }) => $signature ? theme.colors.onAccent : theme.colors.ink};
+    }
+    > div:first-child > span, > div:first-child > p {
+      color: ${({ theme, $signature }) => $signature ? theme.colors.onAccentMuted : theme.colors.muted};
+    }
   }
 `;
 
@@ -212,6 +237,7 @@ function OfferCard({ offer }: { offer: Offer }) {
   const label = "label" in offer ? offer.label : undefined;
   const gst = "gstIncluded" in offer && offer.gstIncluded ? t.common.gstIncluded : t.common.gst;
   const featured = "featured" in offer ? offer.featured : false;
+  const destination = offer.slug && isServiceSlug(offer.slug) ? servicePath(offer.slug) : routes.book;
   return (
     <Card $featured={featured}>
       {label && <ProgramLabel $featured={featured}>{label}</ProgramLabel>}
@@ -221,7 +247,7 @@ function OfferCard({ offer }: { offer: Offer }) {
         {offer.price} <small>{gst}</small>
       </p>
       <CheckList items={offer.features} />
-      <ButtonLink href={href(routes.book)} $variant={featured ? "primary" : "outline"} $block>
+      <ButtonLink href={href(destination)} aria-label={offer.slug ? `${offer.cta} · ${offer.title}` : undefined} $variant={featured ? "primary" : "outline"} $block>
         {offer.cta}
       </ButtonLink>
     </Card>
@@ -245,41 +271,28 @@ const StoryRow = styled.div`
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 24px;
-  figure {
-    margin: 0;
-    border-left: 1px solid rgba(197, 179, 157, 0.45);
-    padding: 6px 0 6px 28px;
+  article {
+    border: 1px solid rgba(197, 179, 157, 0.45);
+    border-radius: ${({ theme }) => theme.radius.md};
+    padding: 24px;
     display: flex;
     flex-direction: column;
-    gap: 16px;
-  }
-  .tag { font-size: 12px; font-weight: 600; letter-spacing: 0.12em; color: ${({ theme }) => theme.colors.line}; }
-  blockquote { margin: 0; font-size: 19px; line-height: 1.65; font-weight: 500; }
-  figcaption {
-    font-size: 14px;
-    color: ${({ theme }) => theme.colors.onAccentMuted};
-    border-top: 1px solid rgba(197, 179, 157, 0.45);
-    padding-top: 14px;
-  }
-  ${({ theme }) => theme.mobile} {
-    display: flex;
     gap: 12px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    margin: 0 -20px;
-    padding: 0 20px 4px;
-    figure {
-      flex: 0 0 290px;
-      scroll-snap-align: start;
-      border: 1px solid rgba(197, 179, 157, 0.45);
-      border-radius: ${({ theme }) => theme.radius.sm};
-      padding: 22px;
-      gap: 12px;
-    }
-    .tag { font-size: 11px; }
-    blockquote { font-size: 16px; line-height: 1.6; }
-    figcaption { font-size: 13px; }
   }
+  .sector { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: ${({ theme }) => theme.colors.onAccentMuted}; }
+  h3 { margin: 0; font-size: 21px; }
+  .outcome { margin: auto 0 0; padding-top: 12px; border-top: 1px solid rgba(197, 179, 157, 0.45); font-size: 14px; color: ${({ theme }) => theme.colors.onAccentMuted}; }
+  ${({ theme }) => theme.mobile} {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    article { padding: 20px; }
+  }
+`;
+
+const StoryNote = styled.p`
+  margin: 0;
+  color: ${({ theme }) => theme.colors.onAccentMuted};
+  line-height: 1.6;
 `;
 
 /* ---------- Team teaser ---------- */
@@ -320,7 +333,7 @@ const CoachRow = styled.div`
 `;
 
 export function HomePage() {
-  const { t, href } = useI18n();
+  const { t, href, locale } = useI18n();
   const h = t.home;
   return (
     <>
@@ -342,7 +355,7 @@ export function HomePage() {
               </ButtonRow>
             </Stack>
             <Stack $gap={16}>
-              <HeroPhoto src={h.hero.photo} alt={h.hero.photoAlt} focus="50% 35%" eager />
+              <HeroPhoto src={h.hero.photo} alt={h.hero.photoAlt} focus="50% 46%" eager />
               <BrandCard $gap={4}>
                 <strong>{h.hero.brandCard.title}</strong>
                 <p>{h.hero.brandCard.body}</p>
@@ -353,7 +366,7 @@ export function HomePage() {
 
         <LogoSection aria-label={h.logos.aria}>
           <LogoInner>
-            <Eyebrow center>{h.logos.title}</Eyebrow>
+            <LogoTitle>{h.logos.title}</LogoTitle>
             <LogoGrid>
               {h.logos.items.map((l) => (
                 <li key={l.short}>
@@ -376,20 +389,24 @@ export function HomePage() {
         <SectionDivider />
 
         <Section as="section" id="services" $top={64}>
-          <SectionHeading eyebrow={h.services.eyebrow} title={h.services.title} lead={h.services.lead} />
-          <CardGrid>
-            {h.services.items.map((o) => (
-              <OfferCard key={o.title} offer={o} />
-            ))}
-          </CardGrid>
+          <ServiceGroup>
+            <SectionHeading eyebrow={h.services.eyebrow} title={h.services.title} lead={h.services.lead} />
+            <CardGrid>
+              {h.services.items.map((o) => <OfferCard key={o.title} offer={o} />)}
+            </CardGrid>
+          </ServiceGroup>
           <Divider />
-          <SectionHeading eyebrow={h.programs.eyebrow} title={h.programs.title} lead={h.programs.lead} />
-          <CardGrid>
-            {h.programs.items.map((o) => (
-              <OfferCard key={o.title} offer={o} />
-            ))}
-          </CardGrid>
-          <Note>{h.pricingNote}</Note>
+          <ServiceGroup $signature>
+            <SectionHeading eyebrow={h.programs.eyebrow} title={h.programs.title} lead={h.programs.lead} />
+            <CardGrid>
+              {h.programs.items.map((o) => <OfferCard key={o.title} offer={o} />)}
+            </CardGrid>
+            <Note>{h.pricingNote}</Note>
+            <ButtonRow>
+              <ButtonLink href={href(`${routes.services}#pathway`)} $variant="outline">{t.services.framework.title}</ButtonLink>
+              <ButtonLink href={href(`${routes.services}#compare`)} $variant="outline">{t.services.comparison.title}</ButtonLink>
+            </ButtonRow>
+          </ServiceGroup>
         </Section>
 
         <StoriesBand id="stories">
@@ -397,16 +414,18 @@ export function HomePage() {
             <Stack $gap={12}>
               <Eyebrow color="#C5B39D">{h.stories.eyebrow}</Eyebrow>
               <H2>{h.stories.title}</H2>
+              <StoryNote>{h.stories.lead}</StoryNote>
             </Stack>
             <StoryRow>
               {h.stories.items.map((s) => (
-                <figure key={s.tag}>
-                  <span className="tag">{s.tag}</span>
-                  <blockquote>“{s.quote}”</blockquote>
-                  <figcaption>{s.who}</figcaption>
-                </figure>
+                <article key={s.title}>
+                  <span className="sector">{s.sector}</span>
+                  <h3>{s.title}</h3>
+                  <p className="outcome">{s.outcome}</p>
+                </article>
               ))}
             </StoryRow>
+            <StoryNote>{h.stories.privacy}</StoryNote>
             <TextLink href={href(routes.stories)} $light>
               {h.stories.more}
             </TextLink>
@@ -433,7 +452,7 @@ export function HomePage() {
           </TeamInner>
         </TeamBand>
 
-        <CtaBanner title={h.cta.title} body={h.cta.body} />
+        <CtaBanner title={h.cta.title} body={h.cta.body} wechatNote={locale === "zh" ? h.cta.wechatNote : undefined} />
       </main>
       <SiteFooter />
     </>
