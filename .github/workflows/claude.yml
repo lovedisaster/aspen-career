@@ -55,4 +55,4 @@ jobs:
           # Instructions for the AI live in AGENTS.md (loaded via CLAUDE.md).
           claude_args: >-
             --model claude-sonnet-5-5
-            --allowedTools "Read,Edit,Write,Glob,Grep,Bash(npm run check),Bash(npm run check:content),Bash(npm run build),Bash(git status:*),Bash(git diff:*),Bash(git add:*),Bash(git commit:*),Bash(git push:*),Bash(gh pr create:*),Bash(gh pr view:*),Bash(ls:*),Bash(mkdir:*),Bash(cp:*),Bash(mv:*),Bash(curl:*),Bash(convert:*),Bash(identify:*)"
+            --allowedTools "Read,Edit,Write,Glob,Grep,Bash(npm run check),Bash(npm run check:content),Bash(npm run build),Bash(npm run verify),Bash(git status:*),Bash(git diff:*),Bash(git add:*),Bash(git commit:*),Bash(git push:*),Bash(gh pr create:*),Bash(gh pr view:*),Bash(ls:*),Bash(mkdir:*),Bash(cp:*),Bash(mv:*),Bash(curl:*),Bash(convert:*),Bash(identify:*)"

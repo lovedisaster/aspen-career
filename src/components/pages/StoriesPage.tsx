@@ -50,6 +50,7 @@ const Chip = styled.button<{ $on: boolean }>`
   display: inline-flex;
   gap: 8px;
   align-items: center;
+  flex-shrink: 0;
   white-space: nowrap;
   min-height: 44px;
   padding: 11px 18px;
@@ -87,7 +88,7 @@ const Shot = styled.figure`
     padding: 8px;
     text-decoration: none;
     position: relative;
-    transform-origin: 50% 100%;
+    transform-origin: 50% 50%;
     box-shadow: 0 1px 2px rgba(72, 37, 36, 0);
     /* Slight overshoot on the way up reads as a soft bounce; settles back smoothly. */
     transition:
@@ -100,7 +101,7 @@ const Shot = styled.figure`
     &:hover a,
     a:focus-visible {
       z-index: 1;
-      transform: translateY(-8px) scale(1.04);
+      transform: translateY(-6px) scale(1.025);
       border-color: ${({ theme }) => theme.colors.tan};
       box-shadow:
         0 18px 36px -12px rgba(72, 37, 36, 0.28),
