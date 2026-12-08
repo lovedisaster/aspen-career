@@ -3,10 +3,15 @@
 import styled from "styled-components";
 import { isServiceSlug, routes, servicePath, type ServiceSlug } from "@/content/site";
 import { useI18n } from "@/i18n/I18nProvider";
-import { PageHero, Steps } from "../sections";
+import { getOfferPrice } from "@/lib/offerPricing";
+import { PageHero, SectionHeading, Steps } from "../sections";
+import { ServiceCards, ServiceGroup } from "../ServiceCards";
 import { SiteFooter } from "../SiteFooter";
 import { SiteHeader } from "../SiteHeader";
 import { ButtonLink, ButtonRow, CheckList, Container, H2, Lead, Stack, TextLink } from "../ui";
+import { EliteBreakthroughPage } from "./EliteBreakthroughPage";
+import { EssentialTrackPage } from "./EssentialTrackPage";
+import { ProgressiveCoachingPage } from "./ProgressiveCoachingPage";
 
 const Section = styled(Container)`
   padding-block: 56px;
@@ -17,27 +22,6 @@ const Section = styled(Container)`
 
 const AltBand = styled.div`
   background: ${({ theme }) => theme.colors.parchment};
-`;
-
-const OfferList = styled.ul`
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
-  gap: 16px;
-  margin: 0;
-  padding: 0;
-  li {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    padding: 24px;
-    background: ${({ theme }) => theme.colors.paper};
-    border: 1px solid ${({ theme }) => theme.colors.line};
-    border-radius: ${({ theme }) => theme.radius.md};
-  }
-  h3, p { margin: 0; }
-  p { line-height: 1.6; color: ${({ theme }) => theme.colors.muted}; }
-  a { margin-top: auto; align-self: start; }
 `;
 
 const CompareTable = styled.table`
@@ -88,6 +72,7 @@ const DetailColumns = styled.div`
   grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
   gap: 40px;
   align-items: start;
+  > :only-child { grid-column: 1 / -1; }
   p { margin: 0; line-height: 1.65; }
   ${({ theme }) => theme.mobile} {
     grid-template-columns: 1fr;
@@ -104,12 +89,29 @@ const Investment = styled(Stack)`
   strong { font-size: 28px; color: ${({ theme }) => theme.colors.accent}; }
 `;
 
+const PackagePrices = styled.dl`
+  margin: 0;
+  > div {
+    padding-block: 10px;
+    border-top: 1px solid ${({ theme }) => theme.colors.line};
+  }
+  dt { font-weight: 600; }
+  dd { margin: 0; }
+`;
+
 function ProgramComparison() {
   const { t, href } = useI18n();
   const { comparison, labels } = t.services;
   const programs = t.home.programs.items;
   const rows = [
-    { label: labels.investment, values: programs.map((offer) => `${offer.price} ${t.common.gst}`) },
+    {
+      label: labels.investment,
+      values: programs.map((offer) => {
+        const { prefix, amount, tax } = getOfferPrice(offer, t.common);
+        return [prefix, amount, tax].filter(Boolean).join(" ");
+      }),
+    },
+    comparison.bestFor,
     ...comparison.rows,
   ];
 
@@ -122,14 +124,18 @@ function ProgramComparison() {
           <thead>
             <tr>
               <th scope="col">{comparison.feature}</th>
-              {programs.map((offer) => <th key={offer.slug} scope="col">{offer.title}</th>)}
+              {programs.map((offer) => (
+                <th key={offer.slug} scope="col">
+                  {isServiceSlug(offer.slug) ? <TextLink href={href(servicePath(offer.slug))}>{offer.title}</TextLink> : offer.title}
+                </th>
+              ))}
             </tr>
           </thead>
           <tbody>
             {rows.map((row) => (
               <tr key={row.label}>
                 <th scope="row">{row.label}</th>
-                {row.values.map((value, index) => <td key={programs[index].slug}>{value}</td>)}
+                {row.values.map((value, index) => <td key={programs[index].slug}>{value || "—"}</td>)}
               </tr>
             ))}
           </tbody>
@@ -139,7 +145,7 @@ function ProgramComparison() {
             <article key={offer.slug}>
               <h3>{isServiceSlug(offer.slug) ? <TextLink href={href(servicePath(offer.slug))}>{offer.title}</TextLink> : offer.title}</h3>
               <dl>
-                {rows.map((row) => (
+                {rows.filter((row) => row.values[index]).map((row) => (
                   <div key={row.label}>
                     <dt>{row.label}</dt>
                     <dd>{row.values[index]}</dd>
@@ -149,7 +155,7 @@ function ProgramComparison() {
             </article>
           ))}
         </CompareCards>
-        <Lead>{labels.programTerms}</Lead>
+        <Lead>{comparison.priceNote}</Lead>
       </Stack>
     </Section>
   );
@@ -158,33 +164,17 @@ function ProgramComparison() {
 export function ServicesPage() {
   const { t, href } = useI18n();
   const { title, lead, labels, framework, comparison } = t.services;
-  const groups = [t.home.services, t.home.programs];
   return (
     <>
       <SiteHeader current="services" />
       <main>
         <PageHero title={title} lead={lead} compact />
-        {groups.map((group) => (
-          <Section key={group.title} as="section">
-            <Stack $gap={16}>
-              <H2>{group.title}</H2>
-              <Lead>{group.lead}</Lead>
-              <OfferList>
-                {group.items.map((offer) => {
-                  const slug = offer.slug;
-                  const detail = slug && isServiceSlug(slug);
-                  const location = detail ? servicePath(slug) : routes.book;
-                  const action = detail ? labels.view : t.nav.book;
-                  return (
-                    <li key={offer.title}>
-                      <h3>{offer.title}</h3>
-                      <p>{offer.blurb}</p>
-                      <TextLink href={href(location)} aria-label={detail ? `${action} · ${offer.title}` : undefined}>{action}</TextLink>
-                    </li>
-                  );
-                })}
-              </OfferList>
-            </Stack>
+        {[t.home.services, t.home.programs].map((group) => (
+          <Section key={group.title}>
+            <ServiceGroup $signature={group === t.home.programs}>
+              <SectionHeading eyebrow={group.eyebrow} title={group.title} lead={group.lead} />
+              <ServiceCards items={group.items} detailLabel={labels.view} />
+            </ServiceGroup>
           </Section>
         ))}
         <ProgramComparison />
@@ -209,17 +199,32 @@ export function ServicesPage() {
 
 export function ServiceDetailPage({ slug }: { slug: ServiceSlug }) {
   const { t, href } = useI18n();
-  const { labels, comparison } = t.services;
-  const detail = t.services.details[slug];
-  const program = t.home.programs.items.find((offer) => offer.slug === slug);
-  const offer = program ?? t.home.services.items.find((item) => item.slug === slug);
+  const { labels } = t.services;
+  const offer = [...t.home.programs.items, ...t.home.services.items].find((item) => item.slug === slug);
   if (!offer) return null;
+  const { prefix, amount, tax } = getOfferPrice(offer, t.common);
+  const price = prefix ? `${prefix} ${amount}` : amount;
+  switch (slug) {
+    case "essential-track":
+      return <EssentialTrackPage price={price} tax={tax} />;
+    case "progressive-coaching":
+      return <ProgressiveCoachingPage price={price} tax={tax} />;
+    case "elite-breakthrough":
+      return <EliteBreakthroughPage price={price} tax={tax} />;
+  }
+
+  const detail = t.services.details[slug];
+  const resumePricing = slug === "resume-coaching" ? t.services.details[slug].pricing : undefined;
+  const packagePrices = resumePricing && [
+    { name: resumePricing.basePackage, price: offer.price, tax: t.common.gst },
+    ...resumePricing.bundles,
+  ];
 
   return (
     <>
       <SiteHeader current="services" />
       <main>
-        <PageHero eyebrow={program ? labels.signature : labels.individual} title={detail.title} lead={detail.lead} compact />
+        <PageHero eyebrow={labels.individual} title={detail.title} lead={detail.lead} compact />
         <Section as="section">
           <DetailColumns>
             <Stack $gap={16}>
@@ -230,8 +235,24 @@ export function ServiceDetailPage({ slug }: { slug: ServiceSlug }) {
             </Stack>
             <Investment $gap={12}>
               <H2>{labels.investment}</H2>
-              <p><strong>{offer.price}</strong> {t.common.gst}</p>
-              <p>{program ? labels.programTerms : labels.individualTerms}</p>
+              {resumePricing && packagePrices ? (
+                <>
+                  <PackagePrices>
+                    {packagePrices.map(({ name, price, tax }) => (
+                      <div key={name}>
+                        <dt>{name}</dt>
+                        <dd><strong>{price}</strong> {tax}</dd>
+                      </div>
+                    ))}
+                  </PackagePrices>
+                  <p>{resumePricing.currency}</p>
+                </>
+              ) : (
+                <>
+                  <p><strong>{offer.price}</strong> {t.common.gst}</p>
+                  <p>{labels.individualTerms}</p>
+                </>
+              )}
               <ButtonLink href={href(routes.book)} $block>{t.nav.book}</ButtonLink>
             </Investment>
           </DetailColumns>
@@ -263,8 +284,8 @@ export function ServiceDetailPage({ slug }: { slug: ServiceSlug }) {
               <Lead>{detail.extraBody}</Lead>
               <ButtonRow>
                 <ButtonLink href={href(routes.book)}>{t.nav.book}</ButtonLink>
-                <ButtonLink href={href(program ? `${routes.services}#compare` : routes.services)} $variant="outline">
-                  {program ? comparison.title : labels.all}
+                <ButtonLink href={href(routes.services)} $variant="outline">
+                  {labels.all}
                 </ButtonLink>
               </ButtonRow>
             </Stack>

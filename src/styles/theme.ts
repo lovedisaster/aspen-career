@@ -5,6 +5,9 @@ export const theme = {
     accentHover: "#2E1716",
     page: "#FCFAF7", // page background
     parchment: "#F7F3ED", // hero / alt sections
+    warmWhite: "#FFFCF7",
+    warmParchment: "#F5F0E8",
+    softSand: "#EAE0D4",
     paper: "#FFFEFC", // cards
     placeholder: "#EFE7DD", // photo placeholders
     onAccent: "#F5F0E8", // text on oxblood

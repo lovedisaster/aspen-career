@@ -1,17 +1,16 @@
 "use client";
 
 import styled from "styled-components";
-import { isServiceSlug, routes, servicePath } from "@/content/site";
-import type { Dictionary } from "@/i18n";
+import { routes } from "@/content/site";
 import { useI18n } from "@/i18n/I18nProvider";
 import { asset } from "@/lib/asset";
 import { CtaBanner, SectionHeading, Steps } from "../sections";
+import { ServiceCards, ServiceGroup } from "../ServiceCards";
 import { SiteFooter } from "../SiteFooter";
 import { SiteHeader } from "../SiteHeader";
 import {
   ButtonLink,
   ButtonRow,
-  CheckList,
   Container,
   Divider,
   Eyebrow,
@@ -173,87 +172,6 @@ const Section = styled(Container)<{ $top?: number; $bottom?: number }>`
   }
 `;
 
-const CardGrid = styled.div`
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 24px;
-  ${({ theme }) => theme.mobile} {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-`;
-
-const ServiceGroup = styled.section<{ $signature?: boolean }>`
-  display: grid;
-  gap: 32px;
-  ${({ theme }) => theme.mobile} {
-    gap: 16px;
-    > div:first-child {
-      padding: 18px 20px;
-      border-radius: ${({ theme }) => theme.radius.md};
-      background: ${({ theme, $signature }) => $signature ? theme.colors.accent : theme.colors.parchment};
-      color: ${({ theme, $signature }) => $signature ? theme.colors.onAccent : theme.colors.ink};
-    }
-    > div:first-child > span, > div:first-child > p {
-      color: ${({ theme, $signature }) => $signature ? theme.colors.onAccentMuted : theme.colors.muted};
-    }
-  }
-`;
-
-const Card = styled.article<{ $featured?: boolean }>`
-  border: 1px solid ${({ theme, $featured }) => ($featured ? theme.colors.accent : theme.colors.line)};
-  background: ${({ theme, $featured }) => ($featured ? theme.colors.parchment : theme.colors.paper)};
-  border-radius: ${({ theme }) => theme.radius.md};
-  padding: 32px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  h3 { margin: 0; font-size: 22px; font-weight: 700; }
-  .blurb { margin: 0; color: ${({ theme }) => theme.colors.muted}; line-height: 1.6; }
-  .price { margin: 0; font-size: 36px; font-weight: 600; letter-spacing: -0.02em; }
-  .price small { font-size: 14px; font-weight: 500; color: ${({ theme }) => theme.colors.muted}; }
-  > a:last-child { margin-top: auto; }
-  ${({ theme }) => theme.mobile} {
-    padding: 24px;
-    .price { font-size: 30px; }
-  }
-`;
-
-const ProgramLabel = styled.span<{ $featured?: boolean }>`
-  align-self: flex-start;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  ${({ theme, $featured }) =>
-    $featured
-      ? `background: ${theme.colors.accent}; color: ${theme.colors.onAccent}; padding: 6px 10px; border-radius: ${theme.radius.sm};`
-      : `color: ${theme.colors.brown}; border-bottom: 1px solid ${theme.colors.tan}; padding-bottom: 4px;`}
-`;
-
-type Offer = Dictionary["home"]["programs"]["items"][number] | Dictionary["home"]["services"]["items"][number];
-
-function OfferCard({ offer }: { offer: Offer }) {
-  const { t, href } = useI18n();
-  const label = "label" in offer ? offer.label : undefined;
-  const gst = "gstIncluded" in offer && offer.gstIncluded ? t.common.gstIncluded : t.common.gst;
-  const featured = "featured" in offer ? offer.featured : false;
-  const destination = offer.slug && isServiceSlug(offer.slug) ? servicePath(offer.slug) : routes.book;
-  return (
-    <Card $featured={featured}>
-      {label && <ProgramLabel $featured={featured}>{label}</ProgramLabel>}
-      <h3>{offer.title}</h3>
-      <p className="blurb">{offer.blurb}</p>
-      <p className="price">
-        {offer.price} <small>{gst}</small>
-      </p>
-      <CheckList items={offer.features} />
-      <ButtonLink href={href(destination)} aria-label={offer.slug ? `${offer.cta} · ${offer.title}` : undefined} $variant={featured ? "primary" : "outline"} $block>
-        {offer.cta}
-      </ButtonLink>
-    </Card>
-  );
-}
-
 const Note = styled.p`
   margin: 0;
   font-size: 13px;
@@ -391,16 +309,12 @@ export function HomePage() {
         <Section as="section" id="services" $top={64}>
           <ServiceGroup>
             <SectionHeading eyebrow={h.services.eyebrow} title={h.services.title} lead={h.services.lead} />
-            <CardGrid>
-              {h.services.items.map((o) => <OfferCard key={o.title} offer={o} />)}
-            </CardGrid>
+            <ServiceCards items={h.services.items} />
           </ServiceGroup>
           <Divider />
           <ServiceGroup $signature>
             <SectionHeading eyebrow={h.programs.eyebrow} title={h.programs.title} lead={h.programs.lead} />
-            <CardGrid>
-              {h.programs.items.map((o) => <OfferCard key={o.title} offer={o} />)}
-            </CardGrid>
+            <ServiceCards items={h.programs.items} />
             <Note>{h.pricingNote}</Note>
             <ButtonRow>
               <ButtonLink href={href(`${routes.services}#pathway`)} $variant="outline">{t.services.framework.title}</ButtonLink>
