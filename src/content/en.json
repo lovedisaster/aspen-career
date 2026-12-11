@@ -32,11 +32,22 @@
   },
   "home": {
     "hero": {
-      "eyebrow": "For international students & career changers in Australia",
+      "eyebrow": "Your next career move",
       "title": "Career Coaching for Your Next Role in Australia",
-      "lead": "Coaches from government, universities and tech help you write sharper applications, answer interviews in confident English, and think like someone who's ready to be hired.",
+      "lead": "Expert guidance for your applications, interviews and career progression.",
       "primary": "Book your initial consultation",
       "secondary": "See services & pricing",
+      "outcomes": {
+        "heading": "Real people. Real career progress.",
+        "statLabel": "Job seekers supported",
+        "sectorHeading": "Sectors we support",
+        "sectors": [
+          "Universities & Higher Education",
+          "Government & Public Sector",
+          "Corporate & Technology"
+        ],
+        "stories": "Explore our success stories"
+      },
       "photo": "/images/hero-career-coaching-resume-review.jpg",
       "photoAlt": "Career coach and job seeker reviewing a resume together",
       "brandCard": {
@@ -82,6 +93,22 @@
           "body": "If you receive an offer, we can help you prepare for a salary conversation or review the next steps."
         }
       ]
+    },
+    "serviceOverview": {
+      "eyebrow": "Personalised career support",
+      "title": "Career Coaching Services",
+      "lead": "Whether you need targeted support or a structured career coaching program, find the right service for your next career move.",
+      "individual": {
+        "title": "Individual Coaching",
+        "body": "Focused support for your resume, applications or interviews.",
+        "link": "Explore individual services"
+      },
+      "signature": {
+        "title": "Signature Programs",
+        "body": "Structured, personalised coaching across multiple stages of your career journey.",
+        "link": "Explore coaching programs"
+      },
+      "help": "Not sure which service is right for you?"
     },
     "services": {
       "eyebrow": "01 / Focused support",
@@ -130,8 +157,8 @@
           "features": [
             "Resumes and cover letters for up to two agreed job directions",
             "One round of detailed feedback per direction",
-            "Personalised 60-minute coaching sessions",
-            "Four months of support, including WeChat replies within 24 business hours"
+            "Four 60-minute one-to-one interview coaching sessions",
+            "Four months of WeChat Q&A, with replies within 24 business hours"
           ],
           "cta": "Learn more",
           "pricePrefix": "AUD",
@@ -274,7 +301,7 @@
         {
           "label": "One-to-one mock interviews",
           "values": [
-            "Within allocated coaching sessions",
+            "Included within four one-to-one interview coaching sessions",
             "Within the 10 allocated coaching sessions",
             "Unlimited for confirmed interview opportunities, subject to reasonable use and scheduling availability"
           ]
@@ -563,8 +590,8 @@
           },
           {
             "icon": "coaching",
-            "label": "Individual 1:1 Coaching",
-            "detail": "60-minute sessions"
+            "label": "4 Interview Coaching Sessions",
+            "detail": "One-to-one, 60 minutes each"
           },
           {
             "icon": "calendar",
@@ -573,7 +600,7 @@
           },
           {
             "icon": "support",
-            "label": "WeChat Support",
+            "label": "4 Months of WeChat Q&A",
             "detail": "Within 24 business hours"
           }
         ],
@@ -595,19 +622,19 @@
           },
           {
             "icon": "coaching",
-            "title": "Individual 1:1 Coaching",
-            "highlight": "Personalised 60-Minute Coaching Sessions",
+            "title": "One-to-One Interview Coaching",
+            "highlight": "Four Sessions, 60 Minutes Each",
             "items": [
-              "Resume walkthrough and professional positioning",
-              "Interview preparation and mock practice",
-              "Role analysis and application strategy",
-              "Clarifying your job search direction"
+              "Analyse the role and likely interview questions",
+              "Build an interview toolbox with examples tailored to the role",
+              "Practise your answers in a mock interview",
+              "Review your performance and what to work on next"
             ],
-            "description": "Sessions run online via Microsoft Teams or Zoom. We tailor the topics to your priorities within your allocated coaching sessions."
+            "description": "The four sessions run online via Microsoft Teams or Zoom. Additional interview coaching sessions can be quoted separately."
           },
           {
             "icon": "support",
-            "title": "Four-Month WeChat Support",
+            "title": "Four Months of WeChat Q&A",
             "highlight": "Response Within 24 Business Hours",
             "items": [
               "Quick job search questions",
@@ -653,8 +680,8 @@
         "faqLabel": "Frequently Asked Questions",
         "faq": [
           {
-            "question": "Can I use my coaching sessions for mock interviews?",
-            "answer": "Yes. Your allocated one-to-one sessions can include interview preparation and mock practice."
+            "question": "How many interview coaching sessions are included?",
+            "answer": "Essential Track includes four 60-minute one-to-one sessions covering interview preparation, mock practice and feedback."
           },
           {
             "question": "Can I request additional resume revisions?",
@@ -662,7 +689,7 @@
           },
           {
             "question": "What is included in WeChat support?",
-            "answer": "Brief answers to questions about your job search and interview preparation, plus clarification of coaching feedback. Full rewrites, additional revisions, new directions and structured sessions are separately quoted services."
+            "answer": "For four months from the start of your program, you can ask brief questions about your job search, interview preparation or coaching feedback. Full rewrites, additional revisions, new directions and structured sessions are separately quoted services."
           },
           {
             "question": "Can I upgrade my program later?",
