@@ -6,6 +6,7 @@ import { useI18n } from "@/i18n/I18nProvider";
 import { getOfferPrice } from "@/lib/offerPricing";
 import { PageHero, SectionHeading, Steps } from "../sections";
 import { ServiceCards, ServiceGroup } from "../ServiceCards";
+import { ServiceOverview, serviceSectionIds } from "../ServiceOverview";
 import { SiteFooter } from "../SiteFooter";
 import { SiteHeader } from "../SiteHeader";
 import { ButtonLink, ButtonRow, CheckList, Container, H2, Lead, Stack, TextLink } from "../ui";
@@ -163,14 +164,20 @@ function ProgramComparison() {
 
 export function ServicesPage() {
   const { t, href } = useI18n();
-  const { title, lead, labels, framework, comparison } = t.services;
+  const { labels, framework, comparison } = t.services;
+  const groups = [
+    { group: t.home.services, id: serviceSectionIds.individual },
+    { group: t.home.programs, id: serviceSectionIds.signature },
+  ];
   return (
     <>
       <SiteHeader current="services" />
       <main>
-        <PageHero title={title} lead={lead} compact />
-        {[t.home.services, t.home.programs].map((group) => (
-          <Section key={group.title}>
+        <Section as="section" aria-labelledby="services-title">
+          <ServiceOverview titleId="services-title" pageHeading />
+        </Section>
+        {groups.map(({ group, id }) => (
+          <Section id={id} key={id}>
             <ServiceGroup $signature={group === t.home.programs}>
               <SectionHeading eyebrow={group.eyebrow} title={group.title} lead={group.lead} />
               <ServiceCards items={group.items} detailLabel={labels.view} />
