@@ -12,10 +12,10 @@ Local review branch `content/website-optimisation-v1`. The pre-change Git tag is
 
 | ID | Area | Local review status |
 | --- | --- | --- |
-| HP-01 | Hero image | Both homepages use the latest owner-selected photo of two Chinese-Australian women reviewing a resume. The image is `public/images/hero-career-coaching-resume-review.jpg`. |
-| HP-02 | Employer logos | A higher-contrast heading and more space above the grid. All ten existing logo assets retained. |
+| HP-01 | Hero outcomes | Both homepages show 500+ job seekers supported, the sectors served and a link to success stories in a dark panel alongside the hero introduction. |
+| HP-02 | Employer logos | All ten existing employer logos appear in a band beneath the two hero columns. |
 | HP-03 | Coaching process | Removed the Marketing Executive example from step one. The four coaching steps remain. |
-| HP-04 | Coaching categories | Made Individual Coaching and Signature Coaching Programs primary headings. Mobile heading treatments distinguish the categories while keeping the desktop card grid. |
+| HP-04 | Coaching categories | The two service categories have a homepage overview with jump links to their offers and a link to the initial consultation. |
 | HP-05 | Success stories | Replaced placeholder testimonials with three anonymised role, sector and outcome summaries drawn from the site's published Stories entries. Case-specific coaching support and permission for wider reuse remain for review. |
 | HP-06 | Featured coaches | Homepage order is Chloe, Harley and Jessie. Chloe is identified as founder. The full team is still accessible from the homepage. |
 | HP-07 | WeChat | Kept booking as primary and made the existing WeChat contact more visible on the Chinese homepage. The booking page can display an approved QR asset when supplied. |
@@ -23,7 +23,7 @@ Local review branch `content/website-optimisation-v1`. The pre-change Git tag is
 | SV-02 | Resume & Application Coaching | Added resume, cover letter and Selection Criteria package choices. Updated the process from reviewing the resume and job description through draft feedback, revisions and delivery. Included a video tutorial for future resume updates. |
 | SV-03 | Interview Coaching | Added intake, 45–60 minutes of coach preparation, the Interview Toolbox, mock interview timing, independent practice and a brief post-interview review. |
 | SV-04 | Pathway to Success | Introduced Discover, Position, Plan, Apply, Perform and Progress as the Signature Coaching Programs framework. |
-| SV-05 | Essential Track Service Content & Visual Design V3.0 | Option B+ detail page, updated homepage card and comparison column. AUD $3,855 including GST, up to two job directions, allocated 60-minute coaching sessions, four months of support and a direct upgrade path. The session count discrepancy is recorded in the [Essential Track reference](reference/Essential_Track.md). |
+| SV-05 | Essential Track Service Content & Visual Design V3.0 | Option B+ detail page, updated homepage card and comparison column. AUD $3,855 including GST, up to two job directions, four 60-minute one-to-one interview coaching sessions, four months of WeChat Q&A and a direct upgrade path. See the [Essential Track reference](reference/Essential_Track.md). |
 | SV-06 | Progressive Coaching Service Content & Visual Design V3.0 | Bilingual Option B+ page and updated program card and comparison column. Local review price of AUD $6,050 including GST, up to three job directions, ten allocated 60–75-minute sessions with mock practice and post-session notes, and up to six months of support. See the [Progressive Coaching reference](reference/Progressive_Coaching.md) for pending business terms. |
 | SV-07 | Elite Breakthrough Content V3.0 | Bilingual Option B+ landing page opens with the offer and six inclusion cards. It explains unlimited mock interviews for confirmed opportunities and completion at the first accepted aligned offer or 12 months, whichever occurs first. |
 | SV-08 | Elite Breakthrough Comparison Update | Updated the Elite column and homepage summary to reflect the V3.0 inclusions and completion rule. The website review price is AUD $8,688 including GST. |
@@ -58,7 +58,7 @@ Reviewed the complete 37-page brief supplied as `优化网站流程.pdf`, includ
 
 ## Hero image record
 
-The current hero is the original of the image Chloe selected in the latest review. It was created using the built-in ImageGen tool and exported as `public/images/hero-career-coaching-resume-review.jpg`.
+The photo from the earlier homepage hero remains in the image library. It was created using the built-in ImageGen tool and exported as `public/images/hero-career-coaching-resume-review.jpg`.
 
 <details>
 <summary>Current image prompt</summary>
