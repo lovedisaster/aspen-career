@@ -1,7 +1,7 @@
 "use client";
 
 import styled from "styled-components";
-import { careerRoadmapSlug, isServiceSlug, routes, servicePath, type ServiceSlug } from "@/content/site";
+import { careerRoadmapSlug, enquiryPath, isServiceSlug, routes, servicePath, type ServiceSlug } from "@/content/site";
 import { useI18n } from "@/i18n/I18nProvider";
 import { getOfferPrice } from "@/lib/offerPricing";
 import { PageHero, SectionHeading, Steps } from "../sections";
@@ -257,7 +257,7 @@ export function ServiceDetailPage({ slug, showRoadmapSample }: { slug: ServiceSl
                 ))}
               </PackagePrices>
               <p>{resumePricing.currency}</p>
-              <ButtonLink href={href(routes.book)} $block>{t.nav.book}</ButtonLink>
+              <ButtonLink href={href(enquiryPath("resume-coaching"))} $block>{t.enquiry.enquire}</ButtonLink>
             </Investment>
           </DetailColumns>
         </Section>
@@ -287,7 +287,7 @@ export function ServiceDetailPage({ slug, showRoadmapSample }: { slug: ServiceSl
               <H2>{detail.extraTitle}</H2>
               <Lead>{detail.extraBody}</Lead>
               <ButtonRow>
-                <ButtonLink href={href(routes.book)}>{t.nav.book}</ButtonLink>
+                <ButtonLink href={href(enquiryPath("resume-coaching"))}>{t.enquiry.enquire}</ButtonLink>
                 <ButtonLink href={href(routes.services)} $variant="outline">
                   {labels.all}
                 </ButtonLink>

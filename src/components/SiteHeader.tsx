@@ -117,7 +117,7 @@ const MenuButton = styled.button`
   }
 `;
 
-export function SiteHeader({ current }: { current: NavKey }) {
+export function SiteHeader({ current, languageQuery = "" }: { current: NavKey; languageQuery?: string }) {
   const [open, setOpen] = useState(false);
   const { t, href, locale } = useI18n();
   const pathname = usePathname() ?? "/";
@@ -138,7 +138,7 @@ export function SiteHeader({ current }: { current: NavKey }) {
         <Right>
           {/* Plain <a>: each language has its own root layout, so switching is a full page load. */}
           <LangSwitch
-            href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${alternatePath(pathname, other)}`}
+            href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${alternatePath(pathname, other)}${languageQuery}`}
             hrefLang={other === "zh" ? "zh-CN" : "en"}
             lang={other === "zh" ? "zh-CN" : "en"}
             aria-label={t.nav.switchAria}

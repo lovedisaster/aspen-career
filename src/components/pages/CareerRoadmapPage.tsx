@@ -1,7 +1,7 @@
 "use client";
 
 import styled from "styled-components";
-import { careerRoadmapSlug, roadmapEnquiryPath, roadmapPayment, roadmapSample } from "@/content/site";
+import { careerRoadmapSlug, enquiryPath, roadmapPayment, roadmapSample } from "@/content/site";
 import { useI18n } from "@/i18n/I18nProvider";
 import { asset } from "@/lib/asset";
 import {
@@ -96,7 +96,7 @@ export function CareerRoadmapPage({ price, tax, lead, showSample }: {
   const checkout = roadmapPayment.checkoutUrl;
   const cta = checkout
     ? { href: checkout, label: t.nav.roadmap }
-    : { href: href(roadmapEnquiryPath), label: product.purchase.contact };
+    : { href: href(enquiryPath(careerRoadmapSlug)), label: t.enquiry.enquire };
   const sampleCta = showSample
     ? { href: asset(roadmapSample.pdf), label: product.sample.cta, newTab: true }
     : undefined;

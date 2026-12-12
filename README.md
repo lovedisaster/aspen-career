@@ -138,12 +138,37 @@ The workflow picks up the new base path (`/`) automatically.
 
 ### Enquiry form
 
-GitHub Pages can't run server code, so the enquiry form either:
+The bilingual form preselects an offer from allowlisted product identifiers in the URL. It
+collects answers for the selected service and uses English field identifiers and stable option
+codes in its structured email.
 
-- posts to a form service (Formspree, Getform, Basin, …) — set a repository variable
-  `FORM_ENDPOINT` (*Settings → Secrets and variables → Actions → Variables*) to the
-  endpoint URL, or
-- if `FORM_ENDPOINT` is empty, shows the visitor a summary they can send by email or WeChat.
+GitHub Pages serves static files. Without an approved endpoint, the form prepares a copyable email
+for the visitor to send manually. Email links carry only the business email address. No uploaded
+documents or customer answers are stored on the site or included in its links.
+
+Configure the public endpoint and attachment settings only after the business owner approves
+the handling workflow. The deployment already reads the `FORM_ENDPOINT` Actions variable.
+For future attachment activation, pass the `ENQUIRY_*` settings below to the build as
+`NEXT_PUBLIC_ENQUIRY_*` environment variables:
+
+| Variable | Use |
+| --- | --- |
+| `FORM_ENDPOINT` | Approved HTTPS multipart form endpoint configured to notify `hello@aspencareer.com`. |
+| `ENQUIRY_PRIVACY_URL` | Published policy URL or existing site path. |
+| `ENQUIRY_UPLOADS` | Set to `1` after verifying the endpoint accepts multiple private attachments. |
+| `ENQUIRY_MAX_FILE_BYTES` | Provider-approved maximum size per file. |
+| `ENQUIRY_MAX_TOTAL_BYTES` | Provider-approved maximum combined attachment size. |
+
+The endpoint must return a successful JSON response with `ok: true` or `success: true`, or
+HTTP 204 after acceptance. Configure the notification subject from `subject`, Reply-To from
+`email` or `_replyto`, and body from `message`. The request includes `inquiry_id` for
+deduplication, as well as each field by name. Verify how the provider handles repeated fields,
+document categories, delivery and private storage before enabling uploads.
+
+The receiving endpoint is responsible for server-side schema and conditional validation, file
+type and size validation, spam and rate controls, private access, retention and logging.
+Client-side validation gives immediate feedback. Keep private provider credentials on the
+receiving service.
 
 ### Career Opportunity Analysis & Roadmap
 

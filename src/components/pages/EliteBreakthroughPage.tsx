@@ -1,7 +1,7 @@
 "use client";
 
 import styled from "styled-components";
-import { routes } from "@/content/site";
+import { enquiryPath } from "@/content/site";
 import { useI18n } from "@/i18n/I18nProvider";
 import {
   ConversionCTA, FAQAccordion, FeaturedSupportSection, ProgramCompletion, ProgramHero,
@@ -37,7 +37,7 @@ export function EliteBreakthroughPage({ price, tax }: { price: string; tax?: str
   const { t, href } = useI18n();
   const program = t.services.details["elite-breakthrough"];
   const investment = { label: program.investmentLabel, value: price, tax };
-  const cta = { href: href(routes.book), label: t.nav.book };
+  const cta = { href: href(enquiryPath("elite-breakthrough")), label: t.enquiry.enquire };
 
   return (
     <>

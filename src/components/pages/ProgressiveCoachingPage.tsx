@@ -1,7 +1,7 @@
 "use client";
 
 import styled from "styled-components";
-import { routes, servicePath } from "@/content/site";
+import { enquiryPath, servicePath } from "@/content/site";
 import { useI18n } from "@/i18n/I18nProvider";
 import {
   ConversionCTA, FAQAccordion, ProgramCompletion, ProgramHero, ServiceColumns, ServiceHeading,
@@ -49,7 +49,7 @@ const iconPaths: Record<string, string> = {
 export function ProgressiveCoachingPage({ price, tax }: { price: string; tax?: string }) {
   const { t, href } = useI18n();
   const program = t.services.details["progressive-coaching"];
-  const cta = { href: href(routes.book), label: t.nav.book };
+  const cta = { href: href(enquiryPath("progressive-coaching")), label: t.enquiry.enquire };
   const { upgrade } = program;
 
   return (

@@ -1,7 +1,7 @@
 "use client";
 
 import styled from "styled-components";
-import { careerRoadmapSlug, isServiceSlug, roadmapSample, routes, servicePath } from "@/content/site";
+import { careerRoadmapSlug, enquiryPath, isServiceSlug, roadmapSample, routes, servicePath } from "@/content/site";
 import type { Dictionary } from "@/i18n";
 import { useI18n } from "@/i18n/I18nProvider";
 import { asset } from "@/lib/asset";
@@ -47,7 +47,8 @@ const Card = styled.article<{ $featured?: boolean }>`
   .blurb { margin: 0; color: ${({ theme }) => theme.colors.muted}; line-height: 1.6; }
   .price { margin: 0; font-size: 36px; font-weight: 600; letter-spacing: -0.02em; }
   .price small { font-size: 14px; font-weight: 500; color: ${({ theme }) => theme.colors.muted}; }
-  > a:last-child { margin-top: auto; }
+  > .actions { margin-top: auto; }
+  .enquiry { align-self: center; line-height: 1.4; padding: 10px 0; }
   ${({ theme }) => theme.mobile} {
     padding: 24px;
     .price { font-size: 30px; }
@@ -109,6 +110,7 @@ function RoadmapOfferCard({ offer, showSample }: { offer: Offer; showSample: boo
         <p className="blurb">{offer.blurb}</p>
         <RoadmapActions $gap={4}>
           <ButtonLink href={productUrl}>{offer.cta}</ButtonLink>
+          <TextLink href={href(enquiryPath(careerRoadmapSlug))} aria-label={`${t.enquiry.enquire} · ${offer.title}`}>{t.enquiry.enquire}</TextLink>
           <TextLink href={`${productUrl}#whats-included`}>{detail.card.details}</TextLink>
           {showSample && (
             <TextLink href={asset(roadmapSample.pdf)} target="_blank" rel="noopener noreferrer">
@@ -150,9 +152,16 @@ function OfferCard({ offer, detailLabel }: { offer: Offer; detailLabel?: string 
         {tax && <> <small>{tax}</small></>}
       </p>
       <CheckList items={offer.features} />
-      <ButtonLink href={href(destination)} aria-label={hasDetails ? `${action} · ${offer.title}` : undefined} $variant={featured ? "primary" : "outline"} $block>
-        {action}
-      </ButtonLink>
+      <Stack className="actions" $gap={4}>
+        <ButtonLink href={href(destination)} aria-label={hasDetails ? `${action} · ${offer.title}` : undefined} $variant={featured ? "primary" : "outline"} $block>
+          {action}
+        </ButtonLink>
+        {hasDetails && (
+          <TextLink className="enquiry" href={href(enquiryPath(slug))} aria-label={`${t.enquiry.enquire} · ${offer.title}`}>
+            {t.enquiry.enquire}
+          </TextLink>
+        )}
+      </Stack>
     </Card>
   );
 }

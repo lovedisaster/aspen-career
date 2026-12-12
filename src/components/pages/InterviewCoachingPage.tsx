@@ -1,7 +1,7 @@
 "use client";
 
 import styled from "styled-components";
-import { interviewToolboxSample, routes } from "@/content/site";
+import { enquiryPath, interviewToolboxSample } from "@/content/site";
 import { useI18n } from "@/i18n/I18nProvider";
 import { asset } from "@/lib/asset";
 import {
@@ -70,7 +70,7 @@ export function InterviewCoachingPage({ price, tax }: { price: string; tax?: str
   const { t, href } = useI18n();
   const { labels } = t.services;
   const page = t.services.details["interview-coaching"];
-  const cta = { href: href(`${routes.book}#book`), label: page.cta.label };
+  const cta = { href: href(enquiryPath("interview-coaching")), label: t.enquiry.enquire };
 
   return (
     <>

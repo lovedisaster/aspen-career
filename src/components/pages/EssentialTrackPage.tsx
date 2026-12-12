@@ -1,7 +1,7 @@
 "use client";
 
 import styled from "styled-components";
-import { routes, servicePath } from "@/content/site";
+import { enquiryPath, routes, servicePath } from "@/content/site";
 import { useI18n } from "@/i18n/I18nProvider";
 import {
   ConversionCTA, FAQAccordion, ProgramHero, ServiceColumns, ServiceHeading, ServiceInclusionCards,
@@ -51,7 +51,7 @@ const iconPaths: Record<string, string> = {
 export function EssentialTrackPage({ price, tax }: { price: string; tax?: string }) {
   const { t, href } = useI18n();
   const program = t.services.details["essential-track"];
-  const cta = { href: href(routes.book), label: t.nav.book };
+  const cta = { href: href(enquiryPath("essential-track")), label: t.enquiry.enquire };
   const { upgrade } = program;
   const higherTiers = ["progressive-coaching", "elite-breakthrough"] as const;
 
