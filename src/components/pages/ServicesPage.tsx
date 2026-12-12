@@ -13,6 +13,7 @@ import { ButtonLink, ButtonRow, CheckList, Container, H2, Lead, Stack, TextLink 
 import { CareerRoadmapPage } from "./CareerRoadmapPage";
 import { EliteBreakthroughPage } from "./EliteBreakthroughPage";
 import { EssentialTrackPage } from "./EssentialTrackPage";
+import { InterviewCoachingPage } from "./InterviewCoachingPage";
 import { ProgressiveCoachingPage } from "./ProgressiveCoachingPage";
 
 const Section = styled(Container)`
@@ -215,6 +216,8 @@ export function ServiceDetailPage({ slug, showRoadmapSample }: { slug: ServiceSl
   switch (slug) {
     case careerRoadmapSlug:
       return <CareerRoadmapPage price={price} tax={tax} lead={offer.blurb} showSample={showRoadmapSample} />;
+    case "interview-coaching":
+      return <InterviewCoachingPage price={price} tax={tax} />;
     case "essential-track":
       return <EssentialTrackPage price={price} tax={tax} />;
     case "progressive-coaching":
@@ -224,8 +227,8 @@ export function ServiceDetailPage({ slug, showRoadmapSample }: { slug: ServiceSl
   }
 
   const detail = t.services.details[slug];
-  const resumePricing = slug === "resume-coaching" ? t.services.details[slug].pricing : undefined;
-  const packagePrices = resumePricing && [
+  const resumePricing = detail.pricing;
+  const packagePrices = [
     { name: resumePricing.basePackage, price: offer.price, tax: t.common.gst },
     ...resumePricing.bundles,
   ];
@@ -245,24 +248,15 @@ export function ServiceDetailPage({ slug, showRoadmapSample }: { slug: ServiceSl
             </Stack>
             <Investment $gap={12}>
               <H2>{labels.investment}</H2>
-              {resumePricing && packagePrices ? (
-                <>
-                  <PackagePrices>
-                    {packagePrices.map(({ name, price, tax }) => (
-                      <div key={name}>
-                        <dt>{name}</dt>
-                        <dd><strong>{price}</strong> {tax}</dd>
-                      </div>
-                    ))}
-                  </PackagePrices>
-                  <p>{resumePricing.currency}</p>
-                </>
-              ) : (
-                <>
-                  <p><strong>{offer.price}</strong> {t.common.gst}</p>
-                  <p>{labels.individualTerms}</p>
-                </>
-              )}
+              <PackagePrices>
+                {packagePrices.map(({ name, price, tax }) => (
+                  <div key={name}>
+                    <dt>{name}</dt>
+                    <dd><strong>{price}</strong> {tax}</dd>
+                  </div>
+                ))}
+              </PackagePrices>
+              <p>{resumePricing.currency}</p>
               <ButtonLink href={href(routes.book)} $block>{t.nav.book}</ButtonLink>
             </Investment>
           </DetailColumns>

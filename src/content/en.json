@@ -148,7 +148,9 @@
           "title": "Interview Coaching",
           "slug": "interview-coaching",
           "blurb": "Getting interviews but no offers?",
-          "price": "$495",
+          "pricePrefix": "AUD",
+          "price": "$544.50",
+          "gstIncluded": true,
           "features": ["Personalised Interview Toolbox", "Tailored mock interview", "Feedback and post-interview reflection"],
           "cta": "Learn more"
         }
@@ -763,38 +765,38 @@
       },
       "interview-coaching": {
         "title": "Interview Coaching",
-        "lead": "Understand what interviewers are assessing and practise explaining your experience with confidence.",
-        "overview": "We tailor the preparation to the role, your background and the interview format, from discovery and coach preparation to your own practice and a brief reflection after the interview.",
+        "lead": "Get role-specific interview preparation, a personalised Interview Toolbox, a tailored mock interview, written feedback and a brief post-interview debrief.",
+        "overview": "Your coach reviews the role, your resume and the interview format, then builds a plan around the experience you can bring to the interview. You’ll rehearse with your coach, refine your answers using written feedback and review what happened after the interview.",
         "who": [
           "Candidates preparing for Australian university, government or corporate interviews",
           "Job seekers expecting behavioural, competency-based or panel questions",
           "Professionals explaining a career transition"
         ],
         "included": [
-          "Personalised Interview Toolbox",
-          "Tailored mock interview and feedback on content, structure and delivery",
-          "Guidance for independent practice and a brief post-interview reflection"
+          "Role and resume analysis with a personalised Interview Toolbox",
+          "A tailored mock interview with written feedback on content, structure and delivery",
+          "Independent practice guidance and a brief post-interview debrief"
         ],
         "steps": [
           {
-            "title": "Pre-interview discovery",
-            "body": "Share your current resume, job description, interview invitation and format, relevant achievements and any concerns."
+            "title": "Share the role and your background",
+            "body": "Send your current resume, the job description, your interview invitation and format, and examples of achievements you’d like to discuss."
           },
           {
-            "title": "Coach preparation",
-            "body": "Your coach spends 45–60 minutes reviewing the role and developing a personalised Interview Toolbox."
+            "title": "Your coach prepares your Toolbox",
+            "body": "Your coach spends 45–60 minutes reviewing the position and your resume, identifying likely areas of assessment and building your personalised Interview Toolbox."
           },
           {
-            "title": "Tailored mock interview",
-            "body": "Rehearse with your coach, ideally about three days before your interview, subject to availability. Get feedback on your content, structure and delivery."
+            "title": "Rehearse in a tailored mock interview",
+            "body": "Practise questions suited to the role and interview format. We aim to schedule the mock interview 2–3 days before your interview, subject to availability."
           },
           {
-            "title": "Independent practice",
-            "body": "Use the feedback to refine your examples and practise your delivery before the interview."
+            "title": "Refine your answers with written feedback",
+            "body": "Use your coach’s notes on content, structure and delivery to strengthen your examples and focus your independent practice."
           },
           {
-            "title": "Post-interview reflection",
-            "body": "Briefly review what worked and what you can improve for future interviews."
+            "title": "Debrief after the interview",
+            "body": "Briefly review the questions you received, how you responded and what to adjust for future interviews."
           }
         ],
         "outcomes": [
@@ -802,8 +804,68 @@
           "A bank of relevant examples and a plan for refining them",
           "Feedback you can use in future interviews"
         ],
-        "extraTitle": "Inside your Interview Toolbox",
-        "extraBody": "It may cover role analysis, likely behavioural and technical questions, key capabilities, guidance on STAR examples, interview strategy, questions for the panel and final practice priorities."
+        "extraTitle": "What's Inside Your Interview Toolbox?",
+        "extraBody": "Your coach uses the job description, interview format and your own experience to decide what to include and where you need the most practice.",
+        "headline": "Role-specific preparation, mock practice and written feedback",
+        "highlights": [
+          {
+            "label": "Role & Resume Analysis",
+            "detail": "45–60 minutes of coach preparation"
+          },
+          {
+            "label": "Interview Toolbox",
+            "detail": "Personalised preparation materials"
+          },
+          {
+            "label": "Mock Interview",
+            "detail": "Ideally 2–3 days before your interview"
+          },
+          {
+            "label": "Feedback & Follow-up",
+            "detail": "Written feedback and a brief post-interview debrief"
+          }
+        ],
+        "processTitle": "How Interview Coaching Works",
+        "toolbox": [
+          {
+            "title": "Role & competency analysis",
+            "description": "Connect the position description and employer expectations to the capabilities the panel is likely to assess."
+          },
+          {
+            "title": "Professional introduction & positioning",
+            "description": "Build a concise introduction that explains how your background fits the role."
+          },
+          {
+            "title": "Evidence bank & STAR planning",
+            "description": "Choose relevant examples from your experience and organise them into Situation, Task, Action and Result."
+          },
+          {
+            "title": "Tailored interview questions",
+            "description": "Prepare for likely behavioural questions and, where relevant, technical or scenario-based questions."
+          },
+          {
+            "title": "Gaps, follow-ups & panel questions",
+            "description": "Identify what the panel may ask you to clarify and plan thoughtful questions to ask the employer."
+          },
+          {
+            "title": "Practice plan & feedback",
+            "description": "Use role-specific practice priorities and your coach’s feedback to make the most of the time before the interview."
+          }
+        ],
+        "sample": {
+          "label": "Explore Our Coaching Resources",
+          "title": "See How We Prepare Our Clients",
+          "description": "Explore our Interview Toolbox to discover the depth of role-specific analysis, personalised preparation and professional guidance included in our Interview Coaching service.",
+          "personalisation": "Every Toolbox is individually developed based on your target position and professional background.",
+          "action": "View Sample Interview Toolbox",
+          "note": "This sample illustrates our interview preparation methodology. Every client's Interview Toolbox is individually customised.",
+          "coverAlt": "Cover of Aspen Career Coaching’s Interview Toolbox sample PDF"
+        },
+        "cta": {
+          "title": "Preparing for an interview?",
+          "body": "Tell us the role, interview date and format so we can discuss how to prepare and when to schedule a mock interview.",
+          "label": "Enquire About Interview Coaching"
+        }
       },
       "essential-track": {
         "title": "Essential Track",

@@ -15,6 +15,11 @@ export const roadmapSample = {
   cover: "/images/career-opportunity-analysis-cover.webp",
 };
 
+export const interviewToolboxSample = {
+  pdf: "/samples/aspen-interview-toolbox-sample.pdf",
+  cover: "/images/interview-toolbox-cover.webp",
+};
+
 export const roadmapEnquiryPath = `/book/?service=${careerRoadmapSlug}#book`;
 
 // Add the approved HTTPS checkout URL once the payment product is ready.
