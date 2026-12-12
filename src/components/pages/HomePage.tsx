@@ -3,7 +3,7 @@
 import styled from "styled-components";
 import { routes } from "@/content/site";
 import { useI18n } from "@/i18n/I18nProvider";
-import { asset } from "@/lib/asset";
+import { EmployerLogoBand } from "../EmployerLogoBand";
 import { CtaBanner, SectionHeading, Steps } from "../sections";
 import { ServiceCards, ServiceGroup } from "../ServiceCards";
 import { ServiceOverview, serviceSectionIds } from "../ServiceOverview";
@@ -136,56 +136,6 @@ const SectorList = styled.ul`
   }
 
   svg path { stroke: currentColor; }
-`;
-
-/* ---------- Employer logos ---------- */
-
-const LogoBand = styled.section`
-  grid-column: 1 / -1;
-  padding: clamp(16px, 2.4vw, 26px);
-  border-radius: 10px;
-  background: ${({ theme }) => theme.colors.softSand};
-`;
-
-const LogoTitle = styled(H2)`
-  color: ${({ theme }) => theme.colors.accent};
-  font-size: clamp(19px, 2.2vw, 25px);
-  text-align: center;
-  text-wrap: balance;
-`;
-
-const LogoGrid = styled.ul`
-  list-style: none;
-  margin: 20px 0 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 18px 12px;
-
-  li {
-    display: grid;
-    grid-template-rows: 46px auto;
-    justify-items: center;
-    align-items: center;
-    gap: 8px;
-    text-align: center;
-    font-size: 12px;
-    font-weight: 600;
-    color: ${({ theme }) => theme.colors.inkSoft};
-    line-height: 1.35;
-  }
-
-  img {
-    display: block;
-    max-width: min(126px, 100%);
-    max-height: 100%;
-    object-fit: contain;
-  }
-
-  ${({ theme }) => theme.mobile} {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    li { grid-template-rows: 38px auto; }
-  }
 `;
 
 /* ---------- Services ---------- */
@@ -334,18 +284,7 @@ export function HomePage({ showRoadmapSample }: { showRoadmapSample: boolean }) 
                 </footer>
               </OutcomeCard>
 
-              <LogoBand aria-labelledby="home-employers">
-                <LogoTitle id="home-employers">{h.logos.title}</LogoTitle>
-                <LogoGrid role="list">
-                  {h.logos.items.map((l) => (
-                    <li key={l.short}>
-                      {/* eslint-disable-next-line @next/next/no-img-element -- static export */}
-                      <img src={asset(l.logo)} alt="" loading="lazy" decoding="async" />
-                      <span>{l.name}</span>
-                    </li>
-                  ))}
-                </LogoGrid>
-              </LogoBand>
+              <EmployerLogoBand headingId="home-employers" />
             </HeroFrame>
           </HeroInner>
         </section>
