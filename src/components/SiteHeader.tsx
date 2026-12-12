@@ -128,6 +128,7 @@ export function SiteHeader({ current }: { current: NavKey }) {
     { key: "stories", path: routes.stories, label: t.nav.stories },
     { key: "team", path: routes.team, label: t.nav.team },
     { key: "about", path: routes.about, label: t.nav.about },
+    { key: "book", path: routes.book, label: t.nav.book },
   ];
 
   return (
@@ -176,8 +177,8 @@ export function SiteHeader({ current }: { current: NavKey }) {
               </NavLink>
             );
           })}
-          <ButtonLink href={href(routes.book)} style={{ padding: "12px 20px", fontSize: 15 }} onClick={() => setOpen(false)}>
-            {t.nav.book}
+          <ButtonLink href={href(routes.roadmap)} style={{ padding: "12px 20px", fontSize: 15 }} onClick={() => setOpen(false)}>
+            {t.nav.roadmap}
           </ButtonLink>
         </Links>
       </Nav>

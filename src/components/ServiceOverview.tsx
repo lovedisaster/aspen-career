@@ -116,7 +116,7 @@ export function ServiceOverview({ titleId, pageHeading = false }: { titleId: str
 
       <ServiceHelp as="div">
         <span>{overview.help}</span>
-        <TextLink href={href(routes.book)}>{t.nav.book}</TextLink>
+        <TextLink href={href(routes.roadmap)}>{t.nav.roadmap}</TextLink>
       </ServiceHelp>
     </OverviewPanel>
   );

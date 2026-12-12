@@ -1,8 +1,10 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useSearchParams } from "next/navigation";
+import { Suspense, useState, type FormEvent } from "react";
 import styled from "styled-components";
-import { contact } from "@/content/site";
+import { careerRoadmapSlug, contact } from "@/content/site";
+import type { Dictionary } from "@/i18n";
 import { useI18n } from "@/i18n/I18nProvider";
 import { asset } from "@/lib/asset";
 import { PageHero, Steps } from "../sections";
@@ -33,6 +35,7 @@ const Perks = styled.ul`
 
 const FormSection = styled(Container)`
   padding-top: 64px;
+  scroll-margin-top: 104px;
   padding-bottom: 64px;
   display: flex;
   justify-content: center;
@@ -200,22 +203,59 @@ const Manual = styled.div`
   .contact { font-size: 14px; font-weight: 600; }
 `;
 
+type EnquiryForm = Dictionary["book"]["form"];
+
+function EnquiryNeeds({ form, roadmapTitle, initialNeed }: {
+  form: EnquiryForm;
+  roadmapTitle: string;
+  initialNeed: string;
+}) {
+  const [selected, setSelected] = useState([initialNeed]);
+  const options = [roadmapTitle, ...form.needOptions];
+
+  function toggle(option: string) {
+    setSelected((current) => current.includes(option)
+      ? current.filter((item) => item !== option)
+      : [...current, option]);
+  }
+
+  return (
+    <Needs>
+      <legend>{form.needs}</legend>
+      <input type="hidden" name="needs" value={selected.join(", ")} />
+      <div>
+        {options.map((option) => {
+          const isSelected = selected.includes(option);
+          return (
+            <NeedChip key={option} type="button" $on={isSelected} aria-pressed={isSelected} onClick={() => toggle(option)}>
+              {option}
+            </NeedChip>
+          );
+        })}
+      </div>
+    </Needs>
+  );
+}
+
+function EnquiryServiceChoice({ form, roadmapTitle }: { form: EnquiryForm; roadmapTitle: string }) {
+  const selection = useSearchParams().get("service");
+  const initialNeed = selection === careerRoadmapSlug ? roadmapTitle : form.needOptions[form.defaultNeed];
+  return <EnquiryNeeds key={initialNeed} form={form} roadmapTitle={roadmapTitle} initialNeed={initialNeed} />;
+}
+
 export function BookPage() {
   const { t } = useI18n();
   const p = t.book;
   const f = p.form;
-  const [needs, setNeeds] = useState<string[]>([f.needOptions[f.defaultNeed]]);
+  const roadmapTitle = t.services.details[careerRoadmapSlug].title;
   const [status, setStatus] = useState<SendState>({ kind: "idle" });
   const [summary, setSummary] = useState("");
   const [copied, setCopied] = useState(false);
-
-  const toggle = (n: string) => setNeeds((cur) => (cur.includes(n) ? cur.filter((x) => x !== n) : [...cur, n]));
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
     const data = new FormData(form);
-    data.set("needs", needs.join(", "));
 
     if (!FORM_ENDPOINT) {
       // No form service configured: show the details so the visitor can send
@@ -339,16 +379,11 @@ export function BookPage() {
               <label htmlFor="role">{f.role}</label>
               <input id="role" name="role" type="text" placeholder={f.rolePlaceholder} />
             </Field>
-            <Needs>
-              <legend>{f.needs}</legend>
-              <div>
-                {f.needOptions.map((n) => (
-                  <NeedChip key={n} type="button" $on={needs.includes(n)} aria-pressed={needs.includes(n)} onClick={() => toggle(n)}>
-                    {n}
-                  </NeedChip>
-                ))}
-              </div>
-            </Needs>
+            <Suspense fallback={
+              <EnquiryNeeds form={f} roadmapTitle={roadmapTitle} initialNeed={f.needOptions[f.defaultNeed]} />
+            }>
+              <EnquiryServiceChoice form={f} roadmapTitle={roadmapTitle} />
+            </Suspense>
             <Field>
               <label htmlFor="message">
                 {f.message} <span>{f.optional}</span>

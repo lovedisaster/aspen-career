@@ -286,7 +286,7 @@ const CoachRow = styled.div`
   }
 `;
 
-export function HomePage() {
+export function HomePage({ showRoadmapSample }: { showRoadmapSample: boolean }) {
   const { t, href, locale } = useI18n();
   const h = t.home;
   return (
@@ -301,10 +301,10 @@ export function HomePage() {
                 <H1 id="home-title">{h.hero.title}</H1>
                 <Lead $max={480}>{h.hero.lead}</Lead>
                 <Stack $gap={12}>
-                  <ButtonLink href={href(routes.book)} $block>
+                  <ButtonLink href={href(routes.roadmap)} $block>
                     {h.hero.primary}
                   </ButtonLink>
-                  <ButtonLink href="#services" $variant="outline" $block>
+                  <ButtonLink href={href(routes.services)} $variant="outline" $block>
                     {h.hero.secondary}
                   </ButtonLink>
                 </Stack>
@@ -362,7 +362,7 @@ export function HomePage() {
 
           <HomeServiceGroup id={serviceSectionIds.individual}>
             <SectionHeading eyebrow={h.services.eyebrow} title={h.services.title} lead={h.services.lead} />
-            <ServiceCards items={h.services.items} />
+            <ServiceCards items={h.services.items} showRoadmapSample={showRoadmapSample} />
           </HomeServiceGroup>
           <Divider />
           <HomeServiceGroup id={serviceSectionIds.signature} $signature>

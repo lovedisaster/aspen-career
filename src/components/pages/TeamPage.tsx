@@ -253,7 +253,7 @@ export function TeamPage() {
           </CoachGrid>
         </CoachesSection>
 
-        <CtaBanner title={p.cta.title} body={p.cta.body} />
+        <CtaBanner title={p.cta.title} body={p.cta.body} enquiry />
       </main>
       <SiteFooter />
     </>

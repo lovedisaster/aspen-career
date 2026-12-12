@@ -1,7 +1,7 @@
 "use client";
 
 import styled from "styled-components";
-import { isServiceSlug, routes, servicePath, type ServiceSlug } from "@/content/site";
+import { careerRoadmapSlug, isServiceSlug, routes, servicePath, type ServiceSlug } from "@/content/site";
 import { useI18n } from "@/i18n/I18nProvider";
 import { getOfferPrice } from "@/lib/offerPricing";
 import { PageHero, SectionHeading, Steps } from "../sections";
@@ -10,6 +10,7 @@ import { ServiceOverview, serviceSectionIds } from "../ServiceOverview";
 import { SiteFooter } from "../SiteFooter";
 import { SiteHeader } from "../SiteHeader";
 import { ButtonLink, ButtonRow, CheckList, Container, H2, Lead, Stack, TextLink } from "../ui";
+import { CareerRoadmapPage } from "./CareerRoadmapPage";
 import { EliteBreakthroughPage } from "./EliteBreakthroughPage";
 import { EssentialTrackPage } from "./EssentialTrackPage";
 import { ProgressiveCoachingPage } from "./ProgressiveCoachingPage";
@@ -162,7 +163,7 @@ function ProgramComparison() {
   );
 }
 
-export function ServicesPage() {
+export function ServicesPage({ showRoadmapSample }: { showRoadmapSample: boolean }) {
   const { t, href } = useI18n();
   const { labels, framework, comparison } = t.services;
   const groups = [
@@ -180,7 +181,7 @@ export function ServicesPage() {
           <Section id={id} key={id}>
             <ServiceGroup $signature={group === t.home.programs}>
               <SectionHeading eyebrow={group.eyebrow} title={group.title} lead={group.lead} />
-              <ServiceCards items={group.items} detailLabel={labels.view} />
+              <ServiceCards items={group.items} detailLabel={labels.view} showRoadmapSample={showRoadmapSample} />
             </ServiceGroup>
           </Section>
         ))}
@@ -204,7 +205,7 @@ export function ServicesPage() {
   );
 }
 
-export function ServiceDetailPage({ slug }: { slug: ServiceSlug }) {
+export function ServiceDetailPage({ slug, showRoadmapSample }: { slug: ServiceSlug; showRoadmapSample: boolean }) {
   const { t, href } = useI18n();
   const { labels } = t.services;
   const offer = [...t.home.programs.items, ...t.home.services.items].find((item) => item.slug === slug);
@@ -212,6 +213,8 @@ export function ServiceDetailPage({ slug }: { slug: ServiceSlug }) {
   const { prefix, amount, tax } = getOfferPrice(offer, t.common);
   const price = prefix ? `${prefix} ${amount}` : amount;
   switch (slug) {
+    case careerRoadmapSlug:
+      return <CareerRoadmapPage price={price} tax={tax} lead={offer.blurb} showSample={showRoadmapSample} />;
     case "essential-track":
       return <EssentialTrackPage price={price} tax={tax} />;
     case "progressive-coaching":
