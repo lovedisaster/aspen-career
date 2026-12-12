@@ -148,7 +148,7 @@ export function ProgramHighlights({ items }: { items: Highlight[] }) {
   );
 }
 
-export function ProgramHero({ category, title, headline, description, clarification, highlights, investment, cta }: {
+export function ProgramHero({ category, title, headline, description, clarification, highlights, investment, cta, secondaryCta }: {
   category: string;
   title: string;
   headline: string;
@@ -157,6 +157,7 @@ export function ProgramHero({ category, title, headline, description, clarificat
   highlights: Highlight[];
   investment: Fact;
   cta: Cta;
+  secondaryCta?: Cta & { newTab?: boolean };
 }) {
   return (
     <Hero aria-labelledby="program-title">
@@ -174,6 +175,17 @@ export function ProgramHero({ category, title, headline, description, clarificat
             <BookingPanel $gap={14}>
               <Investment>{investment.label}<strong>{investment.value}</strong>{investment.tax}</Investment>
               <HeroBookingLink $variant="light" href={cta.href} $block>{cta.label}</HeroBookingLink>
+              {secondaryCta && (
+                <ButtonLink
+                  $variant="outlineLight"
+                  href={secondaryCta.href}
+                  target={secondaryCta.newTab ? "_blank" : undefined}
+                  rel={secondaryCta.newTab ? "noopener noreferrer" : undefined}
+                  $block
+                >
+                  {secondaryCta.label}
+                </ButtonLink>
+              )}
             </BookingPanel>
           </Stack>
         </HeroColumns>

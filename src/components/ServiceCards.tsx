@@ -1,11 +1,12 @@
 "use client";
 
 import styled from "styled-components";
-import { isServiceSlug, routes, servicePath } from "@/content/site";
+import { careerRoadmapSlug, isServiceSlug, roadmapSample, routes, servicePath } from "@/content/site";
 import type { Dictionary } from "@/i18n";
 import { useI18n } from "@/i18n/I18nProvider";
+import { asset } from "@/lib/asset";
 import { getOfferPrice } from "@/lib/offerPricing";
-import { ButtonLink, CheckList } from "./ui";
+import { ButtonLink, CheckList, Eyebrow, Stack, TextLink } from "./ui";
 
 const CardGrid = styled.div`
   display: grid;
@@ -53,6 +54,33 @@ const Card = styled.article<{ $featured?: boolean }>`
   }
 `;
 
+const RoadmapCard = styled(Card)`
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: clamp(20px, 3vw, 40px);
+  h3 {
+    color: ${({ theme }) => theme.colors.accent};
+    font-size: clamp(23px, 3vw, 32px);
+  }
+  h4 {
+    margin: 0;
+    font-size: 17px;
+    color: ${({ theme }) => theme.colors.accent};
+  }
+  ${({ theme }) => theme.mobile} {
+    grid-template-columns: 1fr;
+  }
+`;
+
+const RoadmapActions = styled(Stack)`
+  align-items: flex-start;
+  a:not(:first-child) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+`;
+
 const ProgramLabel = styled.span<{ $featured?: boolean }>`
   align-self: flex-start;
   font-size: 12px;
@@ -65,6 +93,43 @@ const ProgramLabel = styled.span<{ $featured?: boolean }>`
 `;
 
 type Offer = Dictionary["home"]["programs"]["items"][number] | Dictionary["home"]["services"]["items"][number];
+
+function RoadmapOfferCard({ offer, showSample }: { offer: Offer; showSample: boolean }) {
+  const { t, href } = useI18n();
+  const detail = t.services.details[careerRoadmapSlug];
+  const { prefix, amount, tax } = getOfferPrice(offer, t.common);
+  const productUrl = href(routes.roadmap);
+  return (
+    <RoadmapCard $featured>
+      <Stack $gap={14}>
+        <Eyebrow>{detail.card.recommended}</Eyebrow>
+        <h3>{offer.title}</h3>
+        <p className="price"><small>{prefix}</small> {amount} <small>{tax}</small></p>
+        <strong>{detail.headline}</strong>
+        <p className="blurb">{offer.blurb}</p>
+        <RoadmapActions $gap={4}>
+          <ButtonLink href={productUrl}>{offer.cta}</ButtonLink>
+          <TextLink href={`${productUrl}#whats-included`}>{detail.card.details}</TextLink>
+          {showSample && (
+            <TextLink href={asset(roadmapSample.pdf)} target="_blank" rel="noopener noreferrer">
+              {detail.card.sample}
+            </TextLink>
+          )}
+        </RoadmapActions>
+      </Stack>
+      <Stack $gap={16}>
+        <Stack $gap={8}>
+          <h4>{detail.card.included}</h4>
+          <CheckList items={offer.features} />
+        </Stack>
+        <Stack $gap={8}>
+          <h4>{detail.card.upgrade}</h4>
+          <CheckList items={detail.card.benefits} />
+        </Stack>
+      </Stack>
+    </RoadmapCard>
+  );
+}
 
 function OfferCard({ offer, detailLabel }: { offer: Offer; detailLabel?: string }) {
   const { t, href } = useI18n();
@@ -92,10 +157,25 @@ function OfferCard({ offer, detailLabel }: { offer: Offer; detailLabel?: string 
   );
 }
 
-export function ServiceCards({ items, detailLabel }: { items: Offer[]; detailLabel?: string }) {
-  return (
+export function ServiceCards({ items, detailLabel, showRoadmapSample = false }: {
+  items: Offer[];
+  detailLabel?: string;
+  showRoadmapSample?: boolean;
+}) {
+  const roadmap = items.find((offer) => offer.slug === careerRoadmapSlug);
+  const grid = (
     <CardGrid>
-      {items.map((offer) => <OfferCard key={offer.title} offer={offer} detailLabel={detailLabel} />)}
+      {items.filter((offer) => offer !== roadmap).map((offer) => (
+        <OfferCard key={offer.title} offer={offer} detailLabel={detailLabel} />
+      ))}
     </CardGrid>
+  );
+  if (!roadmap) return grid;
+
+  return (
+    <Stack $gap={24}>
+      <RoadmapOfferCard offer={roadmap} showSample={showRoadmapSample} />
+      {grid}
+    </Stack>
   );
 }

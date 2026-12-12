@@ -13,7 +13,10 @@ The design is the **Oxblood & Parchment** direction from the Claude Design canva
 | Home            | `/`           | `/zh/`            |
 | Success stories | `/stories/`   | `/zh/stories/`    |
 | Our team        | `/team/`      | `/zh/team/`       |
-| Book a call     | `/book/`      | `/zh/book/`       |
+| Services | `/services/` | `/zh/services/` |
+| Career Opportunity Analysis & Roadmap | `/services/career-opportunity-analysis/` | `/zh/services/career-opportunity-analysis/` |
+| About | `/about/` | `/zh/about/` |
+| Contact and enquiries | `/book/` | `/zh/book/` |
 
 The header has a 中文 / EN switch that jumps to the same page in the other language.
 
@@ -133,15 +136,26 @@ This checks that `main` is pushed and builds cleanly, then runs the workflow and
 Add the domain under *Settings → Pages* and put a `public/CNAME` file containing it.
 The workflow picks up the new base path (`/`) automatically.
 
-### Booking form
+### Enquiry form
 
-GitHub Pages can't run server code, so the initial consultation form either:
+GitHub Pages can't run server code, so the enquiry form either:
 
 - posts to a form service (Formspree, Getform, Basin, …) — set a repository variable
   `FORM_ENDPOINT` (*Settings → Secrets and variables → Actions → Variables*) to the
   endpoint URL, or
-- if `FORM_ENDPOINT` isn't set, opens the visitor's email app with the details
-  pre-filled to the address in `site.ts`.
+- if `FORM_ENDPOINT` is empty, shows the visitor a summary they can send by email or WeChat.
+
+### Career Opportunity Analysis & Roadmap
+
+The product currently directs visitors to the enquiry form. Once the approved
+AUD $395 GST-inclusive checkout is ready, set `roadmapPayment.checkoutUrl` in
+`src/content/site.ts`. Confirm the post-payment handoff to the career assessment
+questionnaire, resume submission and 30-minute follow-up session before release.
+
+Place the approved, anonymised sample PDF in
+`public/samples/career-opportunity-analysis-sample.pdf` and its cover in
+`public/images/career-opportunity-analysis-cover.webp`. The static build exposes
+the sample links and cover once both files are present and their formats are recognised.
 
 ## Project layout
 

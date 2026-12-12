@@ -6,7 +6,7 @@ import { useI18n } from "@/i18n/I18nProvider";
 import { asset } from "@/lib/asset";
 import { CtaBanner, SectionHeading, Steps } from "../sections";
 import { ServiceCards, ServiceGroup } from "../ServiceCards";
-import { ServiceLineIcon } from "../ServiceLanding";
+import { ServiceOverview, serviceSectionIds } from "../ServiceOverview";
 import { SiteFooter } from "../SiteFooter";
 import { SiteHeader } from "../SiteHeader";
 import {
@@ -20,6 +20,7 @@ import {
   Label,
   Lead,
   Photo,
+  RoundedPanel,
   SectionDivider,
   Stack,
   TextLink,
@@ -32,14 +33,7 @@ const HeroInner = styled(Container)`
   padding-block: clamp(24px, 4vw, 52px);
 `;
 
-const HomePanel = styled.div`
-  padding: clamp(16px, 2.4vw, 32px);
-  background: ${({ theme }) => theme.colors.warmParchment};
-  border: 1px solid ${({ theme }) => theme.colors.lineSoft};
-  border-radius: 20px;
-`;
-
-const HeroFrame = styled(HomePanel)`
+const HeroFrame = styled(RoundedPanel)`
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: start;
@@ -210,70 +204,6 @@ const Section = styled(Container)<{ $top?: number; $bottom?: number }>`
   }
 `;
 
-const ServiceOverview = styled(HomePanel)`
-  display: grid;
-  gap: clamp(20px, 2.6vw, 32px);
-
-  h2 { font-size: clamp(27px, 3.6vw, 40px); }
-`;
-
-const ServiceChoices = styled.div`
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-
-  ${({ theme }) => theme.mobile} {
-    grid-template-columns: minmax(0, 1fr);
-  }
-`;
-
-const ServiceChoice = styled(Stack)<{ $signature?: boolean }>`
-  padding: clamp(18px, 2.3vw, 28px);
-  border: 1px solid ${({ theme, $signature }) => $signature ? theme.colors.accent : theme.colors.line};
-  border-radius: 10px;
-  background: ${({ theme, $signature }) => $signature ? theme.colors.accent : theme.colors.paper};
-  color: ${({ theme, $signature }) => $signature ? theme.colors.onAccent : theme.colors.accent};
-
-  > svg, ${Lead} {
-    color: ${({ theme, $signature }) => $signature ? theme.colors.onAccentMuted : theme.colors.muted};
-  }
-  h3 {
-    margin: 0;
-    font-size: clamp(21px, 2.5vw, 28px);
-    line-height: 1.2;
-  }
-  > div {
-    margin-top: auto;
-    padding-top: 12px;
-    border-top: 1px solid ${({ theme, $signature }) => $signature ? theme.colors.tan : theme.colors.lineSoft};
-  }
-  ${TextLink} {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 44px;
-    text-decoration: none;
-
-    &:hover { text-decoration: underline; }
-    &:focus-visible { outline-color: currentColor; }
-  }
-`;
-
-const ServiceHelp = styled(Lead)`
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 0 10px;
-  text-align: center;
-  ${TextLink} {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    text-underline-offset: 4px;
-  }
-`;
-
 const HomeServiceGroup = styled(ServiceGroup)`
   scroll-margin-top: 104px;
 `;
@@ -356,7 +286,7 @@ const CoachRow = styled.div`
   }
 `;
 
-export function HomePage() {
+export function HomePage({ showRoadmapSample }: { showRoadmapSample: boolean }) {
   const { t, href, locale } = useI18n();
   const h = t.home;
   return (
@@ -371,10 +301,10 @@ export function HomePage() {
                 <H1 id="home-title">{h.hero.title}</H1>
                 <Lead $max={480}>{h.hero.lead}</Lead>
                 <Stack $gap={12}>
-                  <ButtonLink href={href(routes.book)} $block>
+                  <ButtonLink href={href(routes.roadmap)} $block>
                     {h.hero.primary}
                   </ButtonLink>
-                  <ButtonLink href="#services" $variant="outline" $block>
+                  <ButtonLink href={href(routes.services)} $variant="outline" $block>
                     {h.hero.secondary}
                   </ButtonLink>
                 </Stack>
@@ -428,49 +358,14 @@ export function HomePage() {
         <SectionDivider />
 
         <Section as="section" id="services" aria-labelledby="home-services-title" $top={64}>
-          <ServiceOverview>
-            <Stack $gap={12}>
-              <Eyebrow>{h.serviceOverview.eyebrow}</Eyebrow>
-              <H2 id="home-services-title">{h.serviceOverview.title}</H2>
-              <Lead $max={880}>{h.serviceOverview.lead}</Lead>
-            </Stack>
+          <ServiceOverview titleId="home-services-title" />
 
-            <ServiceChoices>
-              <ServiceChoice as="article" $gap={16}>
-                <ServiceLineIcon size={35} path="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 4a6 6 0 1 0 0 12 6 6 0 0 0 0-12Zm0 4a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z" />
-                <h3>{h.serviceOverview.individual.title}</h3>
-                <Lead>{h.serviceOverview.individual.body}</Lead>
-                <div>
-                  <TextLink href="#individual-coaching">
-                    {h.serviceOverview.individual.link} <span aria-hidden="true">↓</span>
-                  </TextLink>
-                </div>
-              </ServiceChoice>
-
-              <ServiceChoice as="article" $gap={16} $signature>
-                <ServiceLineIcon size={35} path="M7 16a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm10-14a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm-3 3h-3a3 3 0 0 0-2 5l5 4a3 3 0 0 1-2 5h-2" />
-                <h3>{h.serviceOverview.signature.title}</h3>
-                <Lead>{h.serviceOverview.signature.body}</Lead>
-                <div>
-                  <TextLink href="#signature-programs" $light>
-                    {h.serviceOverview.signature.link} <span aria-hidden="true">↓</span>
-                  </TextLink>
-                </div>
-              </ServiceChoice>
-            </ServiceChoices>
-
-            <ServiceHelp as="div">
-              <span>{h.serviceOverview.help}</span>
-              <TextLink href={href(routes.book)}>{h.hero.primary}</TextLink>
-            </ServiceHelp>
-          </ServiceOverview>
-
-          <HomeServiceGroup id="individual-coaching">
+          <HomeServiceGroup id={serviceSectionIds.individual}>
             <SectionHeading eyebrow={h.services.eyebrow} title={h.services.title} lead={h.services.lead} />
-            <ServiceCards items={h.services.items} />
+            <ServiceCards items={h.services.items} showRoadmapSample={showRoadmapSample} />
           </HomeServiceGroup>
           <Divider />
-          <HomeServiceGroup id="signature-programs" $signature>
+          <HomeServiceGroup id={serviceSectionIds.signature} $signature>
             <SectionHeading eyebrow={h.programs.eyebrow} title={h.programs.title} lead={h.programs.lead} />
             <ServiceCards items={h.programs.items} />
             <Note>{h.pricingNote}</Note>

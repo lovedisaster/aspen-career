@@ -72,7 +72,7 @@ export function AboutPage() {
         <Section>
           <NextActions>
             <ButtonLink href={href(routes.team)} $variant="outline">{meetCoaches}</ButtonLink>
-            <ButtonLink href={href(routes.book)}>{t.nav.book}</ButtonLink>
+            <ButtonLink href={href(routes.roadmap)}>{t.nav.roadmap}</ButtonLink>
           </NextActions>
         </Section>
       </main>

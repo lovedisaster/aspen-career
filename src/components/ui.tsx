@@ -18,6 +18,13 @@ export const Container = styled.div`
   }
 `;
 
+export const RoundedPanel = styled.div`
+  padding: clamp(16px, 2.4vw, 32px);
+  background: ${({ theme }) => theme.colors.warmParchment};
+  border: 1px solid ${({ theme }) => theme.colors.lineSoft};
+  border-radius: 20px;
+`;
+
 export const Stack = styled.div<{ $gap?: number }>`
   display: flex;
   flex-direction: column;

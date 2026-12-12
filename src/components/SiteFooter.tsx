@@ -105,6 +105,7 @@ export function SiteFooter() {
             <span>
               {t.footer.wechat}: {contact.wechat}
             </span>
+            <Link href={href(routes.roadmap)}>{t.nav.roadmap}</Link>
             <Link href={href(routes.book)}>{t.nav.book}</Link>
           </Col>
         </Columns>

@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ServiceDetailPage } from "@/components/pages/ServicesPage";
-import { isServiceSlug, serviceSlugs } from "@/content/site";
+import { careerRoadmapSlug, isServiceSlug, serviceSlugs } from "@/content/site";
 import { getDictionary } from "@/i18n";
+import { hasRoadmapSample } from "@/lib/roadmapSample";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -22,5 +23,5 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function Page({ params }: Props) {
   const { slug } = await params;
   if (!isServiceSlug(slug)) notFound();
-  return <ServiceDetailPage slug={slug} />;
+  return <ServiceDetailPage slug={slug} showRoadmapSample={slug === careerRoadmapSlug && hasRoadmapSample()} />;
 }

@@ -188,7 +188,7 @@ const CtaBox = styled.div`
   }
 `;
 
-export function CtaBanner({ title, body, wechatNote }: { title: string; body: string; wechatNote?: string }) {
+export function CtaBanner({ title, body, wechatNote, enquiry = false }: { title: string; body: string; wechatNote?: string; enquiry?: boolean }) {
   const { t, href } = useI18n();
   return (
     <CtaWrap as="section" id="book">
@@ -199,8 +199,8 @@ export function CtaBanner({ title, body, wechatNote }: { title: string; body: st
           {wechatNote && <p className="wechat-note">{wechatNote} <strong>{contact.wechat}</strong></p>}
         </Stack>
         <ButtonRow>
-          <ButtonLink href={href(routes.book)} $variant="light">
-            {t.nav.book}
+          <ButtonLink href={href(enquiry ? routes.book : routes.roadmap)} $variant="light">
+            {enquiry ? t.nav.book : t.nav.roadmap}
           </ButtonLink>
           <ButtonLink href={`${href(routes.book)}#wechat`} $variant="outlineLight">
             {t.common.addWechat}

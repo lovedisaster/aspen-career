@@ -9,7 +9,8 @@
     "stories": "Success stories",
     "team": "Our team",
     "about": "About",
-    "book": "Book your initial consultation",
+    "book": "General enquiry",
+    "roadmap": "Get My Career Roadmap",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "switchLabel": "中文",
@@ -35,8 +36,8 @@
       "eyebrow": "Your next career move",
       "title": "Career Coaching for Your Next Role in Australia",
       "lead": "Expert guidance for your applications, interviews and career progression.",
-      "primary": "Book your initial consultation",
-      "secondary": "See services & pricing",
+      "primary": "Get My Career Roadmap",
+      "secondary": "Explore Coaching Services",
       "outcomes": {
         "heading": "Real people. Real career progress.",
         "statLabel": "Job seekers supported",
@@ -77,8 +78,8 @@
       "title": "How coaching works",
       "steps": [
         {
-          "title": "Start with your initial consultation",
-          "body": "Tell us what roles you’re considering and where you’re getting stuck. We’ll help you identify what to focus on first."
+          "title": "Choose the support you need",
+          "body": "Start with a personalised Career Roadmap if you’re exploring your options, or go directly to application or interview coaching if you already have a target."
         },
         {
           "title": "Tailor your application",
@@ -108,7 +109,7 @@
         "body": "Structured, personalised coaching across multiple stages of your career journey.",
         "link": "Explore coaching programs"
       },
-      "help": "Not sure which service is right for you?"
+      "help": "Not sure which direction to take?"
     },
     "services": {
       "eyebrow": "01 / Focused support",
@@ -116,12 +117,22 @@
       "lead": "Targeted support for a specific stage of your job search.",
       "items": [
         {
-          "title": "Paid initial consultation",
-          "blurb": "Not sure where to start?",
-          "price": "$55",
+          "title": "Career Opportunity Analysis & Roadmap",
+          "slug": "career-opportunity-analysis",
+          "blurb": "Discover career opportunities that align with your background, understand your competitiveness in the Australian job market and receive a personalised roadmap for your next move.",
+          "pricePrefix": "AUD",
+          "price": "$395",
           "gstIncluded": true,
-          "features": ["15-minute consultation", "Discuss your career goals", "Explore your next steps"],
-          "cta": "Book your initial consultation"
+          "features": [
+            "Comprehensive personalised career opportunity report",
+            "Assessment of 2–3 potential career directions",
+            "Australian job market research and relevant job opportunities",
+            "Skills gap and resume positioning analysis",
+            "Target employer recommendations",
+            "Personalised four-week job search roadmap",
+            "30-minute one-to-one Career Strategy Session"
+          ],
+          "cta": "Get My Career Roadmap"
         },
         {
           "title": "Resume & Application Coaching",
@@ -225,7 +236,7 @@
     },
     "cta": {
       "title": "What should you focus on next?",
-      "body": "Bring your target role or a job ad to your initial consultation. We’ll discuss where you are in your search and what to work on first.",
+      "body": "Get a personalised assessment of your career options, real opportunities in the Australian job market and a four-week plan for your next move.",
       "wechatNote": "For questions about coaching, find us on WeChat."
     }
   },
@@ -470,6 +481,222 @@
       "priceNote": "Prices are in AUD and include GST. A dash indicates an unlisted feature."
     },
     "details": {
+      "career-opportunity-analysis": {
+        "title": "Career Opportunity Analysis & Roadmap",
+        "lead": "Personalised Australian job market research, a written career opportunity report, a four-week action plan and a 30-minute strategy session. AUD $395 including GST.",
+        "headline": "Stop applying blindly. Start your job search with a clear strategy.",
+        "category": "Individual Coaching Services",
+        "investment": "Service investment",
+        "highlights": [
+          {
+            "label": "2–3 career directions",
+            "detail": "Tailored to your experience"
+          },
+          {
+            "label": "Personalised written report",
+            "detail": "Australian job market research"
+          },
+          {
+            "label": "Four-week action plan",
+            "detail": "Practical job search priorities"
+          },
+          {
+            "label": "30-minute strategy session",
+            "detail": "One-to-one with a career coach"
+          }
+        ],
+        "card": {
+          "recommended": "Recommended starting point",
+          "included": "What’s Included",
+          "upgrade": "Your Investment Goes Further",
+          "benefits": [
+            "Full credit towards an eligible Career Coaching Package",
+            "10% off an eligible individual coaching service"
+          ],
+          "sample": "View Sample Report",
+          "details": "Explore Full Service Details"
+        },
+        "benefits": {
+          "title": "What You’ll Gain",
+          "items": [
+            {
+              "title": "Clear Career Direction",
+              "description": "Identify career pathways that align with your qualifications, experience, transferable skills and long-term career goals."
+            },
+            {
+              "title": "Real Job Market Opportunities",
+              "description": "Discover relevant roles, industries and employers across your preferred Australian locations through personalised market research."
+            },
+            {
+              "title": "Understand Your Competitiveness",
+              "description": "Identify your strengths, potential skills gaps and ways to improve your positioning in the Australian job market."
+            },
+            {
+              "title": "A Practical Job Search Roadmap",
+              "description": "Receive a structured four-week action plan you can use independently or with further professional coaching."
+            }
+          ]
+        },
+        "included": {
+          "title": "What’s Included",
+          "items": [
+            {
+              "title": "Professional Background Assessment",
+              "description": "Review of your qualifications, professional experience, transferable skills and career goals."
+            },
+            {
+              "title": "Career Direction Analysis",
+              "description": "Assessment of 2–3 potential career pathways, including their fit with your background and possible barriers to entry."
+            },
+            {
+              "title": "Australian Job Market Research",
+              "description": "Personalised research across up to three preferred Australian cities, covering relevant industries, employers and recruitment opportunities."
+            },
+            {
+              "title": "Job Opportunity Mapping",
+              "description": "Approximately 15–30 relevant job leads, subject to market availability, with links to the listings and notes on how each opportunity matches your background."
+            },
+            {
+              "title": "Skills & Competency Gap Analysis",
+              "description": "Identify your professional strengths, potential skills gaps, local industry requirements and development priorities."
+            },
+            {
+              "title": "Resume Positioning Recommendations",
+              "description": "Get strategic recommendations on presenting your existing experience for target roles. Full resume rewriting is available separately."
+            },
+            {
+              "title": "Target Employer List",
+              "description": "A personalised list of relevant employers and organisations to support your ongoing job search."
+            },
+            {
+              "title": "Four-week Job Search Roadmap",
+              "description": "A structured action plan covering target roles, application priorities, how to present your experience and how to track progress."
+            },
+            {
+              "title": "30-minute Career Strategy Session",
+              "description": "Meet one-to-one with a career coach to review your report, discuss the findings and clarify your next steps."
+            }
+          ]
+        },
+        "sample": {
+          "title": "See Exactly What You'll Receive",
+          "lead": "Explore our eight-page sample report to see how Aspen Careers analyses professional backgrounds, identifies relevant career opportunities, assesses skills gaps and develops a personalised four-week job search roadmap.",
+          "contents": "Inside the Sample Report",
+          "items": [
+            "Professional Background Assessment",
+            "Career Direction Analysis",
+            "Job Market Research",
+            "Job Opportunity Mapping",
+            "Skills Gap Analysis",
+            "Target Employer Recommendations",
+            "Four-week Job Search Roadmap"
+          ],
+          "note": "This illustrative sample demonstrates the structure and depth of our analysis. Your report will be personalised to your individual circumstances and career goals.",
+          "cta": "View Sample Report",
+          "coverAlt": "Cover of the bilingual Career Opportunity Analysis & Roadmap sample report"
+        },
+        "audience": {
+          "title": "Who Is This For?",
+          "lead": "This service is particularly suitable for:",
+          "items": [
+            "Professionals with overseas experience entering the Australian job market.",
+            "Job seekers submitting applications but struggling to secure interviews.",
+            "Professionals considering a career transition.",
+            "Graduates who are unsure which career pathways to pursue.",
+            "Job seekers looking to explore alternative employment opportunities.",
+            "Professionals who want a clear career strategy before investing in further coaching."
+          ]
+        },
+        "process": {
+          "title": "How It Works",
+          "items": [
+            {
+              "title": "Share Your Background",
+              "body": "Submit your resume and complete our career assessment questionnaire."
+            },
+            {
+              "title": "Personalised Research & Analysis",
+              "body": "We assess your professional background, career options and relevant Australian job market opportunities."
+            },
+            {
+              "title": "Receive Your Career Roadmap",
+              "body": "Receive your personalised written report and four-week job search action plan."
+            },
+            {
+              "title": "Meet Your Career Coach",
+              "body": "Attend a 30-minute one-to-one Career Strategy Session to review your report, discuss priorities and decide your next steps."
+            }
+          ]
+        },
+        "upgrade": {
+          "title": "Your Investment Goes Further",
+          "items": [
+            {
+              "title": "Continue Independently",
+              "description": "Use your personalised report and four-week action plan to manage your own job search."
+            },
+            {
+              "title": "Individual Coaching Services",
+              "description": "Receive 10% off an eligible individual coaching service if you want additional help with resume writing, interview preparation or another part of your job search."
+            },
+            {
+              "title": "Comprehensive Career Coaching Packages",
+              "description": "If you choose to upgrade to an eligible comprehensive Career Coaching Package, the full amount you paid for the analysis can be credited towards the package."
+            }
+          ],
+          "example": {
+            "title": "Illustrative upgrade calculation",
+            "items": [
+              {
+                "label": "Career Opportunity Analysis fee",
+                "amount": "$395"
+              },
+              {
+                "label": "Example eligible package fee",
+                "amount": "$3,800.50"
+              },
+              {
+                "label": "Example remaining payment after credit",
+                "amount": "$3,405.50"
+              }
+            ]
+          },
+          "note": "Eligibility and applicable terms apply."
+        },
+        "faqTitle": "Frequently Asked Questions",
+        "faq": [
+          {
+            "question": "Is this a career consultation?",
+            "answer": "This is a comprehensive career assessment and job market research service. It includes a personalised written report, a four-week job search roadmap and a 30-minute one-to-one Career Strategy Session."
+          },
+          {
+            "question": "Does this service include resume rewriting?",
+            "answer": "The report includes resume positioning recommendations and identifies areas you can improve. Full resume rewriting is available separately through Individual Coaching Services or eligible Career Coaching Packages."
+          },
+          {
+            "question": "Can I use the report to search for jobs independently?",
+            "answer": "Yes. The report gives you a practical action plan to use independently. Further coaching is optional."
+          },
+          {
+            "question": "Can I upgrade to a Career Coaching Package later?",
+            "answer": "Yes. The amount paid for your Career Opportunity Analysis can be credited towards an eligible comprehensive Career Coaching Package, subject to applicable terms."
+          },
+          {
+            "question": "Are all job opportunities guaranteed to remain available?",
+            "answer": "We research openings based on market availability when we prepare your report. Listings may change or close after delivery."
+          },
+          {
+            "question": "Is employment guaranteed?",
+            "answer": "Employment outcomes depend on individual circumstances, market conditions and employers’ recruitment decisions. The service gives you personalised research, professional guidance and a structured job search strategy."
+          }
+        ],
+        "purchase": {
+          "title": "Take the next step with your Career Roadmap",
+          "lead": "Start with a personalised report, a four-week plan and a 30-minute one-to-one Career Strategy Session.",
+          "unavailable": "Enquire about availability and payment. After payment, our team will explain how to complete your questionnaire and submit your resume.",
+          "contact": "Enquire about the Career Roadmap"
+        }
+      },
       "resume-coaching": {
         "title": "Resume & Application Coaching",
         "lead": "Show Australian employers how your experience fits the role you want.",
@@ -1049,7 +1276,7 @@
       { "sector": "enterprise", "title": "Office Administrator & Manager Assistant", "outcome": "Confirmed offer", "image": "/images/case-studies/office-administrator.webp" },
       { "sector": "education", "title": "Support Officer · TAFE SA", "outcome": "Selected for the talent pool", "image": "/images/case-studies/tafe-sa-support-officer.webp" }
     ],
-    "cta": { "title": "Your story could be next.", "body": "Book your initial consultation and we'll help you decide what to focus on next." }
+    "cta": { "title": "Your story could be next.", "body": "Explore roles that fit your experience and get a practical plan for your next move." }
   },
   "team": {
     "metaTitle": "Our team",
@@ -1073,7 +1300,7 @@
         { "k": "Coaching focus", "v": "MarTech, data, finance, marketing and government applications" }
       ],
       "audience": "I can help you position your experience and prepare interview examples for roles in marketing, marketing technology or data.",
-      "cta": "Book your initial consultation",
+      "cta": "Enquire about coaching",
       "storyLink": "Read Chloe’s founder story"
     },
     "coaches": {
@@ -1147,7 +1374,7 @@
     ],
     "cta": {
       "title": "Unsure which coach is right for you?",
-      "body": "Book your initial consultation and tell us what role you’re aiming for and where you are in your job search. We’ll recommend a coach based on the support you need."
+      "body": "Tell us what role you’re aiming for and where you are in your job search. We’ll recommend a coach based on the support you need."
     }
   },
   "about": {
@@ -1172,15 +1399,19 @@
     "meetCoaches": "Meet our coaches"
   },
   "book": {
-    "metaTitle": "Book your initial consultation",
+    "metaTitle": "Contact & coaching enquiries",
     "hero": {
-      "eyebrow": "Paid initial consultation",
-      "title": "Let's talk about your next role.",
-      "lead": "Talk with a coach from Aspen Career Coaching about your target role, where you are in your job search and what to work on first."
+      "eyebrow": "Coaching enquiries",
+      "title": "How can we help with your next step?",
+      "lead": "Ask about the Career Roadmap, a specific coaching service or a coaching package. Tell us what support you’re looking for and we’ll help you with the next steps."
     },
-    "perks": ["A$55 (incl. GST) for 15 minutes", "Consultation by phone or WeChat", "Matched to a coach in your sector"],
+    "perks": [
+      "Career Roadmap questions",
+      "Direct enquiries for individual coaching",
+      "Comprehensive coaching package enquiries"
+    ],
     "form": {
-      "title": "Tell us about you",
+      "title": "Tell us what you need",
       "name": "Full name",
       "namePlaceholder": "Jane Chen",
       "email": "Email",
@@ -1190,35 +1421,55 @@
       "wechat": "WeChat ID",
       "optional": "(optional)",
       "stage": "Where are you now?",
-      "stages": ["International student", "Recent graduate", "Career changer", "Experienced professional"],
+      "stages": [
+        "International student",
+        "Recent graduate",
+        "Career changer",
+        "Experienced professional"
+      ],
       "role": "Target role or sector",
       "rolePlaceholder": "e.g. APS 5 policy officer, university project officer",
       "needs": "What would you like help with?",
-      "needOptions": ["Resume coaching", "Interview coaching", "Selection criteria", "Pathway to Success program", "Not sure yet"],
+      "needOptions": [
+        "Resume coaching",
+        "Interview coaching",
+        "Selection criteria",
+        "Pathway to Success program",
+        "Not sure yet"
+      ],
       "defaultNeed": 1,
       "message": "Anything we should know?",
       "messagePlaceholder": "Visa timeline, interviews coming up, roles you've applied for…",
-      "submit": "Book your initial consultation",
+      "submit": "Send enquiry",
       "sending": "Sending…",
-      "sent": "Thanks for requesting an initial consultation. A coach will contact you within one business day.",
+      "sent": "Thanks for your enquiry. Our team will be in touch about the support you requested.",
       "error": "Sorry, that didn't send. Please email us or add us on WeChat.",
-      "emailSubject": "Paid initial consultation request",
+      "emailSubject": "Aspen Career Coaching enquiry",
       "manualTitle": "Almost there — please send us your details",
-      "manualBody": "Copy your details below and send them to us by email or WeChat. A coach will reply within one business day.",
+      "manualBody": "Copy your details below and send them by email or WeChat so our team can respond to your enquiry.",
       "copy": "Copy details",
       "copied": "Copied ✓",
       "emailUs": "Email",
       "openGmail": "Open in Gmail",
       "openOutlook": "Open in Outlook",
       "wechatUs": "WeChat",
-      "fine": "A coach will contact you within one business day to arrange your consultation. Your details are only used to prepare for the consultation."
+      "fine": "We use the details you provide to respond to your enquiry. Please wait for submission instructions before sending any documents."
     },
     "next": {
       "eyebrow": "What happens next",
       "steps": [
-        { "title": "Send your details", "body": "Tell us where you are and what you need — it takes two minutes." },
-        { "title": "We'll be in touch", "body": "A coach contacts you within one business day to arrange a time that suits you." },
-        { "title": "Have your initial consultation", "body": "Discuss your target role with your coach and decide what to focus on first." }
+        {
+          "title": "Send your enquiry",
+          "body": "Tell us which service you’re interested in and what you’d like help with."
+        },
+        {
+          "title": "Get your next steps",
+          "body": "Our team will reply with information about the service and how to proceed."
+        },
+        {
+          "title": "Arrange your service",
+          "body": "If you choose to proceed, we’ll guide you through payment and any preparation your service requires."
+        }
       ]
     },
     "contact": {
@@ -1228,19 +1479,20 @@
       "qrAlt": "Scan to contact Aspen Career Coaching on WeChat"
     },
     "preparation": {
-      "title": "Prepare for your initial consultation",
-      "intro": "To make the most of your consultation, have these details ready:",
+      "title": "What to include in your enquiry",
+      "intro": "These details can help us respond to your request:",
       "items": [
-        "Your latest resume, if available.",
+        "The service you’re interested in.",
         "Your career goals and target roles.",
-        "One or two relevant job ads, if available.",
-        "Any questions or challenges you want to discuss."
+        "Your preferred Australian cities, if relevant.",
+        "Any specific questions or upcoming application deadlines."
       ],
-      "submission": "If you’d like to share documents in advance, follow the submission instructions in the reply from our team.",
-      "emailSubject": "Your Aspen Career Coaching consultation",
-      "emailIntro": "Thank you for booking your initial consultation with Aspen Career Coaching.",
-      "emailClose": "We’ll discuss your background, career goals and current job-search challenges, and recommend the support that fits. We look forward to speaking with you.",
+      "submission": "If we need documents, our team will share submission instructions in our reply.",
+      "emailSubject": "Your Aspen Career Coaching enquiry",
+      "emailIntro": "Thank you for contacting Aspen Career Coaching.",
+      "emailClose": "We’ll confirm the next steps and share any preparation or submission instructions relevant to the service you asked about.",
       "signature": "The Aspen Career Coaching team"
-    }
+    },
+    "description": "Enquire about Aspen Career Coaching’s Career Roadmap, individual coaching or comprehensive career coaching packages."
   }
 }
