@@ -1360,8 +1360,8 @@
       { "key": "enterprise", "name": "Enterprise", "filterLabel": "Australian business", "count": 9, "body": "Private-sector offers at employers such as Telstra and Omnicom Media Group." }
     ],
     "items": [
-      { "sector": "education", "role": "unspecified", "title": "Senior Specialist · Monash University", "outcome": "Employment offer in higher education", "image": null },
-      { "sector": "government", "role": "unspecified", "title": "Executive Level 1 (EL1) · Australian Federal Government", "outcome": "Employment offer", "image": null },
+      { "sector": "education", "role": "unspecified", "title": "Senior Specialist · Monash University", "outcome": "Employment offer in higher education", "image": "/images/case-studies/monash-university-senior-specialist-offer.png" },
+      { "sector": "government", "role": "unspecified", "title": "Executive Level 1 (EL1) · Australian Federal Government", "outcome": "Employment offer", "image": "/images/case-studies/australian-federal-government-el1-offer.png" },
       { "sector": "education", "role": "unspecified", "title": "Officer · University of Wollongong", "outcome": "Employment offer", "image": "/images/case-studies/wollongong-university-officer.webp" },
       { "sector": "government", "role": "service", "title": "Customer Service Officer · Queensland Government", "outcome": "Successful application", "image": "/images/case-studies/queensland-customer-service-officer.webp" },
       { "sector": "enterprise", "role": "leadership", "title": "Director role · Commonwealth Bank Group", "outcome": "Offer accepted", "image": "/images/case-studies/commonwealth-bank-director.webp" },
