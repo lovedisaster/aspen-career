@@ -1360,8 +1360,8 @@
       { "key": "enterprise", "name": "企业", "filterLabel": "澳洲企业岗位", "count": 9, "body": "Telstra、宏盟媒体集团等私营企业 offer。" }
     ],
     "items": [
-      { "sector": "education", "role": "unspecified", "title": "高级专家（Senior Specialist）· 莫纳什大学", "outcome": "高等教育领域录用通知", "image": null },
-      { "sector": "government", "role": "unspecified", "title": "澳大利亚联邦政府 · Executive Level 1（EL1）", "outcome": "录用通知", "image": null },
+      { "sector": "education", "role": "unspecified", "title": "高级专家（Senior Specialist）· 莫纳什大学", "outcome": "高等教育领域录用通知", "image": "/images/case-studies/monash-university-senior-specialist-offer.png" },
+      { "sector": "government", "role": "unspecified", "title": "澳大利亚联邦政府 · Executive Level 1（EL1）", "outcome": "录用通知", "image": "/images/case-studies/australian-federal-government-el1-offer.png" },
       { "sector": "education", "role": "unspecified", "title": "专员 · 伍伦贡大学", "outcome": "录用通知", "image": "/images/case-studies/wollongong-university-officer.webp" },
       { "sector": "government", "role": "service", "title": "客户服务专员 · 昆州政府", "outcome": "申请成功", "image": "/images/case-studies/queensland-customer-service-officer.webp" },
       { "sector": "enterprise", "role": "leadership", "title": "总监岗位 · 澳洲联邦银行集团", "outcome": "已接受录用", "image": "/images/case-studies/commonwealth-bank-director.webp" },
