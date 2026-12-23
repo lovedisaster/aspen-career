@@ -52,6 +52,11 @@ const LogoGrid = styled.ul`
     object-fit: contain;
   }
 
+  li[data-name-only] {
+    grid-template-rows: 1fr;
+    font-size: 14px;
+  }
+
   @media (max-width: 1000px) {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
@@ -73,9 +78,11 @@ export function EmployerLogoBand({ headingId }: { headingId: string }) {
       <LogoTitle id={headingId}>{title}</LogoTitle>
       <LogoGrid role="list">
         {items.map((employer) => (
-          <li key={employer.short}>
-            {/* eslint-disable-next-line @next/next/no-img-element -- static export */}
-            <img src={asset(employer.logo)} alt="" loading="lazy" decoding="async" />
+          <li key={employer.short} data-name-only={employer.logo ? undefined : ""}>
+            {employer.logo && (
+              // eslint-disable-next-line @next/next/no-img-element -- static export
+              <img src={asset(employer.logo)} alt="" loading="lazy" decoding="async" />
+            )}
             <span>{employer.name}</span>
           </li>
         ))}
