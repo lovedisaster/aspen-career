@@ -103,6 +103,14 @@ const Shot = styled.figure`
   display: flex;
   flex-direction: column;
   gap: 8px;
+  &[data-summary] {
+    justify-content: center;
+    padding: clamp(12px, 2vw, 24px);
+    border: 1px solid ${({ theme }) => theme.colors.line};
+    border-radius: ${({ theme }) => theme.radius.sm};
+    background: ${({ theme }) => theme.colors.paper};
+    overflow-wrap: anywhere;
+  }
   a {
     display: block;
     border: 1px solid ${({ theme }) => theme.colors.line};
@@ -143,15 +151,21 @@ const Shot = styled.figure`
     background: ${({ theme }) => theme.colors.placeholder};
     border-radius: 2px;
   }
-  figcaption { display: flex; flex-direction: column; gap: 3px; }
   .category { font-size: 11px; font-weight: 600; line-height: 1.45; color: ${({ theme }) => theme.colors.brown}; }
   .title { font-size: 14px; font-weight: 600; line-height: 1.4; }
   .outcome { font-size: 13px; color: ${({ theme }) => theme.colors.muted}; }
+  &[data-summary] .title { font-size: clamp(14px, 1.6vw, 18px); }
   ${({ theme }) => theme.mobile} {
     a { padding: 5px; }
     .title { font-size: 12px; }
     .category { font-size: 10px; }
   }
+`;
+
+const Caption = styled.figcaption`
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
 `;
 
 const SectorGrid = styled(Container)`
@@ -255,15 +269,17 @@ export function StoriesPage() {
 
           <Gallery>
             {filtered.map((c) => (
-              <Shot key={c.image}>
-                <a href={asset(c.image)} target="_blank" rel="noopener" aria-label={`${p.caseStudies.open} ${c.title}`}>
-                  <img src={asset(c.image)} alt={`${c.title} — ${p.caseStudies.screenshotAlt}`} loading="lazy" decoding="async" />
-                </a>
-                <figcaption>
-                  <span className="category">{roleName.get(c.role)} · {sectorName[c.sector]}</span>
+              <Shot as={c.image ? "figure" : "article"} key={c.image ?? c.title} data-summary={c.image ? undefined : ""}>
+                {c.image && (
+                  <a href={asset(c.image)} target="_blank" rel="noopener" aria-label={`${p.caseStudies.open} ${c.title}`}>
+                    <img src={asset(c.image)} alt={`${c.title} — ${p.caseStudies.screenshotAlt}`} loading="lazy" decoding="async" />
+                  </a>
+                )}
+                <Caption as={c.image ? "figcaption" : "div"}>
+                  <span className="category">{c.image && `${roleName.get(c.role)} · `}{sectorName[c.sector]}</span>
                   <span className="title">{c.title}</span>
                   <span className="outcome">{c.outcome}</span>
-                </figcaption>
+                </Caption>
               </Shot>
             ))}
           </Gallery>
