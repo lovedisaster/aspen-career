@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { getDictionary, htmlLang, type Locale } from "@/i18n";
 import { I18nProvider } from "@/i18n/I18nProvider";
 import StyledComponentsRegistry from "@/lib/registry";
+import GoogleAdsMeasurement from "@/components/GoogleAdsMeasurement";
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -41,7 +42,7 @@ export function RootDocument({ locale, children }: { locale: Locale; children: R
     <html lang={htmlLang[locale]} className={fonts}>
       <body>
         <I18nProvider locale={locale}>
-          <StyledComponentsRegistry>{children}</StyledComponentsRegistry>
+          <StyledComponentsRegistry>{children}<GoogleAdsMeasurement locale={locale} /></StyledComponentsRegistry>
         </I18nProvider>
       </body>
     </html>

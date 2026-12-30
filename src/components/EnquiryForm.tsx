@@ -15,7 +15,7 @@ import {
   type EnquiryField,
   type EnquiryServiceId,
 } from "@/content/enquiry";
-import { contact, routes, servicePath } from "@/content/site";
+import { contact, enquiryReceiver, routes, servicePath } from "@/content/site";
 import { getDictionary, type Dictionary } from "@/i18n";
 import { useI18n } from "@/i18n/I18nProvider";
 import {
@@ -28,6 +28,8 @@ import {
   type UploadLimits,
 } from "@/lib/enquiry";
 import { Button, ButtonLink, H2, RoundedPanel, Stack } from "./ui";
+import { recordSuccessfulInquiry } from "@/lib/googleAds";
+import { deliverEnquiry } from "@/lib/enquiryDelivery";
 
 type EnquiryCopy = Dictionary["enquiry"];
 type Status =
@@ -35,7 +37,7 @@ type Status =
   | { kind: "error" | "sent"; message: string }
   | { kind: "manual"; email: string };
 
-const formEndpoint = process.env.NEXT_PUBLIC_FORM_ENDPOINT ?? "";
+const formEndpoint = process.env.NEXT_PUBLIC_FORM_ENDPOINT || (process.env.NODE_ENV === "production" ? enquiryReceiver.endpoint : "");
 const privacyUrl = process.env.NEXT_PUBLIC_ENQUIRY_PRIVACY_URL ?? "";
 const uploadsApproved = process.env.NEXT_PUBLIC_ENQUIRY_UPLOADS === "1";
 const perFile = Number(process.env.NEXT_PUBLIC_ENQUIRY_MAX_FILE_BYTES);
@@ -346,7 +348,7 @@ export function EnquiryForm({ selected, source, onSelect }: {
   const endpoint = approvedEndpoint();
   const policyLink = /^\/(?!\/)/.test(privacyUrl) ? href(privacyUrl) : /^https:\/\//.test(privacyUrl) ? privacyUrl : undefined;
   const limits: UploadLimits | undefined =
-    endpoint && policyLink && uploadsApproved && Number.isSafeInteger(perFile) && Number.isSafeInteger(perEnquiry)
+    endpoint && new URL(endpoint).hostname !== "script.google.com" && policyLink && uploadsApproved && Number.isSafeInteger(perFile) && Number.isSafeInteger(perEnquiry)
       && perFile > 0 && perEnquiry >= perFile ? { fileBytes: perFile, totalBytes: perEnquiry } : undefined;
   const questions = selected ? visibleEnquiryFields(selected, answers) : [];
   const categories = selected ? visibleEnquiryDocuments(selected, answers) : [];
@@ -382,6 +384,8 @@ export function EnquiryForm({ selected, source, onSelect }: {
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    const honeypot = event.currentTarget.elements.namedItem("website_url");
+    if (honeypot instanceof HTMLInputElement && honeypot.value.trim()) return;
     if (!selected || !consent || busy.current || status.kind === "sent") return;
     const activeFiles: EnquiryFiles = limits
       ? Object.fromEntries(categories.map(({ id }) => [id, files[id] ?? []]))
@@ -432,22 +436,10 @@ export function EnquiryForm({ selected, source, onSelect }: {
     busy.current = true;
     setStatus({ kind: "sending" });
     try {
-      const response = await fetch(endpoint, {
-        method: "POST",
-        body: result.formData,
-        headers: { Accept: "application/json" },
-        signal: AbortSignal.timeout(30_000),
-      });
-      const isJson = response.headers.get("content-type")?.includes("application/json");
-      if (!response.ok || response.redirected || (!isJson && response.status !== 204)) {
-        throw new Error("enquiry not accepted");
-      }
-      if (isJson) {
-        const result = await response.json();
-        if (result?.ok !== true && result?.success !== true) throw new Error("enquiry not accepted");
-      }
+      await deliverEnquiry(endpoint, result.formData);
       const hasAttachments = Object.values(activeFiles).some((files) => files.length > 0);
       showStatus({ kind: "sent", message: hasAttachments ? copy.success : copy.successWithoutDocuments });
+      try { recordSuccessfulInquiry(submissionIdentity.current.id); } catch { /* Advertising measurement must never affect an enquiry. */ }
       setAnswers({});
       setFiles({});
       setConsent(false);
@@ -483,6 +475,7 @@ export function EnquiryForm({ selected, source, onSelect }: {
   const locked = status.kind === "sending";
   return (
     <Form method="post" onSubmit={submit} aria-label={copy.sections} aria-busy={locked}>
+      <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: 1, height: 1, overflow: "hidden" }}><input name="website_url" type="text" tabIndex={-1} autoComplete="off" /></div>
       <FormFields disabled={!interactive || locked}>
         <Panel as="section" aria-labelledby="enquiry-service-title">
           <Stack $gap={16}>
