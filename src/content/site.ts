@@ -7,6 +7,12 @@ export const contact = {
   wechatQr: "",
 };
 
+// Public, write-only Google Workspace endpoint. A repository environment
+// variable can override it; no credentials or visitor data are embedded here.
+export const enquiryReceiver = {
+  endpoint: "https://script.google.com/macros/s/AKfycbxZox4l1iVVODjtr9LMq__dYOFt3ZLJRs52JZmivnAOadt-908akx1dZk7WrS0oXewLdg/exec",
+};
+
 export const careerRoadmapSlug = "career-opportunity-analysis";
 const servicesPath = "/services/";
 
